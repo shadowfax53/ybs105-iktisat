@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Konu Çalışma Rehberi (Tüm Dönem H.1–15) | YBS105 Genel İktisat Final</title>
+  <style>
+
+    :root {
+      --bg-page: #f4f5f7;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8f9fa;
+      --text-primary: #1f2937;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --brand-navy: #1e3a5f;
+      --brand-navy-hover: #152c4a;
+      --accent-gold: #c89d54;
+      --border-color: #d1d5db;
+      --border-light: #e5e7eb;
+      --correct-text: #166534;
+      --correct-bg: #f0fdf4;
+      --correct-border: #16a34a;
+      --wrong-text: #991b1b;
+      --wrong-bg: #fef2f2;
+      --wrong-border: #dc2626;
+      --amber-text: #92400e;
+      --amber-bg: #fffbeb;
+      --amber-border: #f59e0b;
+      --blue-bg: #eff6ff;
+      --blue-border: #3b82f6;
+      --blue-text: #1e40af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+
+    .site-header {
+      background-color: var(--brand-navy);
+      color: #ffffff;
+      border-bottom: 3px solid var(--accent-gold);
+      padding: 14px 20px;
+      margin-bottom: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .header-title h1 {
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+
+    .header-title p {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .header-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: background 0.15s;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .nav-btn.gold {
+      background: var(--accent-gold);
+      color: #111827;
+      border-color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Study Plan Banner */
+    .plan-banner {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-left: 5px solid var(--brand-navy);
+      border-radius: 8px;
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .plan-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .plan-top h2 {
+      font-size: 1.15rem;
+      color: var(--brand-navy);
+    }
+
+    .progress-pill {
+      background: #dcfce7;
+      color: var(--correct-text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid #86efac;
+    }
+
+    .study-schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .sched-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+    }
+
+    .sched-card strong {
+      display: block;
+      color: var(--brand-navy);
+      margin-bottom: 3px;
+      font-size: 0.85rem;
+    }
+
+    /* Week Tabs */
+    .week-tabs {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 18px;
+      background: var(--bg-surface);
+      padding: 8px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .week-tabs {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    @media (max-width: 540px) {
+      .week-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .wtab-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 9px 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+
+    .wtab-btn:hover {
+      border-color: var(--brand-navy);
+      background: #ffffff;
+    }
+
+    .wtab-btn.active {
+      background: var(--brand-navy);
+      color: #ffffff;
+      border-color: var(--brand-navy);
+    }
+
+    .wtab-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+      opacity: 0.85;
+    }
+
+    .wtab-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1.25;
+      display: block;
+    }
+
+    .done-dot {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      line-height: 16px;
+      text-align: center;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.08);
+      font-size: 0.7rem;
+    }
+
+    .wtab-btn.done .done-dot {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    /* Week Content Panel */
+    .week-panel {
+      display: none;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 26px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .week-panel.active {
+      display: block;
+    }
+
+    .week-header {
+      border-bottom: 2px solid var(--border-light);
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .week-badge {
+      display: inline-block;
+      background: #e0e7ff;
+      color: #1e3a8a;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+
+    .week-header h2 {
+      font-size: 1.35rem;
+      color: var(--brand-navy);
+      margin-bottom: 4px;
+    }
+
+    .week-header p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .complete-toggle-btn {
+      background: var(--bg-subtle);
+      border: 2px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .complete-toggle-btn.completed {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+
+    /* Topic Blocks */
+    .topic-block {
+      margin-bottom: 26px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .topic-block:last-of-type {
+      border-bottom: none;
+    }
+
+    .topic-block h3 {
+      font-size: 1.12rem;
+      color: var(--brand-navy);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .topic-num {
+      background: var(--brand-navy);
+      color: #ffffff;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .topic-block p {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .def-list {
+      list-style: none;
+      margin: 12px 0;
+    }
+
+    .def-list li {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--brand-navy);
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .def-list li strong {
+      color: var(--text-primary);
+    }
+
+    .blank-highlight {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      border: 1px dashed #f59e0b;
+    }
+
+    .formula-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #2563eb;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 12px 0;
+      font-family: "Cambria Math", Georgia, serif;
+      font-size: 1.02rem;
+      color: #0f172a;
+    }
+
+    .formula-box .f-title {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #1e40af;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .trap-box {
+      background: var(--amber-bg);
+      border: 1px solid #fde68a;
+      border-left: 4px solid var(--amber-border);
+      color: var(--amber-text);
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin: 12px 0;
+      font-size: 0.89rem;
+    }
+
+    .trap-box strong {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 0.92rem;
+    }
+
+    .example-box {
+      background: var(--blue-bg);
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--blue-border);
+      color: #1e3a8a;
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin: 12px 0;
+      font-size: 0.89rem;
+    }
+
+    .study-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.87rem;
+    }
+
+    .study-table th,
+    .study-table td {
+      border: 1px solid var(--border-color);
+      padding: 9px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .study-table th {
+      background: var(--brand-navy);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .study-table tr:nth-child(even) td {
+      background: var(--bg-subtle);
+    }
+
+    .graph-jump-card {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid #16a34a;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .graph-jump-card span {
+      font-size: 0.88rem;
+      color: #166534;
+      font-weight: 600;
+    }
+
+    .graph-jump-link {
+      text-decoration: none;
+      background: #16a34a;
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 5px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* Mini Check Section */
+    .mini-check-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-top: 20px;
+    }
+
+    .mini-check-box h4 {
+      color: var(--brand-navy);
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+
+    .mc-item {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .mc-q {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .mc-opts {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mc-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      padding: 6px 12px;
+      border-radius: 5px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .mc-btn:hover {
+      border-color: var(--brand-navy);
+    }
+
+    .mc-btn.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+      font-weight: 700;
+    }
+
+    .mc-btn.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .mc-exp {
+      display: none;
+      margin-top: 8px;
+      font-size: 0.83rem;
+      padding: 8px 10px;
+      border-radius: 4px;
+      background: #f8fafc;
+      color: var(--text-secondary);
+      border-left: 3px solid var(--brand-navy);
+    }
+
+    .week-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .step-btn {
+      background: var(--brand-navy);
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .step-btn:hover {
+      background: var(--brand-navy-hover);
+    }
+
+    .step-btn.secondary {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+  
+
+    .portal-nav { background:#fff; border-bottom:1px solid #d1d5db; position:sticky; top:0; z-index:99; box-shadow:0 2px 4px rgba(0,0,0,0.04); }
+    .portal-nav-inner { max-width:1120px; margin:0 auto; display:flex; gap:8px; padding:10px 16px; overflow-x:auto; }
+    .portal-nav-link { text-decoration:none; color:#4b5563; font-weight:600; font-size:0.86rem; padding:7px 12px; border-radius:6px; white-space:nowrap; }
+    .portal-nav-link:hover { background:#edf2f7; color:#1e3a5f; }
+    .portal-nav-link.active { background:#1e3a5f; color:#fff; }
+    .group-filter-bar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; align-items:center; }
+    .gfilt-btn { background:#fff; border:1px solid #d1d5db; padding:5px 12px; border-radius:999px; font-size:0.82rem; font-weight:600; color:#4b5563; cursor:pointer; }
+    .gfilt-btn.active { background:#1e3a5f; color:#fff; border-color:#1e3a5f; }
+    .math { font-family: Cambria, 'Times New Roman', Georgia, serif; font-weight: 700; color: #1e3a5f; background: #f1f5f9; padding: 1px 5px; border-radius: 3px; font-size: 0.96em; }
+    .week-footer-nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:18px; padding-top:14px; border-top:1px solid #e5e7eb; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-title">
+        <h1>YBS105 Genel İktisat — Tüm Dönem Konu Çalışma Rehberi</h1>
+        <p>Palme 2025 (3. Baskı) Bölüm 1–12 • Hafta 1–7 Mikro + Hafta 9–15 Makro + Bonus Bölüm 6 ve 10</p>
+      </div>
+      <div class="header-nav">
+        <span class="nav-btn gold" id="weeks-done-pill">Tamamlanan: 0 / 16</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="portal-nav">
+    <div class="portal-nav-inner">
+      <a href="index.html" class="portal-nav-link">Ana Sayfa</a>
+      <a href="konu_calisma_rehberi.html" class="portal-nav-link active">Konu Rehberi (H.1–15)</a>
+      <a href="grafik_cizim_atolyesi.html" class="portal-nav-link">28 Grafik Atölyesi</a>
+      <a href="bosluk_ve_hesap_atolyesi.html" class="portal-nav-link">Boşluk &amp; Hesap İstasyonu</a>
+      <a href="final_deneme_sinavi.html" class="portal-nav-link">Final Denemeleri (200 Soru)</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="group-filter-bar">
+      <span style="font-size:0.84rem;font-weight:700;color:#1e3a5f;">Filtre:</span>
+      <button type="button" class="gfilt-btn active" onclick="filterTabs('all', this)">Tümü (16)</button>
+      <button type="button" class="gfilt-btn" onclick="filterTabs('makro', this)">Makro / Final (H.9–15)</button>
+      <button type="button" class="gfilt-btn" onclick="filterTabs('mikro', this)">Mikro / Vize (H.1–7)</button>
+      <button type="button" class="gfilt-btn" onclick="filterTabs('bonus', this)">Bonus (B.6 &amp; B.10)</button>
+    </div>
+
+    <div class="week-tabs" id="week-tabs">
+      <button type="button" class="week-tab" data-group="mikro" id="wtab-h1" onclick="openWeek('h1')">H.1: İktisat</button>
+<button type="button" class="week-tab" data-group="mikro" id="wtab-h2" onclick="openWeek('h2')">H.2: PPF & Fayda</button>
+<button type="button" class="week-tab" data-group="mikro" id="wtab-h3" onclick="openWeek('h3')">H.3: Talep</button>
+<button type="button" class="week-tab" data-group="mikro" id="wtab-h4" onclick="openWeek('h4')">H.4: Arz & Denge</button>
+<button type="button" class="week-tab" data-group="mikro" id="wtab-h5" onclick="openWeek('h5')">H.5: Esneklik</button>
+<button type="button" class="week-tab" data-group="mikro" id="wtab-h6" onclick="openWeek('h6')">H.6: Piyasalar</button>
+<button type="button" class="week-tab" data-group="mikro" id="wtab-h7" onclick="openWeek('h7')">H.7: Devlet</button>
+<button type="button" class="week-tab" data-group="bonus" id="wtab-b6" onclick="openWeek('b6')">B.6: Maliyetler</button>
+<button type="button" class="week-tab" data-group="makro" id="wtab-h9" onclick="openWeek('h9')">H.9: Makro</button>
+<button type="button" class="week-tab" data-group="makro" id="wtab-h10" onclick="openWeek('h10')">H.10: İşsizlik</button>
+<button type="button" class="week-tab" data-group="makro" id="wtab-h11" onclick="openWeek('h11')">H.11: Enflasyon</button>
+<button type="button" class="week-tab" data-group="makro" id="wtab-h12" onclick="openWeek('h12')">H.12: Milli Gelir</button>
+<button type="button" class="week-tab" data-group="bonus" id="wtab-b10" onclick="openWeek('b10')">B.10: Klasik/Keynes</button>
+<button type="button" class="week-tab" data-group="makro" id="wtab-h13" onclick="openWeek('h13')">H.13: Para & Banka</button>
+<button type="button" class="week-tab" data-group="makro" id="wtab-h14" onclick="openWeek('h14')">H.14: AD & AS</button>
+<button type="button" class="week-tab" data-group="makro" id="wtab-h15" onclick="openWeek('h15')">H.15: Politikalar</button>
+    </div>
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="week-panel" id="wpanel-b6" data-group="bonus">
+      <div class="week-header">
+        <div>
+          <span class="week-badge">Bonus • Bölüm 6 • Kitap s. 109–134</span>
+          <h2>Üretim ve Maliyetler (Kısa & Uzun Dönem)</h2>
+        </div>
+        <button type="button" class="done-toggle-btn" id="wbtn-b6" onclick="toggleWeekDone('b6')">Bu Bölümü Tamamladım Olarak İşaretle</button>
+      </div>
+      
+      <div class="topic-block">
+        <h3><span class="topic-num">B6.1</span> Üretim Fonksiyonu ve Kısa Dönem Ürün Kavramları (s. 109–117)</h3>
+        <ul class="def-list">
+          <li><strong>Kısa Dönem vs Uzun Dönem:</strong> Kısa dönemde en az bir üretim faktörü (genellikle sermaye/tesis) <span class="blank-highlight">sabittir</span>; yalnızca değişken girdi (emek) değiştirilebilir. Uzun dönemde ise tüm girdiler değişkendir.</li>
+          <li><strong>Toplam, Ortalama ve Marjinal Fiziksel Ürün:</strong> <span class="math">TPP<sub>L</sub></span> toplam çıktı miktarıdır. <span class="math">APP<sub>L</sub> = TPP<sub>L</sub> / L</span> işçi başına düşen ortalama üretimdir. <span class="math">MPP<sub>L</sub> = ΔTPP<sub>L</sub> / ΔL</span> ilave 1 işçinin üretime katkısıdır.</li>
+          <li><strong>Azalan Verimler Kanunu:</strong> Teknoloji ve diğer girdiler sabitken değişken girdi (emek) miktarı sürekli artırılırsa, <span class="blank-highlight">marjinal fiziksel ürün</span> bir noktadan sonra mutlaka azalmaya başlar (Grafik 6.1).</li>
+          <li><strong>Önemli Geometrik Kural:</strong> <span class="math">MPP<sub>L</sub></span> eğrisi, <span class="math">APP<sub>L</sub></span> eğrisini daima <strong>en yüksek (maksimum)</strong> noktasında keser. <span class="math">MPP<sub>L</sub> = 0</span> iken <span class="math">TPP<sub>L</sub></span> maksimumdur.</li>
+        </ul>
+      </div>
+      <div class="topic-block">
+        <h3><span class="topic-num">B6.2</span> Açık ve Örtük Maliyetler, Ekonomik Kâr (s. 122–124)</h3>
+        <ul class="def-list">
+          <li><strong>Açık (Muhasebe) Maliyet:</strong> Başkalarının mülkiyetindeki girdiler (kira, hammadde, işçi ücreti) için yapılan gerçek parasal ödemelerdir.</li>
+          <li><strong>Örtük (Fırsat) Maliyet:</strong> Girişimcinin kendisine ait kaynakları (kendi dükkânı, kendi emeği, özsermayesi) kullanması nedeniyle <span class="blank-highlight">vazgeçtiği en iyi alternatif gelir</span>dir.</li>
+          <li><strong>Kâr Ayrımı:</strong> <span class="math">Muhasebe Kârı = TR − Açık Maliyetler</span>; <span class="math">Ekonomik Kâr = TR − (Açık + Örtük Maliyetler)</span>. Bu nedenle ekonomik kâr her zaman muhasebe kârından küçüktür.</li>
+        </ul>
+      </div>
+      <div class="topic-block">
+        <h3><span class="topic-num">B6.3</span> Kısa ve Uzun Dönem Maliyet Eğrileri (s. 124–134)</h3>
+        <table class="mini-table">
+          <thead><tr><th>Kavram</th><th>Formül</th><th>Özellik</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Toplam Sabit Maliyet (FC / TFC)</strong></td><td>Üretimden bağımsız sabit</td><td>Üretim sıfır olsa bile ödenir (kira, sigorta).</td></tr>
+            <tr><td><strong>Toplam Değişken Maliyet (VC / TVC)</strong></td><td>Q arttıkça artar</td><td>Hammadde, enerji ve değişken işçilik gideridir.</td></tr>
+            <tr><td><strong>Toplam Maliyet (TC)</strong></td><td><span class="math">TC = FC + VC</span></td><td>TFC ve TVC eğrilerinin dikey toplamıdır.</td></tr>
+            <tr><td><strong>Marjinal Maliyet (MC)</strong></td><td><span class="math">MC = ΔTC / ΔQ</span></td><td>AVC ve ATC eğrilerini daima <strong>minimum noktalarında</strong> keser.</td></tr>
+            <tr><td><strong>Uzun Dönem Ortalama Maliyet (LRAC)</strong></td><td>Kısa dönem ATC zarfı</td><td>Ölçek ekonomileri bölgesinde düşer, ölçek ekonomisi yokluğunda artar (Grafik 6.5).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mini-check-box">
+        <h4>Bölüm 6 Hızlı Kontrol Soruları</h4>
+        <div class="mc-item">
+          <div class="mc-q">1. Bir girişimcinin kendi dükkânını işleterek vazgeçtiği kira geliri hangi maliyet türüne girer?</div>
+          <div class="mc-opts"><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Başkasına ödeme yapılmasa da vazgeçilen alternatif gelir örtük (fırsat) maliyettir (s. 123).')">Açık maliyet</button><button type="button" class="mc-btn" onclick="checkMC(this, true, 'Başkasına ödeme yapılmasa da vazgeçilen alternatif gelir örtük (fırsat) maliyettir (s. 123).')">Örtük maliyet</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Başkasına ödeme yapılmasa da vazgeçilen alternatif gelir örtük (fırsat) maliyettir (s. 123).')">Sabit vergi maliyeti</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Başkasına ödeme yapılmasa da vazgeçilen alternatif gelir örtük (fırsat) maliyettir (s. 123).')">Marjinal işlem maliyeti</button></div>
+          <div class="mc-exp"></div>
+        </div>
+        <div class="mc-item">
+          <div class="mc-q">2. Kısa dönemde marjinal maliyet (MC) eğrisi ortalama toplam maliyet (ATC) eğrisini hangi noktada keser?</div>
+          <div class="mc-opts"><button type="button" class="mc-btn" onclick="checkMC(this, false, 'MC eğrisi hem AVC hem ATC eğrilerini her zaman en düşük (minimum) noktalarından keser (s. 128–130).')">Başlangıç noktasında</button><button type="button" class="mc-btn" onclick="checkMC(this, true, 'MC eğrisi hem AVC hem ATC eğrilerini her zaman en düşük (minimum) noktalarından keser (s. 128–130).')">Minimum noktasında</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'MC eğrisi hem AVC hem ATC eğrilerini her zaman en düşük (minimum) noktalarından keser (s. 128–130).')">Maksimum noktasında</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'MC eğrisi hem AVC hem ATC eğrilerini her zaman en düşük (minimum) noktalarından keser (s. 128–130).')">Doyum noktasında</button></div>
+          <div class="mc-exp"></div>
+        </div>
+        <div class="mc-item">
+          <div class="mc-q">3. Azalan verimler kanunu gereği ilave işçi sayısı artırılırken MPP sıfıra indiğinde ne olur?</div>
+          <div class="mc-opts"><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Marjinal ürün sıfır olduğunda toplam fiziksel ürün (TPP) en yüksek değerine ulaşır.')">TPP azalmaya başlar</button><button type="button" class="mc-btn" onclick="checkMC(this, true, 'Marjinal ürün sıfır olduğunda toplam fiziksel ürün (TPP) en yüksek değerine ulaşır.')">TPP maksimuma ulaşır</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Marjinal ürün sıfır olduğunda toplam fiziksel ürün (TPP) en yüksek değerine ulaşır.')">APP sıfıra düşer</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Marjinal ürün sıfır olduğunda toplam fiziksel ürün (TPP) en yüksek değerine ulaşır.')">Sabit maliyet sıfırlanır</button></div>
+          <div class="mc-exp"></div>
+        </div>
+      </div>
+
+      <div class="week-footer-nav">
+        <a href="final_deneme_sinavi.html" class="graph-jump-link">Bu Konunun Testlerini Çöz &rarr;</a>
+        <button type="button" class="done-toggle-btn" style="background:#1e3a5f;color:#fff;border-color:#1e3a5f;" onclick="openWeek('h9')">Hafta 9: Makroekonomi &rarr;</button>
+      </div>
+    </section>
+
+<section class="week-panel" id="wpanel-h9" data-group="makro">
+      <div class="week-header">
+        <div>
+          <span class="week-badge">Hafta 9 • Bölüm 7 • Kitap s. 135–154</span>
+          <h2>Makroekonomi: Tanım, Kapsam, Tarihçe ve Dalgalanmalar</h2>
+        </div>
+        <button type="button" class="done-toggle-btn" id="wbtn-h9" onclick="toggleWeekDone('h9')">Bu Bölümü Tamamladım Olarak İşaretle</button>
+      </div>
+      
+      <div class="topic-block">
+        <h3><span class="topic-num">9.1</span> Toplulaştırma ve Makroekonominin 5 Temel Konusu (s. 135–140)</h3>
+        <ul class="def-list">
+          <li><strong>Toplulaştırma (Aggregation):</strong> Mikroekonomide tek bir mal ve firma incelenirken, makroekonomi tüm mal ve hizmetleri genel fiyat düzeyi ve <span class="blank-highlight">GSYİH</span> gibi tekil büyük göstergelerde birleştirir.</li>
+          <li><strong>5 Temel Kapsam Alanı:</strong> (1) Çıktı (üretim) ve istihdam düzeyi, (2) Fiyat düzeyinin istikrarı (enflasyon kontrolü), (3) Ekonomik büyüme (uzun dönemde yaşam standardı), (4) Bütçe açıkları ve kamu borçları, (5) Dış açıklar.</li>
+          <li><strong>Büyüme Örneği (s. 139):</strong> Bir ekonomi yıllık %5 büyürse yaşam standardı yaklaşık <strong>14 yılda ikiye katlanır</strong> (70/5 = 14 kuralı); %3 büyürse bu süre ~23–24 yıla uzar.</li>
+        </ul>
+      </div>
+      <div class="topic-block">
+        <h3><span class="topic-num">9.2</span> Büyük Buhran ve Düşünce Okulları (s. 140–148)</h3>
+        <ul class="def-list">
+          <li><strong>Büyük Buhran (1929):</strong> Sanayi üretimi ABD’de yaklaşık %50, Almanya’da %40, Fransa’da %30, İngiltere’de %10 daraldı. Temin ile Eichengreen ve Sachs, krizin yayılmasında <span class="blank-highlight">altın standardının</span> başrol oynadığını, bu sistemden ilk çıkan ülkelerin daha çabuk toparlandığını belirtir.</li>
+          <li><strong>Klasik / Yeni Klasik:</strong> Ücret ve fiyatlar <span class="blank-highlight">tam esnektir</span>, piyasalar hızla temizlenir, ekonomi uzun dönemde tam istihdamdadır.</li>
+          <li><strong>Keynesyen / Yeni Keynesyen:</strong> Fiyatlar ve ücretler kısa dönemde <span class="blank-highlight">yapışkan (katı)</span> olduğu için piyasalar hemen temizlenmez; eksik istihdam ve piyasa başarısızlıkları nedeniyle devlet politikası etkili olur.</li>
+          <li><strong>Monetarizm:</strong> Para arzındaki istikrarlı büyümeyi vurgular. <strong>Reel Ekonomik Dalgalanmalar Teorisi</strong> ise dalgalanmaların asıl kaynağını talep değil <span class="blank-highlight">teknolojik şoklar</span> olarak görür.</li>
+          <li><strong>Beklenti Varsayımları (s. 147–148):</strong> <em>Uyarlayıcı (adaptif) beklentiler</em> geçmiş verilerden öğrenir; <em>rasyonel beklentiler</em> mevcut tüm bilgiyi kullanıp sistematik hata yapmaz.</li>
+        </ul>
+      </div>
+      <div class="topic-block">
+        <h3><span class="topic-num">9.3</span> Ekonomik Dalgalanmaların Aşamaları (Grafik 7.1–7.2, s. 149–152)</h3>
+        <ul class="def-list">
+          <li><strong>Trend (Potansiyel / Doğal GSYİH):</strong> Üretim faktörlerinin tam kullanımı hâlinde ekonominin uzun dönemli büyüme çizgisidir.</li>
+          <li><strong>4 Aşama:</strong> <strong>Zirve</strong> (en yüksek nokta) → <strong>Daralma / Resesyon</strong> (reel GSYİH düşer, işsizlik artar) → <strong>Dip</strong> (en düşük nokta) → <strong>Genişleme</strong> (reel GSYİH artar, istihdam toparlanır).</li>
+        </ul>
+        <div class="graph-jump-card">
+          <span><strong>İlgili Grafik:</strong> Grafik 7.1–7.2 Ekonomik Dalgalanmalar ve Trend GSYİH</span>
+          <a href="grafik_cizim_atolyesi.html?g=g19" class="graph-jump-link">Grafik 19'u Atölyede Aç &rarr;</a>
+        </div>
+      </div>
+      <div class="mini-check-box">
+        <h4>Hafta 9 Hızlı Kontrol Soruları</h4>
+        <div class="mc-item">
+          <div class="mc-q">1. Yeni Keynesyen yaklaşım ekonomik dalgalanmaların ve eksik istihdamın temel nedeni olarak neyi vurgular?</div>
+          <div class="mc-opts"><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Yeni Keynesyenler asimetrik bilgi, eksik rekabet ve fiyat/ücret yapışkanlıkları nedeniyle piyasaların hemen temizlenmediğini savunur (s. 144).')">Tam esnek ücretleri</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Yeni Keynesyenler asimetrik bilgi, eksik rekabet ve fiyat/ücret yapışkanlıkları nedeniyle piyasaların hemen temizlenmediğini savunur (s. 144).')">Altın standardı zorunluluğunu</button><button type="button" class="mc-btn" onclick="checkMC(this, true, 'Yeni Keynesyenler asimetrik bilgi, eksik rekabet ve fiyat/ücret yapışkanlıkları nedeniyle piyasaların hemen temizlenmediğini savunur (s. 144).')">Yapışkan fiyat ve piyasa başarısızlıklarını</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Yeni Keynesyenler asimetrik bilgi, eksik rekabet ve fiyat/ücret yapışkanlıkları nedeniyle piyasaların hemen temizlenmediğini savunur (s. 144).')">Yalnızca nüfus artış hızını</button></div>
+          <div class="mc-exp"></div>
+        </div>
+        <div class="mc-item">
+          <div class="mc-q">2. Reel Ekonomik Dalgalanmalar Teorisine göre ekonomideki dalgalanmaların ana kaynağı nedir?</div>
+          <div class="mc-opts"><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Kitap s. 144’te açıkça belirtildiği gibi bu teori şokların talep veya politikadan değil teknolojik değişmelerden doğduğunu savunur.')">Merkez bankası faiz kararları</button><button type="button" class="mc-btn" onclick="checkMC(this, true, 'Kitap s. 144’te açıkça belirtildiği gibi bu teori şokların talep veya politikadan değil teknolojik değişmelerden doğduğunu savunur.')">Teknolojik değişme ve şoklar</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Kitap s. 144’te açıkça belirtildiği gibi bu teori şokların talep veya politikadan değil teknolojik değişmelerden doğduğunu savunur.')">Bütçe açığı ve vergi oranları</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Kitap s. 144’te açıkça belirtildiği gibi bu teori şokların talep veya politikadan değil teknolojik değişmelerden doğduğunu savunur.')">Dış ticaret kotaları</button></div>
+          <div class="mc-exp"></div>
+        </div>
+        <div class="mc-item">
+          <div class="mc-q">3. Ekonomik dalgalanma grafiğinde reel GSYİH’nin ulaştığı en düşük noktadan sonra üretimin arttığı evre hangisidir?</div>
+          <div class="mc-opts"><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Dip noktasından zirveye doğru üretimin yeniden yükseldiği aşama genişleme dönemidir (s. 150).')">Zirve</button><button type="button" class="mc-btn" onclick="checkMC(this, true, 'Dip noktasından zirveye doğru üretimin yeniden yükseldiği aşama genişleme dönemidir (s. 150).')">Genişleme</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Dip noktasından zirveye doğru üretimin yeniden yükseldiği aşama genişleme dönemidir (s. 150).')">Daralma</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Dip noktasından zirveye doğru üretimin yeniden yükseldiği aşama genişleme dönemidir (s. 150).')">Resesyon</button></div>
+          <div class="mc-exp"></div>
+        </div>
+      </div>
+
+      <div class="week-footer-nav">
+        <a href="final_deneme_sinavi.html" class="graph-jump-link">Bu Konunun Testlerini Çöz &rarr;</a>
+        <button type="button" class="done-toggle-btn" style="background:#1e3a5f;color:#fff;border-color:#1e3a5f;" onclick="openWeek('h10')">Hafta 10: İşgücü ve İşsizlik &rarr;</button>
+      </div>
+    </section>
+
+<section class="week-panel" id="wpanel-h10" data-group="makro">
+      <div class="week-header">
+        <div>
+          <span class="week-badge">Hafta 10 • Bölüm 8 • Kitap s. 155–162</span>
+          <h2>Ekonomik Performansın Ölçülmesi — 1: İşgücü ve İşsizlik</h2>
+        </div>
+        <button type="button" class="done-toggle-btn" id="wbtn-h10" onclick="toggleWeekDone('h10')">Bu Bölümü Tamamladım Olarak İşaretle</button>
+      </div>
+      
+      <div class="topic-block">
+        <h3><span class="topic-num">10.1</span> Nüfus, İşgücü ve Temel Oranlar (Şekil 8.1 &amp; Tablo 8.1, s. 156–158)</h3>
+        <ul class="def-list">
+          <li><strong>Çalışma Yaşı Nüfusu (15–65):</strong> <span class="math">Aktif Nüfus (İşgücü) + İşgücüne Dâhil Olmayanlar</span> (öğrenciler, ev hanımları, emekliler, iş aramaktan vazgeçen gücenmiş işçiler).</li>
+          <li><strong>İşgücü:</strong> <span class="math">İstihdam Edilenler + İşsizler</span>.</li>
+          <li><strong>Formüller:</strong> <span class="math">İşsizlik Oranı = (İşsiz / İşgücü) × 100</span> | <span class="math">Katılım Oranı = (İşgücü / Çalışma Yaşı Nüfusu) × 100</span> | <span class="math">İstihdam Oranı = (İstihdam / Çalışma Yaşı Nüfusu) × 100</span>.</li>
+        </ul>
+        <table class="mini-table">
+          <thead><tr><th>TÜİK / Kitap Tablo 8.1</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th></tr></thead>
+          <tbody>
+            <tr><td>İşgücü (bin)</td><td>30.873</td><td>32.716</td><td>34.334</td><td>34.896</td><td>35.733</td></tr>
+            <tr><td>İstihdam Edilen (bin)</td><td>26.812</td><td>28.797</td><td>30.752</td><td>31.632</td><td>32.620</td></tr>
+            <tr><td>İşsiz (bin)</td><td>4.061</td><td>3.919</td><td>3.582</td><td>3.264</td><td>3.113</td></tr>
+            <tr><td><strong>İşsizlik Oranı (%)</strong></td><td><strong>13,2</strong></td><td>12,0</td><td>10,4</td><td>9,4</td><td><strong>8,7</strong></td></tr>
+            <tr><td>İşgücüne Katılım (%)</td><td>49,3</td><td>51,4</td><td>53,1</td><td>53,3</td><td>54,2</td></tr>
+            <tr><td>İstihdam Oranı (%)</td><td>42,8</td><td>45,2</td><td>47,5</td><td>48,3</td><td>49,5</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="topic-block">
+        <h3><span class="topic-num">10.2</span> İşsizlik Türleri ve Doğal İşsizlik Oranı (s. 159–161)</h3>
+        <ul class="def-list">
+          <li><strong>Friksiyonel (Geçici / Arızi) İşsizlik:</strong> İş değiştirme, yeni mezuniyet veya taşınma sırasında bilgi eksikliği nedeniyle geçen normal arama sürecidir.</li>
+          <li><strong>Yapısal İşsizlik:</strong> Teknoloji değişimi, sektör kaymaları veya <span class="blank-highlight">beceri uyumsuzluğu</span> sonucu işçinin niteliğiyle açık işlerin örtüşmemesidir.</li>
+          <li><strong>Devresel (Konjonktürel) İşsizlik:</strong> Ekonomik daralma/durgunluk dönemlerinde <span class="blank-highlight">toplam talep yetersizliği</span> yüzünden çıkan işsizliktir.</li>
+          <li><strong>Doğal İşsizlik Oranı &amp; Tam İstihdam:</strong> Devresel işsizliğin <strong>sıfır</strong> olduğu durum tam istihdamdır. Bu noktada yalnızca friksiyonel ve yapısal işsizlik kalır (kitapta genel kabul: yaklaşık %5 civarı, s. 151).</li>
+          <li><strong>Dikkat! Gücenmiş İşgücü:</strong> İş bulma umudunu kaybedip aramayı bırakan kişiler işgücünden çıktığı için resmi işsizlik oranını <strong>olduğundan düşük</strong> gösterebilir.</li>
+        </ul>
+      </div>
+      <div class="mini-check-box">
+        <h4>Hafta 10 Hızlı Kontrol Soruları</h4>
+        <div class="mc-item">
+          <div class="mc-q">1. Bir ülkede teknoloji değişimi yüzünden eski ustaların yeni makineleri kullanamaması hangi işsizlik türüdür?</div>
+          <div class="mc-opts"><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Beceri ve teknoloji uyumsuzluğundan doğan işsizlik yapısal işsizliktir (s. 159).')">Friksiyonel işsizlik</button><button type="button" class="mc-btn" onclick="checkMC(this, true, 'Beceri ve teknoloji uyumsuzluğundan doğan işsizlik yapısal işsizliktir (s. 159).')">Yapısal işsizlik</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Beceri ve teknoloji uyumsuzluğundan doğan işsizlik yapısal işsizliktir (s. 159).')">Devresel işsizlik</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Beceri ve teknoloji uyumsuzluğundan doğan işsizlik yapısal işsizliktir (s. 159).')">Mevsimlik işsizlik</button></div>
+          <div class="mc-exp"></div>
+        </div>
+        <div class="mc-item">
+          <div class="mc-q">2. Ekonomide tam istihdam sağlandığında hangi işsizlik türü sıfır olur?</div>
+          <div class="mc-opts"><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Tam istihdamda devresel işsizlik sıfırdır; friksiyonel ve yapısal işsizlik doğal işsizliği oluşturmaya devam eder.')">Friksiyonel işsizlik</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Tam istihdamda devresel işsizlik sıfırdır; friksiyonel ve yapısal işsizlik doğal işsizliği oluşturmaya devam eder.')">Yapısal işsizlik</button><button type="button" class="mc-btn" onclick="checkMC(this, true, 'Tam istihdamda devresel işsizlik sıfırdır; friksiyonel ve yapısal işsizlik doğal işsizliği oluşturmaya devam eder.')">Devresel işsizlik</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Tam istihdamda devresel işsizlik sıfırdır; friksiyonel ve yapısal işsizlik doğal işsizliği oluşturmaya devam eder.')">Doğal işsizlik</button></div>
+          <div class="mc-exp"></div>
+        </div>
+        <div class="mc-item">
+          <div class="mc-q">3. İş bulma umudunu yitirip iş aramayı tamamen bırakan bireyler (gücenmiş işgücü) resmi işsizlik oranını nasıl etkiler?</div>
+          <div class="mc-opts"><button type="button" class="mc-btn" onclick="checkMC(this, false, 'İş aramayı bırakanlar hem işsiz sayısından hem işgücünden çıktığı için işsizlik oranı yapay olarak düşer.')">Oranı olduğundan yüksek gösterir</button><button type="button" class="mc-btn" onclick="checkMC(this, true, 'İş aramayı bırakanlar hem işsiz sayısından hem işgücünden çıktığı için işsizlik oranı yapay olarak düşer.')">Oranı olduğundan düşük gösterir</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'İş aramayı bırakanlar hem işsiz sayısından hem işgücünden çıktığı için işsizlik oranı yapay olarak düşer.')">Oranı hiç değiştirmez</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'İş aramayı bırakanlar hem işsiz sayısından hem işgücünden çıktığı için işsizlik oranı yapay olarak düşer.')">İşgücüne katılımı artırır</button></div>
+          <div class="mc-exp"></div>
+        </div>
+      </div>
+
+      <div class="week-footer-nav">
+        <a href="final_deneme_sinavi.html" class="graph-jump-link">Bu Konunun Testlerini Çöz &rarr;</a>
+        <button type="button" class="done-toggle-btn" style="background:#1e3a5f;color:#fff;border-color:#1e3a5f;" onclick="openWeek('h11')">Hafta 11: Enflasyon ve Reel GSYİH &rarr;</button>
+      </div>
+    </section>
+
+<section class="week-panel" id="wpanel-h11" data-group="makro">
+      <div class="week-header">
+        <div>
+          <span class="week-badge">Hafta 11 • Bölüm 8 • Kitap s. 162–176</span>
+          <h2>Ekonomik Performansın Ölçülmesi — 2: Enflasyon ve Reel GSYİH</h2>
+        </div>
+        <button type="button" class="done-toggle-btn" id="wbtn-h11" onclick="toggleWeekDone('h11')">Bu Bölümü Tamamladım Olarak İşaretle</button>
+      </div>
+      
+      <div class="topic-block">
+        <h3><span class="topic-num">11.1</span> Üç Temel Fiyat Endeksi (s. 163–167)</h3>
+        <table class="mini-table">
+          <thead><tr><th>Endeks</th><th>Neyi Ölçer?</th><th>Kritik Özellik</th></tr></thead>
+          <tbody>
+            <tr><td><strong>GSYİH Zımni Deflatörü</strong></td><td>Ekonomide üretilen <strong>tüm nihai mal ve hizmetleri</strong></td><td><span class="math">(Nominal GSYİH / Reel GSYİH) × 100</span>. İthal malları kapsamaz.</td></tr>
+            <tr><td><strong>TÜFE (Tüketici Fiyatları)</strong></td><td>Halkın tükettiği <strong>sabit mal ve hizmet sepetini</strong></td><td>Geçim maliyeti için temel göstergedir; 2023’te sepet ağırlıkları güncellendi.</td></tr>
+            <tr><td><strong>ÜFE (Üretici Fiyatları)</strong></td><td>Üreticiden dağıtım kanalına geçen <strong>KDV’siz</strong> fiyatları</td><td>4 sektör (751 madde): <strong>İmalat %72,07</strong>, Tarım %20,65, Elektrik-Gaz-Su %5,77, Madencilik %1,51. TÜFE için <strong>haberci/öncü</strong> endekstir.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="topic-block">
+        <h3><span class="topic-num">11.2</span> Enflasyonun Maliyetleri (s. 167–170)</h3>
+        <ul class="def-list">
+          <li><strong>Beklenmeyen (Öngörülmeyen) Enflasyon:</strong> Gelir ve servetin yeniden dağılımına yol açar. <span class="blank-highlight">Sabit gelirliler</span> (emekliler) ve <strong>alacaklılar/tasarruf sahipleri</strong> zarar görür; <strong>borçlular</strong> (sabit faizle borçlananlar) reel olarak kazançlı çıkar.</li>
+          <li><strong>Beklenen (Öngörülen) Enflasyon:</strong> Sözleşmelere ve faize (ör. TÜFE + %10) eklendiği için yeniden dağılım etkisi azalır; ancak kaynak israfı, işlem ve fiyat değiştirme maliyetleri sürer.</li>
+        </ul>
+      </div>
+      <div class="topic-block">
+        <h3><span class="topic-num">11.3</span> Nominal vs Reel GSYİH ve Ölçemedikleri (Tablo 8.2–8.3, s. 170–175)</h3>
+        <ul class="def-list">
+          <li><strong>Nominal GSYİH:</strong> Cari yıl fiyatlarıyla hesaplanır (2024: 43.410.514 milyon TL). Hem üretim hem fiyat artışından etkilenir.</li>
+          <li><strong>Reel GSYİH:</strong> Baz yıl (2011) sabit fiyatlarıyla hesaplanır (2024: 2.301.550 milyon TL, büyüme %3,2). Yalnızca gerçek miktar artışını gösterir.</li>
+          <li><strong>Reel GSYİH Neleri Ölçmez?</strong> (1) Piyasaya yansımayan üretim (evde ekmek yapımı, takas), (2) Nüfus değişmeleri (kişi başı GSYİH ve <strong>SAGP / PPP</strong> gerekir), (3) Boş zaman artışı, (4) Kayıt dışı / yeraltı ekonomisi, (5) Çevre kirliliği ve gelir dağılımı.</li>
+        </ul>
+        <div class="trap-box"><strong>Baskı Hatası Uyarısı (s. 172):</strong> Deflatör formülünün payında dizgi hatasıyla <code>Nominal GSYİH20124</code> yazılmıştır; doğrusu <strong>Nominal GSYİH<sub>2024</sub></strong>’tür.</div>
+      </div>
+      <div class="mini-check-box">
+        <h4>Hafta 11 Hızlı Kontrol Soruları</h4>
+        <div class="mc-item">
+          <div class="mc-q">1. Kitaptaki bilgilere göre ÜFE sepetinde en yüksek ağırlığa (%72,07) sahip sektör hangisidir?</div>
+          <div class="mc-opts"><button type="button" class="mc-btn" onclick="checkMC(this, false, 'ÜFE kapsamında ağırlıklar: imalat %72,07, tarım %20,65, elektrik-gaz-su %5,77 ve madencilik %1,51’dir (s. 167).')">Tarım sektörü</button><button type="button" class="mc-btn" onclick="checkMC(this, true, 'ÜFE kapsamında ağırlıklar: imalat %72,07, tarım %20,65, elektrik-gaz-su %5,77 ve madencilik %1,51’dir (s. 167).')">İmalat sanayii</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'ÜFE kapsamında ağırlıklar: imalat %72,07, tarım %20,65, elektrik-gaz-su %5,77 ve madencilik %1,51’dir (s. 167).')">Elektrik, gaz ve su</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'ÜFE kapsamında ağırlıklar: imalat %72,07, tarım %20,65, elektrik-gaz-su %5,77 ve madencilik %1,51’dir (s. 167).')">Madencilik ve taşocakçılığı</button></div>
+          <div class="mc-exp"></div>
+        </div>
+        <div class="mc-item">
+          <div class="mc-q">2. Beklenmeyen enflasyonun yaşandığı bir dönemde sabit faizle borç alanlar ve alacaklılar nasıl etkilenir?</div>
+          <div class="mc-opts"><button type="button" class="mc-btn" onclick="checkMC(this, true, 'Geri ödenen paranın satın alma gücü düştüğü için servet alacaklıdan borçluya transfer olur (s. 168).')">Borçlular kazanır, alacaklılar kaybeder</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Geri ödenen paranın satın alma gücü düştüğü için servet alacaklıdan borçluya transfer olur (s. 168).')">Alacaklılar kazanır, borçlular kaybeder</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Geri ödenen paranın satın alma gücü düştüğü için servet alacaklıdan borçluya transfer olur (s. 168).')">Her iki taraf da reel olarak kazançlı çıkar</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Geri ödenen paranın satın alma gücü düştüğü için servet alacaklıdan borçluya transfer olur (s. 168).')">Her iki taraf da aynı oranda zarar eder</button></div>
+          <div class="mc-exp"></div>
+        </div>
+        <div class="mc-item">
+          <div class="mc-q">3. Aşağıdakilerden hangisi Reel GSYİH hesaplamasında kapsanan kalemlerden biridir?</div>
+          <div class="mc-opts"><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Ev içi üretim, takas ve boş zaman GSYİH dışındadır; cari dönemde üretilip satılan yeni konut ise GSYİH’ye dâhildir.')">Ev hanımının evde ürettiği yemek</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Ev içi üretim, takas ve boş zaman GSYİH dışındadır; cari dönemde üretilip satılan yeni konut ise GSYİH’ye dâhildir.')">İki kişi arasındaki takas işlemi</button><button type="button" class="mc-btn" onclick="checkMC(this, true, 'Ev içi üretim, takas ve boş zaman GSYİH dışındadır; cari dönemde üretilip satılan yeni konut ise GSYİH’ye dâhildir.')">Yasal piyasada satılan yeni konut üretimi</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Ev içi üretim, takas ve boş zaman GSYİH dışındadır; cari dönemde üretilip satılan yeni konut ise GSYİH’ye dâhildir.')">Çalışma saatlerinin kısalmasıyla kazanılan boş zaman</button></div>
+          <div class="mc-exp"></div>
+        </div>
+      </div>
+
+      <div class="week-footer-nav">
+        <a href="final_deneme_sinavi.html" class="graph-jump-link">Bu Konunun Testlerini Çöz &rarr;</a>
+        <button type="button" class="done-toggle-btn" style="background:#1e3a5f;color:#fff;border-color:#1e3a5f;" onclick="openWeek('h12')">Hafta 12: Milli Gelir, Faiz, Kur &rarr;</button>
+      </div>
+    </section>
+
+<section class="week-panel" id="wpanel-h12" data-group="makro">
+      <div class="week-header">
+        <div>
+          <span class="week-badge">Hafta 12 • Bölüm 9 • Kitap s. 177–198</span>
+          <h2>Milli Gelir, Faiz Oranı, Döviz Kuru ve Kamu Açıkları</h2>
+        </div>
+        <button type="button" class="done-toggle-btn" id="wbtn-h12" onclick="toggleWeekDone('h12')">Bu Bölümü Tamamladım Olarak İşaretle</button>
+      </div>
+      
+      <div class="topic-block">
+        <h3><span class="topic-num">12.1</span> Değişken Türleri ve GSYİH Ölçüm Yöntemleri (s. 177–190)</h3>
+        <ul class="def-list">
+          <li><strong>Stok vs Akım Değişken:</strong> Belirli bir <em>anda</em> ölçülen (servet, sermaye stoku K, kamu borcu) <strong>stok</strong>; belirli bir <em>dönemde</em> ölçülen (GSYİH, yatırım I, tüketim, tasarruf) <strong>akım</strong> değişkendir (<span class="math">K = ΣI</span>).</li>
+          <li><strong>Çift Sayımı Önleme (Şekil 9.1):</strong> Un ve buğday gibi <strong>ara mallar</strong> değil, son tüketiciye satılan ekmek gibi <strong>nihai mallar</strong> veya her aşamadaki <strong>katma değer</strong> toplanır. 2. el ev satışı cari dönem üretimi olmadığı için GSYİH’ye girmez (emlakçı komisyonu hizmet olduğu için girer).</li>
+          <li><strong>3 Ölçüm Yöntemi:</strong> (1) <strong>Harcama:</strong> <span class="math">GSYİH = C + I + G + (X − M)</span> (not: hisse senedi alımı yatırım I sayılmaz, stok artışı I sayılır!), (2) <strong>Gelir:</strong> <span class="math">Ücret + Rant + Net Faiz + Kâr + Dolaylı Vergiler + Amortisman</span>, (3) <strong>Üretim (Katma Değer)</strong>.</li>
+          <li><strong>Milli Gelir Geçişleri:</strong> <span class="math">GSMH = GSYİH + NDFG</span> → <span class="math">SMH = GSMH − Amortisman</span> → <span class="math">MG = SMH − Dolaylı Vergiler</span> → <span class="math">KG</span> → <span class="math">HG (Y<sub>d</sub>) = KG − Gelir Vergisi</span>.</li>
+        </ul>
+        <div class="graph-jump-card">
+          <span><strong>İlgili Grafik:</strong> Şekil 9.2–9.4 Dairesel Akım Modeli ve GSYİH Ölçümü</span>
+          <a href="grafik_cizim_atolyesi.html?g=g20" class="graph-jump-link">Grafik 20'yi Atölyede Aç &rarr;</a>
+        </div>
+      </div>
+      <div class="topic-block">
+        <h3><span class="topic-num">12.2</span> Faiz Oranı, Tahvil Fiyatı ve Döviz Kuru (s. 190–197)</h3>
+        <ul class="def-list">
+          <li><strong>Basit vs Bileşik Faiz:</strong> Basit faiz yalnız anaparaya, bileşik faiz anapara + önceki dönem faizine işletilir.</li>
+          <li><strong>Nominal vs Reel Faiz (Fisher):</strong> <span class="math">r = [(1 + i) / (1 + π)] − 1</span>. Kitap örneği (s. 193): Nominal %8, enflasyon %6 iken reel faiz <strong>%1,89</strong>’dur (yaklaşık %2).</li>
+          <li><strong>Tahvil Fiyatı ve Faiz:</strong> Aralarında <strong>ters yönlü</strong> ilişki vardır; tahvil fiyatı yükselirse getiri/faiz oranı düşer.</li>
+          <li><strong>Döviz Kuru Terimleri:</strong> Sabit kur sisteminde resmi kararla para değerinin düşürülmesi <strong>devalüasyon</strong>, yükseltilmesi <strong>revalüasyon</strong>dur. Serbest kurda piyasa etkisiyle değer düşüşü <em>değer kaybı</em>, artışı <em>değer kazanması</em>dır.</li>
+        </ul>
+      </div>
+      <div class="topic-block">
+        <h3><span class="topic-num">12.3</span> Kamu Açıklarının Ölçümü (Tablo 9.1, s. 197–198)</h3>
+        <ul class="def-list">
+          <li><strong>Bütçe Açığı:</strong> <span class="math">Bütçe Harcamaları − Bütçe Gelirleri</span>.</li>
+          <li><strong>Birincil (Faiz Dışı) Bütçe Açığı:</strong> <span class="math">Bütçe Açığı − Faiz Ödemeleri</span>. Hükümetin kontrol edebildiği bütçe alanını gösterir (2022’de +168,2 milyar TL fazla, 2024’te −835,7 milyar TL açık).</li>
+          <li><strong>Kitap s. 198 Notu — Cari Açık:</strong> Bu bölümde <em>cari açık</em>, sermaye/yatırım kalemleri hariç kamu <strong>cari harcama − cari gelir</strong> farkı anlamında kullanılmıştır (dış ticaretteki cari işlemler açığıyla karıştırma!).</li>
+        </ul>
+      </div>
+      <div class="mini-check-box">
+        <h4>Hafta 12 Hızlı Kontrol Soruları</h4>
+        <div class="mc-item">
+          <div class="mc-q">1. Harcama yöntemiyle GSYİH hesabında aşağıdakilerden hangisi yatırım harcaması (I) olarak kabul edilmez?</div>
+          <div class="mc-opts"><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Hisse senedi veya mevduat el değiştirmedir; ülkenin üretim kapasitesini artırmadığı için iktisadi yatırım (I) sayılmaz (s. 185).')">Yeni fabrika ve makine alımı</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Hisse senedi veya mevduat el değiştirmedir; ülkenin üretim kapasitesini artırmadığı için iktisadi yatırım (I) sayılmaz (s. 185).')">Yeni konut inşası</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Hisse senedi veya mevduat el değiştirmedir; ülkenin üretim kapasitesini artırmadığı için iktisadi yatırım (I) sayılmaz (s. 185).')">Dönem sonu mal stoklarındaki artış</button><button type="button" class="mc-btn" onclick="checkMC(this, true, 'Hisse senedi veya mevduat el değiştirmedir; ülkenin üretim kapasitesini artırmadığı için iktisadi yatırım (I) sayılmaz (s. 185).')">Mevcut bir şirketin hisse senedi alımı</button></div>
+          <div class="mc-exp"></div>
+        </div>
+        <div class="mc-item">
+          <div class="mc-q">2. Sabit döviz kuru sisteminde resmi otoritelerin ülke parasının değerini yükseltmesine ne ad verilir?</div>
+          <div class="mc-opts"><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Sabit kurda resmi değer düşürme devalüasyon, resmi değer yükseltme revalüasyondur (s. 197).')">Devalüasyon</button><button type="button" class="mc-btn" onclick="checkMC(this, true, 'Sabit kurda resmi değer düşürme devalüasyon, resmi değer yükseltme revalüasyondur (s. 197).')">Revalüasyon</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Sabit kurda resmi değer düşürme devalüasyon, resmi değer yükseltme revalüasyondur (s. 197).')">Enflasyon</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Sabit kurda resmi değer düşürme devalüasyon, resmi değer yükseltme revalüasyondur (s. 197).')">Stagflasyon</button></div>
+          <div class="mc-exp"></div>
+        </div>
+        <div class="mc-item">
+          <div class="mc-q">3. Bütçe açığından faiz ödemeleri çıkarıldığında hangi göstergeye ulaşılır?</div>
+          <div class="mc-opts"><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Faiz ödemelerini içermeyen bütçe dengesi birincil (faiz dışı) bütçe açığı veya fazlasıdır (s. 198).')">İşlemsel açık</button><button type="button" class="mc-btn" onclick="checkMC(this, true, 'Faiz ödemelerini içermeyen bütçe dengesi birincil (faiz dışı) bütçe açığı veya fazlasıdır (s. 198).')">Birincil bütçe açığı</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Faiz ödemelerini içermeyen bütçe dengesi birincil (faiz dışı) bütçe açığı veya fazlasıdır (s. 198).')">Reel döviz kuru açığı</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Faiz ödemelerini içermeyen bütçe dengesi birincil (faiz dışı) bütçe açığı veya fazlasıdır (s. 198).')">Amortisman dengesi</button></div>
+          <div class="mc-exp"></div>
+        </div>
+      </div>
+
+      <div class="week-footer-nav">
+        <a href="final_deneme_sinavi.html" class="graph-jump-link">Bu Konunun Testlerini Çöz &rarr;</a>
+        <button type="button" class="done-toggle-btn" style="background:#1e3a5f;color:#fff;border-color:#1e3a5f;" onclick="openWeek('b10')">Bonus B.10: Klasik & Keynesyen &rarr;</button>
+      </div>
+    </section>
+
+<section class="week-panel" id="wpanel-b10" data-group="bonus">
+      <div class="week-header">
+        <div>
+          <span class="week-badge">Bonus • Bölüm 10 • Kitap s. 199–228</span>
+          <h2>Klasik Ekonomi ve Keynesyen Harcama–Gelir Modeli</h2>
+        </div>
+        <button type="button" class="done-toggle-btn" id="wbtn-b10" onclick="toggleWeekDone('b10')">Bu Bölümü Tamamladım Olarak İşaretle</button>
+      </div>
+      
+      <div class="topic-block">
+        <h3><span class="topic-num">B10.1</span> Klasik Model ve Say Yasası (s. 199–212)</h3>
+        <ul class="def-list">
+          <li><strong>Say Yasası:</strong> <span class="blank-highlight">Her arz kendi talebini yaratır</span> (s. 208). Genel bir aşırı üretim veya uzun süreli eksik istihdam oluşmaz.</li>
+          <li><strong>Faiz Oranının Rolü:</strong> Tasarruflar (S) ile yatırımlar (I) ödünç verilebilir fon piyasasında esnek faiz oranı sayesinde eşitlenir.</li>
+          <li><strong>Toplam Arz (AS):</strong> Ücret ve fiyatlar esnek olduğundan Klasik modelde uzun dönem toplam arz eğrisi tam istihdam hasılasında (Y<sub>F</sub>) <strong>dikeydir</strong>.</li>
+        </ul>
+      </div>
+      <div class="topic-block">
+        <h3><span class="topic-num">B10.2</span> Keynesyen Çoğaltan ve Açıklar (s. 213–227)</h3>
+        <ul class="def-list">
+          <li><strong>Temel Fark:</strong> Keynesyen yaklaşımda toplam harcamalar (AD) üretim düzeyini belirler; ekonomi kendi hâline bırakıldığında <span class="blank-highlight">eksik istihdam</span> dengesinde kalabilir.</li>
+          <li><strong>Harcama Çoğaltanı:</strong> <span class="math">Basit: a = 1 / (1 − c)</span> | <span class="math">Vergili: a = 1 / [1 − c(1 − t)]</span>. Kitap örneği (s. 222): c = 0,8 ve t = 0,15 iken <span class="math">a = 1 / (1 − 0,68) = 3,125</span> olur.</li>
+          <li><strong>Deflasyonist Açık vs Enflasyonist Açık:</strong> Denge geliri Y<sub>F</sub>’nin altındaysa tam istihdama çıkmak için gereken harcama eksiği <strong>deflasyonist açıktır</strong> (s. 223). Planlanan harcamalar Y<sub>F</sub>’yi aşıyorsa <strong>enflasyonist açık</strong> oluşur.</li>
+        </ul>
+      </div>
+      <div class="mini-check-box">
+        <h4>Bölüm 10 Hızlı Kontrol Soruları</h4>
+        <div class="mc-item">
+          <div class="mc-q">1. Keynesyen vergisiz basit modelde marjinal tüketim eğilimi c = 0,75 ise harcama çoğaltanı kaçtır?</div>
+          <div class="mc-opts"><button type="button" class="mc-btn" onclick="checkMC(this, false, 'a = 1 / (1 − 0,75) = 1 / 0,25 = 4 bulunur.')">2</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'a = 1 / (1 − 0,75) = 1 / 0,25 = 4 bulunur.')">3</button><button type="button" class="mc-btn" onclick="checkMC(this, true, 'a = 1 / (1 − 0,75) = 1 / 0,25 = 4 bulunur.')">4</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'a = 1 / (1 − 0,75) = 1 / 0,25 = 4 bulunur.')">5</button></div>
+          <div class="mc-exp"></div>
+        </div>
+        <div class="mc-item">
+          <div class="mc-q">2. "Her arz kendi talebini yaratır" ifadesi hangi okulun temel yasasıdır?</div>
+          <div class="mc-opts"><button type="button" class="mc-btn" onclick="checkMC(this, true, 'Say Yasası klasik modelin mal piyasası denge mekanizmasının temelidir (s. 208).')">Klasik Ekonomi (Say Yasası)</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Say Yasası klasik modelin mal piyasası denge mekanizmasının temelidir (s. 208).')">Keynesyen Ekonomi</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Say Yasası klasik modelin mal piyasası denge mekanizmasının temelidir (s. 208).')">Yeni Keynesyen Okul</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Say Yasası klasik modelin mal piyasası denge mekanizmasının temelidir (s. 208).')">Merkantilizm</button></div>
+          <div class="mc-exp"></div>
+        </div>
+        <div class="mc-item">
+          <div class="mc-q">3. Bir ekonomide denge geliri tam istihdam düzeyinin (YF) altındaysa ortaya çıkan harcama eksiğine ne denir?</div>
+          <div class="mc-opts"><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Tam istihdama ulaşmak için eksik kalan planlanan harcama miktarı deflasyonist açıktır (s. 222–223).')">Enflasyonist açık</button><button type="button" class="mc-btn" onclick="checkMC(this, true, 'Tam istihdama ulaşmak için eksik kalan planlanan harcama miktarı deflasyonist açıktır (s. 222–223).')">Deflasyonist açık</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Tam istihdama ulaşmak için eksik kalan planlanan harcama miktarı deflasyonist açıktır (s. 222–223).')">Birincil açık</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Tam istihdama ulaşmak için eksik kalan planlanan harcama miktarı deflasyonist açıktır (s. 222–223).')">Cari açık</button></div>
+          <div class="mc-exp"></div>
+        </div>
+      </div>
+
+      <div class="week-footer-nav">
+        <a href="final_deneme_sinavi.html" class="graph-jump-link">Bu Konunun Testlerini Çöz &rarr;</a>
+        <button type="button" class="done-toggle-btn" style="background:#1e3a5f;color:#fff;border-color:#1e3a5f;" onclick="openWeek('h13')">Hafta 13: Para ve Banka &rarr;</button>
+      </div>
+    </section>
+
+<section class="week-panel" id="wpanel-h13" data-group="makro">
+      <div class="week-header">
+        <div>
+          <span class="week-badge">Hafta 13 • Bölüm 11 • Kitap s. 229–252</span>
+          <h2>Para ve Banka: Para Arzı, Kaydi Para ve Faiz Dengesi</h2>
+        </div>
+        <button type="button" class="done-toggle-btn" id="wbtn-h13" onclick="toggleWeekDone('h13')">Bu Bölümü Tamamladım Olarak İşaretle</button>
+      </div>
+      
+      <div class="topic-block">
+        <h3><span class="topic-num">13.1</span> Paranın 3 Fonksiyonu ve Para Arzı Tanımları (s. 229–233)</h3>
+        <ul class="def-list">
+          <li><strong>3 Fonksiyon:</strong> (1) Mübadele (değişim) aracı, (2) Hesap (ölçü) birimi, (3) Değer saklama ve biriktirme aracı.</li>
+          <li><strong>Mal Para vs İtibari (Fiat) Para (s. 232):</strong> Altın/gümüş gibi kendinde değeri olan para <em>mal para</em>; mal değeri yok denecek kadar az olup devlet gücüne dayanan kâğıt para <em>itibari (kitapta baskıyla “fiyat”) para</em>dır.</li>
+          <li><strong>TCMB Para Arzı Tanımları (s. 233):</strong> <strong>Emisyon</strong> = dolaşımdaki nakit | <strong>M1</strong> = nakit + vadesiz mevduat (TL+YP) | <strong>M2</strong> = M1 + vadeli mevduat (TL+YP) | <strong>M3</strong> = M2 + repo + B tipi likit fonlar.</li>
+        </ul>
+      </div>
+      <div class="topic-block">
+        <h3><span class="topic-num">13.2</span> Kaydi Para Yaratımı ve Para Çarpanı (Tablo 11.1, s. 236–243)</h3>
+        <ul class="def-list">
+          <li><strong>Tablo 11.1 Örneği:</strong> Zorunlu karşılık oranı r = %10 iken TCMB 100.000 TL açık piyasa alımı yaparsa, bankacılık sistemi zincirleme kredi vererek toplam <span class="math">ΔD = (1 / 0,10) × 100.000 = 1.000.000 TL</span> mevduat yaratır.</li>
+          <li><strong>Geniş Para Çarpanı:</strong> <span class="math">m = 1 / (r + e + c)</span>. Burada <strong>r</strong> (zorunlu karşılık), <strong>e</strong> (atıl rezerv) veya <strong>c</strong> (nakit-mevduat oranı) artarsa para çarpanı ve para arzı <strong>azalır</strong>.</li>
+        </ul>
+      </div>
+      <div class="topic-block">
+        <h3><span class="topic-num">13.3</span> Para Talebi, Denge Faizi ve Banka Türleri (s. 243–251)</h3>
+        <ul class="def-list">
+          <li><strong>Klasik Miktar Teorisi:</strong> <span class="math">M · V = P · Y</span> veya Cambridge formu <span class="math">M<sup>d</sup> = k · P · Y</span> (k = 1/V). Para yalnızca işlem amacıyla talep edilir.</li>
+          <li><strong>Keynesyen 3 Güdü:</strong> İşlem güdüsü, ihtiyat güdüsü ve faize duyarlı <strong>spekülasyon güdüsü</strong>. Faiz yükselince para tutmanın fırsat maliyeti artar, para talebi azalır (Grafik 11.1).</li>
+          <li><strong>Türkiye’de Banka Türleri (s. 251):</strong> Kitaptaki dağılımda 32 mevduat bankası, 14 kalkınma ve yatırım bankası, 6 katılım bankası ve 2 TMSF bankası (toplam 54 banka).</li>
+        </ul>
+        <div class="graph-jump-card">
+          <span><strong>İlgili Grafikler:</strong> Grafik 11.1–11.3 Para Talebi, Denge Faiz Oranı ve Para Arzı Kayması</span>
+          <a href="grafik_cizim_atolyesi.html?g=g21" class="graph-jump-link">Grafik 21–22'yi Aç &rarr;</a>
+        </div>
+      </div>
+      <div class="mini-check-box">
+        <h4>Hafta 13 Hızlı Kontrol Soruları</h4>
+        <div class="mc-item">
+          <div class="mc-q">1. TCMB tanımına göre M2 para arzına repo hesapları ve B tipi likit fonlar eklendiğinde hangisi elde edilir?</div>
+          <div class="mc-opts"><button type="button" class="mc-btn" onclick="checkMC(this, false, 'M3 = M2 + repo hesapları + B tipi likit para piyasası fonlarıdır (s. 233).')">Para tabanı</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'M3 = M2 + repo hesapları + B tipi likit para piyasası fonlarıdır (s. 233).')">Emisyon</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'M3 = M2 + repo hesapları + B tipi likit para piyasası fonlarıdır (s. 233).')">M1 para arzı</button><button type="button" class="mc-btn" onclick="checkMC(this, true, 'M3 = M2 + repo hesapları + B tipi likit para piyasası fonlarıdır (s. 233).')">M3 para arzı</button></div>
+          <div class="mc-exp"></div>
+        </div>
+        <div class="mc-item">
+          <div class="mc-q">2. Zorunlu karşılık oranı r = %20 ise ve halk tüm parayı bankaya yatırıyorsa basit mevduat çarpanı kaçtır?</div>
+          <div class="mc-opts"><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Basit mevduat çarpanı = 1 / r = 1 / 0,20 = 5’tir (s. 240).')">2</button><button type="button" class="mc-btn" onclick="checkMC(this, true, 'Basit mevduat çarpanı = 1 / r = 1 / 0,20 = 5’tir (s. 240).')">5</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Basit mevduat çarpanı = 1 / r = 1 / 0,20 = 5’tir (s. 240).')">10</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Basit mevduat çarpanı = 1 / r = 1 / 0,20 = 5’tir (s. 240).')">20</button></div>
+          <div class="mc-exp"></div>
+        </div>
+        <div class="mc-item">
+          <div class="mc-q">3. Halkın bankadan parasını çekip evde nakit tutma oranı (c) yükselirse para çarpanı ve para arzı nasıl etkilenir?</div>
+          <div class="mc-opts"><button type="button" class="mc-btn" onclick="checkMC(this, false, 'm = 1 / (r + e + c) olduğundan c büyüdüğünde payda büyür, çarpan ve para arzı azalır (s. 243).')">Her ikisi de artar</button><button type="button" class="mc-btn" onclick="checkMC(this, true, 'm = 1 / (r + e + c) olduğundan c büyüdüğünde payda büyür, çarpan ve para arzı azalır (s. 243).')">Her ikisi de azalır</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'm = 1 / (r + e + c) olduğundan c büyüdüğünde payda büyür, çarpan ve para arzı azalır (s. 243).')">Çarpan artar, arz değişmez</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'm = 1 / (r + e + c) olduğundan c büyüdüğünde payda büyür, çarpan ve para arzı azalır (s. 243).')">Çarpan sabit kalır, arz artar</button></div>
+          <div class="mc-exp"></div>
+        </div>
+      </div>
+
+      <div class="week-footer-nav">
+        <a href="final_deneme_sinavi.html" class="graph-jump-link">Bu Konunun Testlerini Çöz &rarr;</a>
+        <button type="button" class="done-toggle-btn" style="background:#1e3a5f;color:#fff;border-color:#1e3a5f;" onclick="openWeek('h14')">Hafta 14: Toplam Talep ve Arz &rarr;</button>
+      </div>
+    </section>
+
+<section class="week-panel" id="wpanel-h14" data-group="makro">
+      <div class="week-header">
+        <div>
+          <span class="week-badge">Hafta 14 • Bölüm 12 • Kitap s. 253–266</span>
+          <h2>Toplam Talep (AD) ve Toplam Arz (AS)</h2>
+        </div>
+        <button type="button" class="done-toggle-btn" id="wbtn-h14" onclick="toggleWeekDone('h14')">Bu Bölümü Tamamladım Olarak İşaretle</button>
+      </div>
+      
+      <div class="topic-block">
+        <h3><span class="topic-num">14.1</span> Toplam Talep (AD) Eğrisinin Negatif Eğimli Olmasının 3 Nedeni (s. 254–258)</h3>
+        <ul class="def-list">
+          <li><strong>1. Reel Balans (Servet) Etkisi:</strong> Fiyatlar genel düzeyi düştüğünde halkın sabit parasal değerli finansal varlıklarının satın alma gücü artar, tüketim yükselir.</li>
+          <li><strong>2. Zamanlararası İkame (Faiz) Etkisi:</strong> Fiyat düzeyi düştüğünde reel para miktarı artar, ödünç verilebilir fon arzı büyür, faiz düşer ve yatırım/tüketim artar.</li>
+          <li><strong>3. Uluslararası İkame Etkisi:</strong> Yurt içi fiyatlar düştüğünde yerli mallar yabancı mallara göre ucuzlar; ihracat artar, ithalat azalır (net ihracat NX artar).</li>
+          <li><strong>AD’yi Kaydıran Faktörler (s. 258–261):</strong> Hükümet maliye/para politikaları (G ↑, T ↓, Ms ↑ → AD sağa), bekleyişler (enflasyon veya kâr beklentisi ↑ → AD sağa), uluslararası faktörler (yabancı gelir ↑, kur ↑ → AD sağa), toplam servet artışı.</li>
+        </ul>
+        <div class="graph-jump-card">
+          <span><strong>İlgili Grafik:</strong> Grafik 12.1–12.2 Toplam Talep (AD) ve Kaymaları</span>
+          <a href="grafik_cizim_atolyesi.html?g=g23" class="graph-jump-link">Grafik 23'ü Atölyede Aç &rarr;</a>
+        </div>
+      </div>
+      <div class="topic-block">
+        <h3><span class="topic-num">14.2</span> Kısa Dönem (SAS) ve Uzun Dönem (LAS) Toplam Arz (s. 261–266)</h3>
+        <ul class="def-list">
+          <li><strong>Kısa Dönem AS (SAS):</strong> Nominal ücret ve girdi fiyatları sabit/yapışkan olduğu için <strong>pozitif eğimlidir</strong>.</li>
+          <li><strong>Uzun Dönem AS (LAS / LRAS):</strong> Tüm fiyat ve ücretler esnediğinde reel GSYİH potansiyel düzeyinde (Y<sub>F</sub>) sabitlendiğinden <strong>dikeydir</strong>.</li>
+          <li><strong>AS’yi Kaydıran Faktörler (s. 264–265):</strong> Nominal ücret artışı (sola), enerji/petrol/ithal girdi artışı (sola), kötü hava koşulları (sola), <strong>teknoloji ve emek verimliliği artışı (sağa)</strong>, emek ve sermaye arzı artışı (sağa).</li>
+        </ul>
+        <div class="graph-jump-card">
+          <span><strong>İlgili Grafik:</strong> Grafik 12.3–12.4 Kısa ve Uzun Dönem Toplam Arz (SAS &amp; LAS)</span>
+          <a href="grafik_cizim_atolyesi.html?g=g24" class="graph-jump-link">Grafik 24'ü Atölyede Aç &rarr;</a>
+        </div>
+      </div>
+      <div class="mini-check-box">
+        <h4>Hafta 14 Hızlı Kontrol Soruları</h4>
+        <div class="mc-item">
+          <div class="mc-q">1. Fiyatlar genel düzeyi düştüğünde yerli malların yabancılara göre ucuzlayıp ihracatın artması hangi etkidir?</div>
+          <div class="mc-opts"><button type="button" class="mc-btn" onclick="checkMC(this, false, 'İhracat artışı ve ithalat düşüşü üzerinden AD’nin negatif eğimli olmasını açıklayan etki uluslararası ikame etkisidir (s. 258).')">Reel balans etkisi</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'İhracat artışı ve ithalat düşüşü üzerinden AD’nin negatif eğimli olmasını açıklayan etki uluslararası ikame etkisidir (s. 258).')">Zamanlararası ikame etkisi</button><button type="button" class="mc-btn" onclick="checkMC(this, true, 'İhracat artışı ve ithalat düşüşü üzerinden AD’nin negatif eğimli olmasını açıklayan etki uluslararası ikame etkisidir (s. 258).')">Uluslararası ikame etkisi</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'İhracat artışı ve ithalat düşüşü üzerinden AD’nin negatif eğimli olmasını açıklayan etki uluslararası ikame etkisidir (s. 258).')">Dışlama etkisi</button></div>
+          <div class="mc-exp"></div>
+        </div>
+        <div class="mc-item">
+          <div class="mc-q">2. Aşağıdakilerden hangisi kısa dönem toplam arz (SAS) eğrisini sağa kaydırır?</div>
+          <div class="mc-opts"><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Teknoloji ve verimlilik artışı birim maliyeti düşürdüğü için AS eğrisini sağa kaydırır (s. 265).')">Nominal ücretlerde yükseliş</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Teknoloji ve verimlilik artışı birim maliyeti düşürdüğü için AS eğrisini sağa kaydırır (s. 265).')">Ham petrol fiyatlarında sıçrama</button><button type="button" class="mc-btn" onclick="checkMC(this, true, 'Teknoloji ve verimlilik artışı birim maliyeti düşürdüğü için AS eğrisini sağa kaydırır (s. 265).')">Emek verimliliği ve teknolojide artış</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Teknoloji ve verimlilik artışı birim maliyeti düşürdüğü için AS eğrisini sağa kaydırır (s. 265).')">İthal girdi maliyetlerinde yükselme</button></div>
+          <div class="mc-exp"></div>
+        </div>
+        <div class="mc-item">
+          <div class="mc-q">3. Uzun dönem toplam arz eğrisinin (LAS) tam istihdam hasılasında dikey olmasının temel nedeni nedir?</div>
+          <div class="mc-opts"><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Uzun dönemde nominal ücretler fiyat düzeyine uyum sağladığı için reel çıktı potansiyel düzeyde sabitlenir (s. 264).')">Ücretlerin uzun dönemde tam sabit kalması</button><button type="button" class="mc-btn" onclick="checkMC(this, true, 'Uzun dönemde nominal ücretler fiyat düzeyine uyum sağladığı için reel çıktı potansiyel düzeyde sabitlenir (s. 264).')">Uzun dönemde fiyat ve ücretlerin tamamen esneyip üretimin YF’de belirlenmesi</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Uzun dönemde nominal ücretler fiyat düzeyine uyum sağladığı için reel çıktı potansiyel düzeyde sabitlenir (s. 264).')">Merkez bankasının faizi sıfırlaması</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Uzun dönemde nominal ücretler fiyat düzeyine uyum sağladığı için reel çıktı potansiyel düzeyde sabitlenir (s. 264).')">Dış ticaretin kapalı varsayılması</button></div>
+          <div class="mc-exp"></div>
+        </div>
+      </div>
+
+      <div class="week-footer-nav">
+        <a href="final_deneme_sinavi.html" class="graph-jump-link">Bu Konunun Testlerini Çöz &rarr;</a>
+        <button type="button" class="done-toggle-btn" style="background:#1e3a5f;color:#fff;border-color:#1e3a5f;" onclick="openWeek('h15')">Hafta 15: AD-AS Dengesi & Politikalar &rarr;</button>
+      </div>
+    </section>
+
+<section class="week-panel" id="wpanel-h15" data-group="makro">
+      <div class="week-header">
+        <div>
+          <span class="week-badge">Hafta 15 • Bölüm 12 • Kitap s. 266–286</span>
+          <h2>AD–AS Dengesi, Stagflasyon, Maliye ve Para Politikaları</h2>
+        </div>
+        <button type="button" class="done-toggle-btn" id="wbtn-h15" onclick="toggleWeekDone('h15')">Bu Bölümü Tamamladım Olarak İşaretle</button>
+      </div>
+      
+      <div class="topic-block">
+        <h3><span class="topic-num">15.1</span> Makroekonomik Denge ve Stagflasyon (Grafik 12.5–12.7, s. 266–272)</h3>
+        <ul class="def-list">
+          <li><strong>Eksik İstihdam Dengesi (Y &lt; Y<sub>F</sub>):</strong> Durgunluk ve yüksek işsizlik vardır. Uzun dönemde nominal ücretlerin düşmesiyle SAS sağa kayar ve ekonomi fiyatlar düşerek tam istihdama döner.</li>
+          <li><strong>Aşırı İstihdam Dengesi (Y &gt; Y<sub>F</sub>):</strong> Enflasyonist baskı vardır. Ücretlerin artmasıyla SAS sola kayar; fiyatlar yükselerek üretim Y<sub>F</sub>’ye geriler.</li>
+          <li><strong>Stagflasyon:</strong> Hem <strong>fiyat düzeyinin yükselmesi (enflasyon)</strong> hem de <strong>üretimin düşmesi (durgunluk/işsizlik)</strong> durumunun aynı anda yaşanmasıdır. Tipik sebebi petrol şoku gibi <strong>SAS eğrisinin sola kaymasıdır</strong> (maliyet enflasyonu).</li>
+        </ul>
+        <div class="graph-jump-card">
+          <span><strong>İlgili Grafikler:</strong> Grafik 12.5–12.7 Denge Ayarlaması ve Stagflasyon</span>
+          <a href="grafik_cizim_atolyesi.html?g=g25" class="graph-jump-link">Grafik 25–26'yı Aç &rarr;</a>
+        </div>
+      </div>
+      <div class="topic-block">
+        <h3><span class="topic-num">15.2</span> Maliye Politikası, Otomatik Stabilizatörler ve Dışlama Etkisi (s. 273–282)</h3>
+        <ul class="def-list">
+          <li><strong>İşsizlikle Mücadele (Genişletici):</strong> Kamu harcaması artırılır (G ↑) veya vergiler indirilir (T ↓) → AD sağa kayar.</li>
+          <li><strong>Enflasyonla Mücadele (Daraltıcı):</strong> Kamu harcaması kısılır (G ↓) veya vergiler artırılır (T ↑) → AD sola kayar.</li>
+          <li><strong>Otomatik Stabilizatörler (s. 274–275):</strong> Ek yasa gerekmeden dalgalanmayı yumuşatan araçlardır: <strong>artan oranlı gelir vergisi</strong> ve <strong>işsizlik/sosyal transfer ödemeleri</strong>.</li>
+          <li><strong>Dışlama Etkisi (Crowding-Out, Grafik 12.8–12.9, s. 280–282):</strong> Genişletici maliye politikası geliri artırır → işlem amaçlı para talebi (M<sup>d</sup>) sağa kayar → sabit para arzında <strong>faiz (r) yükselir</strong> → faize duyarlı <strong>özel yatırım (I) azalır</strong>. Kitap örneği: Y<sub>0</sub>=500, ΔG=+40, a<sub>g</sub>=2,5 → faiz artışı olmasa Y=600 olurdu, dışlama nedeniyle daha düşük düzeyde kalır.</li>
+        </ul>
+      </div>
+      <div class="topic-block">
+        <h3><span class="topic-num">15.3</span> Para Politikası ve Arz Yönlü Politikalar (Grafik 12.10–12.12, s. 278–286)</h3>
+        <ul class="def-list">
+          <li><strong>Genişletici Para Politikası:</strong> Para arzı (M<sup>s</sup>) artırılır → denge faiz düşer → yatırım ve tüketim artar → AD sağa kayar.</li>
+          <li><strong>Tahvil Fiyatı Hesabı (s. 279):</strong> 1 yıl vadeli 1.000 TL nominal değerli tahvil 860 TL’ye alınırsa getiri <strong>%16,28</strong> (140/860); fiyatı 880 TL’ye çıkarsa getiri <strong>%13,64</strong> (120/880)’e iner.</li>
+          <li><strong>Arz Yönlü Politikalar (Grafik 12.12, s. 284–286):</strong> Yatırım teşvikleri, vergi sadeleştirme, bürokrasi azaltımı ve marjinal vergi indirimleriyle <strong>AS eğrisi sağa</strong> kaydırılır. Sonuçta hem <strong>reel GSYİH artar</strong> hem <strong>fiyatlar genel düzeyi düşer</strong>.</li>
+        </ul>
+        <div class="graph-jump-card">
+          <span><strong>İlgili Grafikler:</strong> Dışlama Etkisi, Para Politikası ve Arz Yönlü Politika</span>
+          <a href="grafik_cizim_atolyesi.html?g=g27" class="graph-jump-link">Grafik 27–28'i Aç &rarr;</a>
+        </div>
+      </div>
+      <div class="mini-check-box">
+        <h4>Hafta 15 Hızlı Kontrol Soruları</h4>
+        <div class="mc-item">
+          <div class="mc-q">1. Bir ekonomide kısa dönem toplam arz (SAS) eğrisinin sola kayması sonucunda aşağıdakilerden hangisi oluşur?</div>
+          <div class="mc-opts"><button type="button" class="mc-btn" onclick="checkMC(this, false, 'SAS sola kaydığında fiyat düzeyi artarken reel üretim azalır; buna stagflasyon denir (s. 271–272).')">Fiyatlar düşer ve üretim artar</button><button type="button" class="mc-btn" onclick="checkMC(this, true, 'SAS sola kaydığında fiyat düzeyi artarken reel üretim azalır; buna stagflasyon denir (s. 271–272).')">Fiyatlar yükselir ve üretim düşer (stagflasyon)</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'SAS sola kaydığında fiyat düzeyi artarken reel üretim azalır; buna stagflasyon denir (s. 271–272).')">Fiyatlar ve üretim birlikte yükselir</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'SAS sola kaydığında fiyat düzeyi artarken reel üretim azalır; buna stagflasyon denir (s. 271–272).')">Fiyatlar ve üretim birlikte düşer</button></div>
+          <div class="mc-exp"></div>
+        </div>
+        <div class="mc-item">
+          <div class="mc-q">2. Genişletici maliye politikası sonrası yükselen faiz oranlarının özel yatırımları azaltmasına ne ad verilir?</div>
+          <div class="mc-opts"><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Kamu harcaması artışının para talebini ve faizi artırıp özel sektör yatırımlarını kısmen dışlaması dışlama etkisidir (s. 281).')">Reel balans etkisi</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Kamu harcaması artışının para talebini ve faizi artırıp özel sektör yatırımlarını kısmen dışlaması dışlama etkisidir (s. 281).')">Uluslararası ikame etkisi</button><button type="button" class="mc-btn" onclick="checkMC(this, true, 'Kamu harcaması artışının para talebini ve faizi artırıp özel sektör yatırımlarını kısmen dışlaması dışlama etkisidir (s. 281).')">Dışlama (crowding-out) etkisi</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'Kamu harcaması artışının para talebini ve faizi artırıp özel sektör yatırımlarını kısmen dışlaması dışlama etkisidir (s. 281).')">Otomatik stabilizatör etkisi</button></div>
+          <div class="mc-exp"></div>
+        </div>
+        <div class="mc-item">
+          <div class="mc-q">3. Arz yönlü ekonomi politikalarının toplam arz (AS) eğrisini sağa kaydırması ne sonuç doğurur?</div>
+          <div class="mc-opts"><button type="button" class="mc-btn" onclick="checkMC(this, true, 'AS eğrisinin sağa kayması hem çıktıyı büyütür hem de fiyat düzeyi üzerindeki baskıyı azaltır (Grafik 12.12, s. 284).')">Reel GSYİH artar, fiyat düzeyi düşer</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'AS eğrisinin sağa kayması hem çıktıyı büyütür hem de fiyat düzeyi üzerindeki baskıyı azaltır (Grafik 12.12, s. 284).')">Reel GSYİH azalır, fiyat düzeyi yükselir</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'AS eğrisinin sağa kayması hem çıktıyı büyütür hem de fiyat düzeyi üzerindeki baskıyı azaltır (Grafik 12.12, s. 284).')">Reel GSYİH ve fiyat düzeyi birlikte yükselir</button><button type="button" class="mc-btn" onclick="checkMC(this, false, 'AS eğrisinin sağa kayması hem çıktıyı büyütür hem de fiyat düzeyi üzerindeki baskıyı azaltır (Grafik 12.12, s. 284).')">Reel GSYİH ve fiyat düzeyi birlikte azalır</button></div>
+          <div class="mc-exp"></div>
+        </div>
+      </div>
+
+      <div class="week-footer-nav">
+        <a href="final_deneme_sinavi.html" class="graph-jump-link">Bu Konunun Testlerini Çöz &rarr;</a>
+        <a href="final_deneme_sinavi.html" class="graph-jump-link">Final Provasına Başla &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'ybs105_final_progress';
+    const ALL_IDS = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'h7', 'b6', 'h9', 'h10', 'h11', 'h12', 'b10', 'h13', 'h14', 'h15'];
+    let currentId = 'h9';
+
+    function getProgress() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch (e) { return {}; }
+    }
+    function saveProgress(p) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch (e) {}
+    }
+
+    function openWeek(id) {
+      if (!ALL_IDS.includes(id)) return;
+      currentId = id;
+      ALL_IDS.forEach(k => {
+        const t = document.getElementById('wtab-' + k);
+        const p = document.getElementById('wpanel-' + k);
+        if (t) t.classList.toggle('active', k === id);
+        if (p) p.classList.toggle('active', k === id);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      try { history.replaceState(null, '', '#' + id); } catch (e) {}
+    }
+
+    function filterTabs(group, btn) {
+      document.querySelectorAll('.gfilt-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      let firstVisible = null;
+      ALL_IDS.forEach(k => {
+        const t = document.getElementById('wtab-' + k);
+        if (!t) return;
+        const show = group === 'all' || t.dataset.group === group;
+        t.style.display = show ? 'inline-flex' : 'none';
+        if (show && !firstVisible) firstVisible = k;
+      });
+      const curTab = document.getElementById('wtab-' + currentId);
+      if (curTab && curTab.style.display === 'none' && firstVisible) {
+        openWeek(firstVisible);
+      }
+    }
+
+    function toggleWeekDone(id) {
+      const p = getProgress();
+      p.weeks = p.weeks || {};
+      if (p.weeks[id]) delete p.weeks[id];
+      else p.weeks[id] = true;
+      saveProgress(p);
+      renderWeekStatus();
+    }
+
+    function renderWeekStatus() {
+      const p = getProgress();
+      const doneMap = p.weeks || {};
+      let count = 0;
+      ALL_IDS.forEach(k => {
+        const isDone = !!doneMap[k];
+        if (isDone) count++;
+        const tab = document.getElementById('wtab-' + k);
+        const btn = document.getElementById('wbtn-' + k);
+        if (tab) tab.classList.toggle('done', isDone);
+        if (btn) {
+          btn.classList.toggle('completed', isDone);
+          btn.textContent = isDone ? '✓ Bu Bölüm Tamamlandı' : 'Bu Bölümü Tamamladım Olarak İşaretle';
+        }
+      });
+      document.getElementById('weeks-done-pill').textContent = `Tamamlanan: ${count} / 16`;
+    }
+
+    function checkMC(btn, isCorrect, explanation) {
+      const parent = btn.closest('.mc-item');
+      parent.querySelectorAll('.mc-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+      btn.classList.add(isCorrect ? 'correct' : 'wrong');
+      const exp = parent.querySelector('.mc-exp');
+      exp.style.display = 'block';
+      exp.textContent = explanation;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderWeekStatus();
+      const h = (window.location.hash || '').replace('#', '').toLowerCase();
+      if (ALL_IDS.includes(h)) openWeek(h);
+      else openWeek('h9');
+    });
+  </script>
+</body>
+</html>

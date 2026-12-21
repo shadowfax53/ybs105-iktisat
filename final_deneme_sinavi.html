@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Final Denemeleri ve 200 Soruluk Sınav Simülatörü | YBS105 Genel İktisat</title>
+  <style>
+    :root {
+      --bg-page: #f4f5f7;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-primary: #1a202c;
+      --text-secondary: #4a5568;
+      --brand-navy: #1e3a5f;
+      --brand-navy-light: #2c5282;
+      --accent-gold: #c89d54;
+      --border-color: #d8dee6;
+      --ok-bg: #f0fdf4;
+      --ok-border: #16a34a;
+      --ok-text: #166534;
+      --err-bg: #fef2f2;
+      --err-border: #dc2626;
+      --err-text: #991b1b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.55;
+      padding-bottom: 64px;
+    }
+
+    header {
+      background: var(--brand-navy);
+      color: #fff;
+      padding: 1.65rem 1.5rem;
+      border-bottom: 4px solid var(--accent-gold);
+    }
+    .header-inner { max-width: 1140px; margin: 0 auto; }
+    .course-tag {
+      display: inline-block;
+      background: rgba(200,157,84,0.22);
+      color: #f6e0b5;
+      border: 1px solid var(--accent-gold);
+      padding: 0.2rem 0.65rem;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+    }
+    header h1 { font-size: 1.6rem; margin-bottom: 0.3rem; }
+    header p { color: #cbd5e0; font-size: 0.94rem; }
+
+    .portal-nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+    .portal-nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.65rem 1.5rem;
+      overflow-x: auto;
+    }
+    .nav-link {
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .nav-link:hover { background: #edf2f7; color: var(--brand-navy); }
+    .nav-link.active { background: var(--brand-navy); color: #fff; }
+
+    main { max-width: 1140px; margin: 1.5rem auto; padding: 0 1.25rem; }
+
+    .mode-bar { display: flex; gap: 0.55rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+    .mode-btn {
+      background: #fff;
+      border: 2px solid var(--border-color);
+      color: var(--brand-navy);
+      padding: 0.6rem 1.05rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .mode-btn.active { background: var(--brand-navy); border-color: var(--brand-navy); color: #fff; }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      padding: 1.35rem 1.45rem;
+      margin-bottom: 1.15rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .card.gold-top { border-top: 4px solid var(--accent-gold); }
+
+    .prova-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .prova-tile {
+      border: 1px solid var(--border-color);
+      border-top: 3px solid var(--brand-navy);
+      border-radius: 8px;
+      padding: 1rem 1.1rem;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .prova-tile h3 { font-size: 1rem; color: var(--brand-navy); }
+    .prova-tile p { font-size: 0.85rem; color: var(--text-secondary); flex: 1; }
+    .prova-meta { font-size: 0.78rem; color: #744210; background: #fefcbf; padding: 0.2rem 0.55rem; border-radius: 4px; width: fit-content; font-weight: 700; }
+
+    .btn {
+      background: var(--brand-navy);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.58rem 1.05rem;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--brand-navy-light); }
+    .btn.gold { background: var(--accent-gold); color: #1a202c; }
+    .btn.secondary { background: #edf2f7; color: var(--brand-navy); border: 1px solid var(--border-color); }
+
+    .exam-sticky {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-left: 5px solid var(--accent-gold);
+      border-radius: 8px;
+      padding: 0.85rem 1.1rem;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      position: sticky;
+      top: 52px;
+      z-index: 80;
+    }
+    .timer-badge {
+      background: #eff6ff;
+      color: #1e3a8a;
+      border: 1px solid #bfdbfe;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-family: Consolas, ui-monospace, monospace;
+      font-size: 0.95rem;
+    }
+
+    .section-head {
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--brand-navy);
+      padding: 0.65rem 1rem;
+      font-weight: 700;
+      color: var(--brand-navy);
+      margin: 1.25rem 0 0.85rem;
+      border-radius: 4px;
+    }
+
+    .word-bank {
+      background: #fffbeb;
+      border: 1px dashed var(--accent-gold);
+      border-radius: 7px;
+      padding: 0.75rem 0.95rem;
+      margin-bottom: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      font-size: 0.85rem;
+    }
+    .wb-chip {
+      background: #fff;
+      border: 1px solid #d69e2e;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-weight: 700;
+      color: var(--brand-navy);
+    }
+
+    .blank-row {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 0.7rem 0.9rem;
+      margin-bottom: 0.6rem;
+      font-size: 0.92rem;
+    }
+    .blank-row.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .blank-row.err { background: var(--err-bg); border-color: var(--err-border); }
+    .blank-sel {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--brand-navy);
+      padding: 0.2rem 0.45rem;
+      border: 2px solid var(--brand-navy-light);
+      border-radius: 5px;
+      margin: 0 0.2rem;
+    }
+
+    .q-card {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 0.85rem;
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 0.4rem;
+    }
+    .q-pill {
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+    }
+    .q-pill.makro { background: #fefcbf; color: #744210; }
+    .q-pill.mikro { background: #ebf8ff; color: #2b6cb0; }
+    .q-text { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.65rem; color: var(--text-primary); }
+
+    .opt-list { display: grid; gap: 0.42rem; }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 0.52rem 0.75rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--text-primary);
+      display: flex;
+      gap: 0.55rem;
+      align-items: flex-start;
+    }
+    .opt-btn:hover { background: #edf2f7; border-color: #94a3b8; }
+    .opt-btn.selected { background: #eff6ff; border: 2px solid var(--brand-navy); font-weight: 600; }
+    .opt-btn.correct { background: var(--ok-bg); border: 2px solid var(--ok-border); color: var(--ok-text); font-weight: 700; }
+    .opt-btn.wrong { background: var(--err-bg); border: 2px solid var(--err-border); color: var(--err-text); font-weight: 700; }
+    .opt-letter { font-weight: 800; color: var(--brand-navy); min-width: 18px; }
+
+    .q-exp {
+      margin-top: 0.6rem;
+      padding: 0.6rem 0.8rem;
+      background: #eff6ff;
+      border-left: 3px solid #2563eb;
+      border-radius: 4px;
+      font-size: 0.86rem;
+      color: #1e3a8a;
+      display: none;
+    }
+
+    .classic-card {
+      background: #fffbeb;
+      border: 1px solid #f6e05e;
+      border-radius: 8px;
+      padding: 1.05rem 1.2rem;
+      margin-bottom: 1rem;
+    }
+    .classic-sol { display: none; margin-top: 0.85rem; background: #fff; border: 1px solid var(--border-color); border-radius: 7px; padding: 0.95rem; }
+    .classic-sol svg { max-width: 100%; height: auto; display: block; margin-bottom: 0.7rem; }
+    .rubric-list { list-style: none; font-size: 0.86rem; }
+    .rubric-list li { padding: 0.3rem 0; border-bottom: 1px solid #f1f5f9; }
+    .result-banner {
+      background: var(--ok-bg);
+      border: 2px solid var(--ok-border);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      margin: 1rem 0;
+      font-size: 0.96rem;
+    }
+    .result-banner h3 { color: var(--ok-text); margin-bottom: 0.35rem; }
+
+    .filter-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.7rem 0 1rem; }
+    .fchip {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      padding: 0.35rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .fchip.active { background: var(--brand-navy); color: #fff; border-color: var(--brand-navy); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="course-tag">YBS105 • Modül 4 • 200 Dengeli Soru • 5 Sabit Final Provası</div>
+    <h1>Final ve Tüm Dönem Sınav Simülatörü</h1>
+    <p>120 Makro (Final) + 80 Mikro (Vize Tekrarı). Her soruda 5 gerçekçi şık, eşit A–E dağılımı ve sıfır şık-uzunluğu ipucu.</p>
+  </div>
+</header>
+
+<nav class="portal-nav">
+  <div class="portal-nav-inner">
+    <a href="index.html" class="nav-link">Ana Sayfa</a>
+    <a href="konu_calisma_rehberi.html" class="nav-link">Konu Rehberi (H.1–15)</a>
+    <a href="grafik_cizim_atolyesi.html" class="nav-link">28 Grafik Atölyesi</a>
+    <a href="bosluk_ve_hesap_atolyesi.html" class="nav-link">Boşluk &amp; Hesap İstasyonu</a>
+    <a href="final_deneme_sinavi.html" class="nav-link active">Final Denemeleri (200 Soru)</a>
+  </div>
+</nav>
+
+<main>
+  <div class="mode-bar">
+    <button type="button" class="mode-btn active" onclick="switchMode('prova', this)">5 Sabit 100p Final Provası</button>
+    <button type="button" class="mode-btn" onclick="switchMode('test30', this)">30 Soruluk Test Denemesi</button>
+    <button type="button" class="mode-btn" onclick="switchMode('topic', this)">Haftaya Göre Çalış (200 Soru)</button>
+    <button type="button" class="mode-btn" onclick="switchMode('wrong', this)">Yanlışlarımı Tekrar Çöz (<span id="wrong-count">0</span>)</button>
+  </div>
+
+  <!-- MODE 1: 5 FIXED 100P FINAL EXAMS -->
+  <section id="panel-prova" class="panel active">
+    <div id="prova-menu" class="card gold-top">
+      <h2 style="color:var(--brand-navy); margin-bottom:0.35rem;">100 Puanlık Gerçek Final Provaları</h2>
+      <p style="font-size:0.9rem; color:var(--text-secondary);">Her prova <strong>5 Kelime Havuzlu Boşluk (15p) + 20 Test [12 Makro + 8 Mikro] (60p) + 2 Klasik Grafik [1 Makro + 1 Mikro] (25p) = 100 Puan</strong> düzenindedir.</p>
+      <div style="margin-top:0.85rem;">
+        <button type="button" class="btn gold" onclick="startRandomProva()">Rastgele 100p Karma Final Provası Üret &rarr;</button>
+      </div>
+      <div class="prova-grid" id="prova-grid"></div>
+    </div>
+    <div id="prova-runner" style="display:none;"></div>
+  </section>
+
+  <!-- MODE 2: 30 QUESTION TEST-ONLY -->
+  <section id="panel-test30" class="panel">
+    <div class="card gold-top">
+      <h2 style="color:var(--brand-navy); margin-bottom:0.35rem;">30 Soruluk Sadece Test Final Modu</h2>
+      <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:0.9rem;">Final sınavının tamamen çoktan seçmeli test olması senaryosuna göre kendini 30 soruda dene.</p>
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+        <button type="button" class="btn" onclick="startTest30('karma')">Tüm Dönem Karma (18 Makro + 12 Mikro)</button>
+        <button type="button" class="btn gold" onclick="startTest30('makro')">Sadece Makro / Final (30 Soru)</button>
+        <button type="button" class="btn secondary" onclick="startTest30('mikro')">Sadece Mikro / Vize Tekrarı (30 Soru)</button>
+      </div>
+    </div>
+    <div id="test30-runner"></div>
+  </section>
+
+  <!-- MODE 3: TOPIC / WEEK STUDY -->
+  <section id="panel-topic" class="panel">
+    <div class="card">
+      <h2 style="color:var(--brand-navy); margin-bottom:0.25rem;">Haftaya Göre Anlık Açıklamalı Soru Çözümü</h2>
+      <p style="font-size:0.88rem; color:var(--text-secondary);">Seçtiğin haftadaki sorulara tıkladığında doğru/yanlış anında gösterilir; yanlış yaptıkların otomatik olarak Yanlışlarım listesine kaydedilir.</p>
+      <div class="filter-chips" id="week-chips"></div>
+      <div id="topic-list"></div>
+    </div>
+  </section>
+
+  <!-- MODE 4: WRONG RETRY -->
+  <section id="panel-wrong" class="panel">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem; margin-bottom:0.8rem;">
+        <div>
+          <h2 style="color:var(--brand-navy);">Yanlış Yaptığım Sorular</h2>
+          <p style="font-size:0.88rem; color:var(--text-secondary);">Doğru cevapladığın sorular bu listeden otomatik düşer.</p>
+        </div>
+        <button type="button" class="btn secondary" onclick="clearWrongs()">Listeyi Temizle</button>
+      </div>
+      <div id="wrong-list"></div>
+    </div>
+  </section>
+</main>
+
+<script src="final_soru_bankasi.js"></script>
+<script>
+const STORAGE_KEY = 'ybs105_final_progress';
+const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+
+function getProgress() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch (e) { return {}; }
+}
+function saveProgress(p) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch (e) {}
+}
+function addWrong(id) {
+  const p = getProgress();
+  p.wrongIds = p.wrongIds || [];
+  if (!p.wrongIds.includes(id)) p.wrongIds.push(id);
+  saveProgress(p);
+  updateWrongCount();
+}
+function removeWrong(id) {
+  const p = getProgress();
+  p.wrongIds = (p.wrongIds || []).filter(x => x !== id);
+  saveProgress(p);
+  updateWrongCount();
+}
+function clearWrongs() {
+  const p = getProgress();
+  p.wrongIds = [];
+  saveProgress(p);
+  updateWrongCount();
+  renderWrongs();
+}
+function updateWrongCount() {
+  document.getElementById('wrong-count').textContent = String((getProgress().wrongIds || []).length);
+}
+
+function getQById(id) { return window.FINAL_QUESTIONS.find(x => x.id === id); }
+function getClassicById(id) { return window.PROVA_CLASSICS.find(x => x.id === id); }
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function switchMode(mode, btn) {
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + mode).classList.add('active');
+  if (mode === 'topic') renderTopicPanel();
+  if (mode === 'wrong') renderWrongs();
+}
+
+// CLEAN SVG LIBRARY FOR CLASSIC GRAPH SOLUTIONS
+function classicSvg(t) {
+  const ax = (yLbl, xLbl) => `
+    <line x1="55" y1="205" x2="55" y2="25" stroke="#1f2937" stroke-width="2"/>
+    <line x1="55" y1="205" x2="395" y2="205" stroke="#1f2937" stroke-width="2"/>
+    <text x="48" y="20" font-size="10.5" font-weight="700" fill="#1e3a5f">${yLbl}</text>
+    <text x="392" y="222" font-size="10.5" font-weight="700" fill="#1e3a5f" text-anchor="end">${xLbl}</text>`;
+  const wrap = (inner) => `<svg viewBox="0 0 430 238" width="430" height="238" style="border:1px solid #e2e8f0;border-radius:6px;background:#fff;">${inner}</svg>`;
+
+  if (t === 'macro_cycle') return wrap(ax('Reel GSYİH (Y)', 'Zaman (t)') +
+    `<line x1="65" y1="175" x2="380" y2="62" stroke="#16a34a" stroke-width="2" stroke-dasharray="5,4"/>
+     <text x="378" y="54" font-size="9.5" font-weight="700" fill="#166534" text-anchor="end">Trend (Potansiyel)</text>
+     <path d="M 65 168 Q 120 78 175 128 T 285 95 T 375 45" fill="none" stroke="#1e3a5f" stroke-width="2.8"/>
+     <circle cx="122" cy="112" r="4" fill="#dc2626"/><text x="122" y="102" font-size="9.5" font-weight="700" fill="#dc2626" text-anchor="middle">Zirve</text>
+     <circle cx="204" cy="147" r="4" fill="#7c3aed"/><text x="204" y="162" font-size="9.5" font-weight="700" fill="#7c3aed" text-anchor="middle">Dip</text>
+     <text x="165" y="138" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">Daralma</text>
+     <text x="255" y="104" font-size="9" font-weight="700" fill="#166534" text-anchor="middle">Genişleme</text>`);
+
+  if (t === 'macro_flow') return wrap(
+    `<rect x="30" y="92" width="105" height="54" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+     <text x="82" y="116" font-size="11" font-weight="800" fill="#1e3a8a" text-anchor="middle">Hanehalkı</text>
+     <text x="82" y="131" font-size="9" fill="#1e40af" text-anchor="middle">Tüketim / Emek</text>
+     <rect x="295" y="92" width="105" height="54" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+     <text x="347" y="116" font-size="11" font-weight="800" fill="#166534" text-anchor="middle">Firmalar</text>
+     <text x="347" y="131" font-size="9" fill="#15803d" text-anchor="middle">Üretim / Yatırım</text>
+     <rect x="160" y="28" width="110" height="36" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+     <text x="215" y="50" font-size="9.5" font-weight="700" fill="#92400e" text-anchor="middle">Mal Piyasası</text>
+     <rect x="160" y="176" width="110" height="36" rx="5" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.8"/>
+     <text x="215" y="198" font-size="9.5" font-weight="700" fill="#6b21a8" text-anchor="middle">Faktör Piyasası</text>
+     <line x1="82" y1="92" x2="160" y2="48" stroke="#2563eb" stroke-width="2"/>
+     <line x1="270" y1="48" x2="347" y2="92" stroke="#2563eb" stroke-width="2"/>
+     <line x1="347" y1="146" x2="270" y2="192" stroke="#7c3aed" stroke-width="2"/>
+     <line x1="160" y1="192" x2="82" y2="146" stroke="#7c3aed" stroke-width="2"/>
+     <text x="215" y="16" font-size="9.5" font-weight="700" fill="#1e3a5f" text-anchor="middle">GSYİH = C + I + G + NX = Ücret + Rant + Faiz + Kâr</text>
+     <text x="215" y="122" font-size="9.5" font-weight="700" fill="#334155" text-anchor="middle">Kamu + Dış Âlem</text>`);
+
+  if (t === 'money_eq') return wrap(ax('Faiz (r)', 'Para (M)') +
+    `<line x1="95" y1="42" x2="340" y2="188" stroke="#2563eb" stroke-width="2.6"/><text x="345" y="192" font-size="10.5" font-weight="700" fill="#2563eb">Md</text>
+     <line x1="215" y1="35" x2="215" y2="205" stroke="#16a34a" stroke-width="2.8"/><text x="215" y="28" font-size="10.5" font-weight="700" fill="#166534" text-anchor="middle">Ms</text>
+     <circle cx="215" cy="114" r="4.5" fill="#7c3aed"/><text x="225" y="110" font-size="10.5" font-weight="700" fill="#7c3aed">E</text>
+     <line x1="55" y1="114" x2="215" y2="114" stroke="#7c3aed" stroke-dasharray="3,3"/><text x="48" y="118" font-size="10" font-weight="700" fill="#7c3aed" text-anchor="end">r*</text>`);
+
+  if (t === 'money_shift_right') return wrap(ax('Faiz (r)', 'Para (M)') +
+    `<line x1="95" y1="42" x2="340" y2="188" stroke="#2563eb" stroke-width="2.6"/><text x="345" y="192" font-size="10.5" font-weight="700" fill="#2563eb">Md</text>
+     <line x1="185" y1="35" x2="185" y2="205" stroke="#1e3a5f" stroke-width="2.4"/><text x="185" y="28" font-size="10" font-weight="700" text-anchor="middle">Ms1</text>
+     <line x1="265" y1="35" x2="265" y2="205" stroke="#16a34a" stroke-width="2.8"/><text x="265" y="28" font-size="10" font-weight="800" fill="#166534" text-anchor="middle">Ms2</text>
+     <circle cx="185" cy="96" r="4" fill="#1e3a5f"/><circle cx="265" cy="143" r="4.5" fill="#16a34a"/>
+     <line x1="55" y1="96" x2="185" y2="96" stroke="#9ca3af" stroke-dasharray="3,3"/><text x="48" y="100" font-size="9.5" text-anchor="end">r1</text>
+     <line x1="55" y1="143" x2="265" y2="143" stroke="#16a34a" stroke-dasharray="3,3"/><text x="48" y="147" font-size="9.5" font-weight="700" fill="#166534" text-anchor="end">r2 ↓</text>`);
+
+  if (t === 'ad_shifts') return wrap(ax('Fiyat (P)', 'Reel GSYİH (Y)') +
+    `<line x1="125" y1="45" x2="295" y2="188" stroke="#2563eb" stroke-width="2.6"/><text x="298" y="192" font-size="10" font-weight="700" fill="#2563eb">AD1</text>
+     <line x1="185" y1="45" x2="355" y2="188" stroke="#16a34a" stroke-width="2.6"/><text x="358" y="192" font-size="10" font-weight="700" fill="#166534">AD2 ↑</text>
+     <line x1="75" y1="45" x2="245" y2="188" stroke="#dc2626" stroke-width="2.4"/><text x="242" y="200" font-size="10" font-weight="700" fill="#dc2626" text-anchor="middle">AD3 ↓</text>`);
+
+  if (t === 'as_shifts') return wrap(ax('Fiyat (P)', 'Reel GSYİH (Y)') +
+    `<line x1="220" y1="35" x2="220" y2="205" stroke="#7c3aed" stroke-width="2.5"/><text x="220" y="28" font-size="10" font-weight="800" fill="#7c3aed" text-anchor="middle">LAS (YF)</text>
+     <line x1="125" y1="188" x2="315" y2="52" stroke="#1e3a5f" stroke-width="2.5"/><text x="320" y="55" font-size="10" font-weight="700">SAS1</text>
+     <line x1="80" y1="165" x2="270" y2="35" stroke="#dc2626" stroke-width="2.4"/><text x="275" y="42" font-size="9.5" font-weight="700" fill="#dc2626">SAS2 (Maliyet ↑)</text>
+     <line x1="175" y1="195" x2="365" y2="65" stroke="#16a34a" stroke-width="2.4"/><text x="368" y="72" font-size="9.5" font-weight="700" fill="#166534">SAS3 ↑</text>`);
+
+  if (t === 'adas_recession') return wrap(ax('Fiyat (P)', 'Reel GSYİH (Y)') +
+    `<line x1="230" y1="35" x2="230" y2="205" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="5,3"/><text x="230" y="28" font-size="10" font-weight="700" fill="#7c3aed" text-anchor="middle">LAS (YF)</text>
+     <line x1="75" y1="68" x2="320" y2="195" stroke="#2563eb" stroke-width="2.5"/><text x="325" y="198" font-size="10" font-weight="700" fill="#2563eb">AD</text>
+     <line x1="80" y1="185" x2="310" y2="48" stroke="#1e3a5f" stroke-width="2.4"/><text x="315" y="52" font-size="9.5" font-weight="700">SAS1</text>
+     <line x1="130" y1="205" x2="360" y2="68" stroke="#16a34a" stroke-width="2.6"/><text x="363" y="74" font-size="9.5" font-weight="700" fill="#166534">SAS2</text>
+     <circle cx="176" cy="120" r="4" fill="#dc2626"/><text x="166" y="112" font-size="9.5" font-weight="700" fill="#dc2626" text-anchor="end">E1(Y1)</text>
+     <circle cx="230" cy="148" r="4.5" fill="#16a34a"/><text x="242" y="154" font-size="9.5" font-weight="700" fill="#166534">E2(YF)</text>`);
+
+  if (t === 'adas_stagflation') return wrap(ax('Fiyat (P)', 'Reel GSYİH (Y)') +
+    `<line x1="100" y1="45" x2="345" y2="192" stroke="#2563eb" stroke-width="2.6"/><text x="350" y="195" font-size="10" font-weight="700" fill="#2563eb">AD</text>
+     <line x1="100" y1="190" x2="345" y2="48" stroke="#1e3a5f" stroke-width="2.4"/><text x="350" y="52" font-size="10" font-weight="700">SAS1</text>
+     <line x1="65" y1="158" x2="295" y2="28" stroke="#dc2626" stroke-width="2.8"/><text x="300" y="34" font-size="9.5" font-weight="800" fill="#dc2626">SAS2 (Şok)</text>
+     <circle cx="222" cy="118" r="4" fill="#1e3a5f"/><text x="234" y="124" font-size="9.5" font-weight="700">E1</text>
+     <circle cx="182" cy="94" r="4.5" fill="#dc2626"/><text x="172" y="86" font-size="9.5" font-weight="800" fill="#dc2626" text-anchor="end">E2(P↑,Y↓)</text>`);
+
+  if (t === 'crowding_out') return wrap(
+    `<line x1="42" y1="192" x2="42" y2="42" stroke="#1f2937" stroke-width="1.8"/><line x1="42" y1="192" x2="195" y2="192" stroke="#1f2937" stroke-width="1.8"/>
+     <text x="118" y="28" font-size="10" font-weight="800" fill="#1e3a5f" text-anchor="middle">Para Piyasası (r–M)</text>
+     <line x1="120" y1="48" x2="120" y2="192" stroke="#16a34a" stroke-width="2.4"/><text x="120" y="42" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">Ms</text>
+     <line x1="62" y1="88" x2="175" y2="175" stroke="#2563eb" stroke-width="2.2"/><text x="177" y="178" font-size="9" fill="#2563eb">Md1</text>
+     <line x1="88" y1="58" x2="188" y2="138" stroke="#dc2626" stroke-width="2.4"/><text x="188" y="132" font-size="9" font-weight="700" fill="#dc2626">Md2</text>
+     <line x1="240" y1="192" x2="240" y2="42" stroke="#1f2937" stroke-width="1.8"/><line x1="240" y1="192" x2="398" y2="192" stroke="#1f2937" stroke-width="1.8"/>
+     <text x="318" y="28" font-size="10" font-weight="800" fill="#1e3a5f" text-anchor="middle">Yatırım (r–I)</text>
+     <line x1="265" y1="58" x2="380" y2="178" stroke="#7c3aed" stroke-width="2.4"/><text x="382" y="182" font-size="9" fill="#7c3aed">I(r)</text>
+     <line x1="42" y1="132" x2="335" y2="132" stroke="#9ca3af" stroke-dasharray="3,3"/><text x="38" y="136" font-size="9" text-anchor="end">r0</text>
+     <line x1="42" y1="84" x2="290" y2="84" stroke="#dc2626" stroke-dasharray="3,3"/><text x="38" y="88" font-size="9" font-weight="700" fill="#dc2626" text-anchor="end">r1↑</text>
+     <line x1="335" y1="132" x2="335" y2="192" stroke="#9ca3af" stroke-dasharray="3,3"/><text x="335" y="205" font-size="9" text-anchor="middle">I0</text>
+     <line x1="290" y1="84" x2="290" y2="192" stroke="#dc2626" stroke-dasharray="3,3"/><text x="290" y="205" font-size="9" font-weight="700" fill="#dc2626" text-anchor="middle">I1↓</text>
+     <text x="215" y="226" font-size="9.5" font-weight="700" fill="#991b1b" text-anchor="middle">G ↑ → Y ↑ → Md ↑ → r ↑ → Özel Yatırım I Azalır</text>`);
+
+  if (t === 'supply_side') return wrap(ax('Fiyat (P)', 'Reel GSYİH (Y)') +
+    `<line x1="100" y1="45" x2="345" y2="190" stroke="#2563eb" stroke-width="2.5"/><text x="350" y="194" font-size="10" font-weight="700" fill="#2563eb">AD</text>
+     <line x1="85" y1="185" x2="290" y2="48" stroke="#1e3a5f" stroke-width="2.4"/><text x="295" y="52" font-size="10" font-weight="700">AS1</text>
+     <line x1="150" y1="198" x2="355" y2="62" stroke="#16a34a" stroke-width="2.8"/><text x="360" y="68" font-size="10" font-weight="800" fill="#166534">AS2</text>
+     <circle cx="195" cy="102" r="4" fill="#1e3a5f"/><circle cx="240" cy="128" r="4.5" fill="#16a34a"/>
+     <text x="215" y="226" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">AS Sağa Kayar → Reel GSYİH Artar (Y↑), Fiyat Düşer (P↓)</text>`);
+
+  if (t === 'ppf_main') return wrap(ax('Tereyağı', 'Bilgisayar') +
+    `<path d="M 55 52 Q 255 62 300 205" fill="none" stroke="#1e3a5f" stroke-width="2.8"/>
+     <circle cx="165" cy="145" r="4" fill="#dc2626"/><text x="165" y="160" font-size="9.5" font-weight="700" fill="#dc2626" text-anchor="middle">G (İşsizlik)</text>
+     <circle cx="285" cy="78" r="4" fill="#7c3aed"/><text x="294" y="82" font-size="9.5" font-weight="700" fill="#7c3aed">H (İmkânsız)</text>
+     <circle cx="215" cy="96" r="4" fill="#16a34a"/><text x="215" y="86" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">Etkin</text>`);
+
+  if (t === 'tu_mu') return wrap(
+    `<line x1="65" y1="100" x2="65" y2="18" stroke="#1f2937" stroke-width="1.8"/><line x1="65" y1="100" x2="365" y2="100" stroke="#1f2937" stroke-width="1.8"/>
+     <text x="58" y="24" font-size="9.5" font-weight="700" text-anchor="end">TU</text>
+     <path d="M 65 100 Q 185 15 260 32 Q 305 42 330 68" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+     <line x1="65" y1="215" x2="65" y2="128" stroke="#1f2937" stroke-width="1.8"/><line x1="65" y1="185" x2="365" y2="185" stroke="#1f2937" stroke-width="1.8"/>
+     <text x="58" y="136" font-size="9.5" font-weight="700" text-anchor="end">MU</text>
+     <line x1="90" y1="132" x2="325" y2="205" stroke="#dc2626" stroke-width="2.5"/>
+     <line x1="258" y1="32" x2="258" y2="185" stroke="#7c3aed" stroke-dasharray="3,3"/>
+     <circle cx="258" cy="32" r="4" fill="#7c3aed"/><circle cx="258" cy="185" r="4" fill="#7c3aed"/>
+     <text x="258" y="222" font-size="9.5" font-weight="700" fill="#7c3aed" text-anchor="middle">Doyum (Q=5, MU=0)</text>`);
+
+  if (t === 'demand_move_shift') return wrap(
+    `<line x1="42" y1="192" x2="42" y2="42" stroke="#1f2937" stroke-width="1.8"/><line x1="42" y1="192" x2="190" y2="192" stroke="#1f2937" stroke-width="1.8"/>
+     <text x="115" y="28" font-size="10" font-weight="800" fill="#1e3a5f" text-anchor="middle">Hareket (Fiyat)</text>
+     <line x1="65" y1="58" x2="175" y2="175" stroke="#2563eb" stroke-width="2.6"/>
+     <circle cx="98" cy="94" r="3.5" fill="#dc2626"/><circle cx="140" cy="138" r="3.5" fill="#dc2626"/>
+     <line x1="242" y1="192" x2="242" y2="42" stroke="#1f2937" stroke-width="1.8"/><line x1="242" y1="192" x2="395" y2="192" stroke="#1f2937" stroke-width="1.8"/>
+     <text x="318" y="28" font-size="10" font-weight="800" fill="#1e3a5f" text-anchor="middle">Kayma (Fiyat Dışı)</text>
+     <line x1="275" y1="58" x2="355" y2="175" stroke="#2563eb" stroke-width="2.4"/>
+     <line x1="312" y1="58" x2="392" y2="175" stroke="#16a34a" stroke-width="2.4"/><text x="392" y="166" font-size="9" font-weight="700" fill="#166534">D2</text>
+     <line x1="246" y1="70" x2="318" y2="175" stroke="#dc2626" stroke-width="2.2"/><text x="316" y="186" font-size="9" font-weight="700" fill="#dc2626">D3</text>`);
+
+  if (t === 'simul_equal') return wrap(ax('Fiyat (P)', 'Miktar (Q)') +
+    `<line x1="85" y1="52" x2="275" y2="188" stroke="#2563eb" stroke-width="2.2"/><text x="278" y="192" font-size="9" fill="#2563eb">D1</text>
+     <line x1="155" y1="52" x2="345" y2="188" stroke="#16a34a" stroke-width="2.4"/><text x="348" y="192" font-size="9" font-weight="700" fill="#166534">D2</text>
+     <line x1="85" y1="188" x2="275" y2="52" stroke="#1e3a5f" stroke-width="2.2"/><text x="278" y="55" font-size="9">S1</text>
+     <line x1="155" y1="188" x2="345" y2="52" stroke="#d97706" stroke-width="2.4"/><text x="348" y="55" font-size="9" font-weight="700" fill="#d97706">S2</text>
+     <line x1="55" y1="120" x2="250" y2="120" stroke="#9ca3af" stroke-dasharray="3,3"/>
+     <circle cx="180" cy="120" r="4" fill="#1e3a5f"/><circle cx="250" cy="120" r="4.5" fill="#16a34a"/>
+     <text x="215" y="224" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">P Sabit Kalır, Q Kesinlikle Artar (e1 → e2)</text>`);
+
+  if (t === 'linear_elasticity') return wrap(ax('Fiyat (P)', 'Miktar (Q)') +
+    `<line x1="55" y1="38" x2="355" y2="205" stroke="#2563eb" stroke-width="2.8"/>
+     <circle cx="205" cy="121" r="4.5" fill="#7c3aed"/><text x="216" y="116" font-size="9.5" font-weight="700" fill="#7c3aed">|Ed| = 1</text>
+     <text x="72" y="34" font-size="9.5" font-weight="700" fill="#dc2626">|Ed| = ∞</text>
+     <text x="355" y="196" font-size="9.5" font-weight="700" fill="#dc2626" text-anchor="middle">|Ed| = 0</text>
+     <text x="145" y="75" font-size="9.5" font-weight="700" fill="#166534">|Ed| &gt; 1 (Esnek)</text>
+     <text x="285" y="160" font-size="9.5" font-weight="700" fill="#92400e">|Ed| &lt; 1 (İnelastik)</text>`);
+
+  if (t === 'pc_vs_monopoly') return wrap(ax('P', 'Q') +
+    `<line x1="75" y1="42" x2="345" y2="180" stroke="#2563eb" stroke-width="2.5"/><text x="350" y="183" font-size="9.5" font-weight="700" fill="#2563eb">D=AR</text>
+     <line x1="75" y1="42" x2="210" y2="195" stroke="#7c3aed" stroke-width="2.4"/><text x="214" y="198" font-size="9.5" font-weight="700" fill="#7c3aed">MR</text>
+     <line x1="55" y1="138" x2="355" y2="138" stroke="#16a34a" stroke-width="2.2"/><text x="360" y="142" font-size="9.5" font-weight="700" fill="#166534">MC=S</text>
+     <line x1="160" y1="85" x2="160" y2="205" stroke="#dc2626" stroke-dasharray="3,3"/><text x="160" y="218" font-size="9.5" font-weight="700" fill="#dc2626" text-anchor="middle">Qm</text>
+     <line x1="262" y1="138" x2="262" y2="205" stroke="#16a34a" stroke-dasharray="3,3"/><text x="262" y="218" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">Qc</text>
+     <line x1="55" y1="85" x2="160" y2="85" stroke="#dc2626" stroke-dasharray="3,3"/><text x="48" y="89" font-size="9.5" font-weight="700" fill="#dc2626" text-anchor="end">Pm</text>
+     <text x="48" y="142" font-size="9.5" font-weight="700" fill="#166534" text-anchor="end">Pc</text>`);
+
+  if (t === 'ext_neg') return wrap(ax('P, MC, MB', 'Q') +
+    `<polygon points="195,105 250,78 250,129" fill="#fee2e2" stroke="#fca5a5"/>
+     <line x1="75" y1="52" x2="355" y2="175" stroke="#2563eb" stroke-width="2.5"/><text x="360" y="178" font-size="9.5" font-weight="700" fill="#2563eb">PMB=SMB</text>
+     <line x1="80" y1="196" x2="355" y2="78" stroke="#1e3a5f" stroke-width="2.4"/><text x="360" y="80" font-size="9.5" font-weight="700">PMC</text>
+     <line x1="65" y1="158" x2="340" y2="40" stroke="#dc2626" stroke-width="2.6"/><text x="345" y="44" font-size="9.5" font-weight="700" fill="#dc2626">SMC</text>
+     <line x1="195" y1="105" x2="195" y2="205" stroke="#dc2626" stroke-dasharray="3,3"/><text x="195" y="218" font-size="9.5" font-weight="700" fill="#dc2626" text-anchor="middle">QS</text>
+     <line x1="250" y1="129" x2="250" y2="205" stroke="#1e3a5f" stroke-dasharray="3,3"/><text x="250" y="218" font-size="9.5" font-weight="700" text-anchor="middle">QP</text>
+     <line x1="250" y1="78" x2="250" y2="129" stroke="#16a34a" stroke-width="3"/><text x="260" y="106" font-size="9" font-weight="800" fill="#166534">KL (Vergi)</text>`);
+
+  if (t === 'floor_wage') return wrap(ax('Ücret (W)', 'Emek (L)') +
+    `<line x1="85" y1="45" x2="345" y2="188" stroke="#2563eb" stroke-width="2.5"/><text x="350" y="191" font-size="10" font-weight="700" fill="#2563eb">DL</text>
+     <line x1="85" y1="188" x2="345" y2="45" stroke="#16a34a" stroke-width="2.5"/><text x="350" y="49" font-size="10" font-weight="700" fill="#166534">SL</text>
+     <line x1="55" y1="78" x2="355" y2="78" stroke="#dc2626" stroke-width="2.6"/><text x="48" y="82" font-size="9.5" font-weight="700" fill="#dc2626" text-anchor="end">Asgari</text>
+     <line x1="145" y1="78" x2="145" y2="205" stroke="#dc2626" stroke-dasharray="3,3"/><text x="145" y="218" font-size="9" text-anchor="middle">L1(6M)</text>
+     <line x1="285" y1="78" x2="285" y2="205" stroke="#dc2626" stroke-dasharray="3,3"/><text x="285" y="218" font-size="9" text-anchor="middle">L2(11M)</text>
+     <text x="215" y="68" font-size="9.5" font-weight="800" fill="#991b1b" text-anchor="middle">İşsizlik (L2 − L1 = 5M)</text>`);
+
+  if (t === 'ceiling_gen') return wrap(ax('Fiyat (P)', 'Miktar (Q)') +
+    `<line x1="85" y1="42" x2="345" y2="188" stroke="#2563eb" stroke-width="2.5"/><text x="350" y="191" font-size="10" font-weight="700" fill="#2563eb">D</text>
+     <line x1="85" y1="188" x2="345" y2="42" stroke="#16a34a" stroke-width="2.5"/><text x="350" y="46" font-size="10" font-weight="700" fill="#166534">S</text>
+     <line x1="55" y1="152" x2="355" y2="152" stroke="#dc2626" stroke-width="2.6"/><text x="48" y="156" font-size="9.5" font-weight="700" fill="#dc2626" text-anchor="end">Tavan</text>
+     <line x1="150" y1="78" x2="150" y2="205" stroke="#dc2626" stroke-dasharray="3,3"/><text x="150" y="218" font-size="9" text-anchor="middle">Q1</text>
+     <line x1="280" y1="152" x2="280" y2="205" stroke="#dc2626" stroke-dasharray="3,3"/><text x="280" y="218" font-size="9" text-anchor="middle">Q3</text>
+     <line x1="55" y1="78" x2="150" y2="78" stroke="#7c3aed" stroke-dasharray="3,3"/><text x="48" y="82" font-size="9.5" font-weight="800" fill="#7c3aed" text-anchor="end">PK</text>
+     <circle cx="150" cy="78" r="4" fill="#7c3aed"/>
+     <text x="215" y="168" font-size="9.5" font-weight="800" fill="#991b1b" text-anchor="middle">Kıtlık (Q3 − Q1)</text>`);
+
+  // tax_inelastic_d
+  return wrap(ax('Fiyat (P)', 'Miktar (Q)') +
+    `<line x1="185" y1="32" x2="245" y2="198" stroke="#2563eb" stroke-width="2.8"/><text x="250" y="198" font-size="9.5" font-weight="700" fill="#2563eb">D (Dik)</text>
+     <line x1="85" y1="182" x2="355" y2="82" stroke="#16a34a" stroke-width="2.4"/><text x="360" y="86" font-size="9.5" fill="#166534">S</text>
+     <line x1="85" y1="132" x2="355" y2="32" stroke="#dc2626" stroke-width="2.6"/><text x="360" y="36" font-size="9.5" font-weight="700" fill="#dc2626">ST (+20 TL)</text>
+     <line x1="55" y1="133" x2="220" y2="133" stroke="#9ca3af" stroke-dasharray="3,3"/><text x="48" y="137" font-size="9" text-anchor="end">40</text>
+     <line x1="55" y1="90" x2="205" y2="90" stroke="#dc2626" stroke-dasharray="3,3"/><text x="48" y="94" font-size="9" font-weight="700" fill="#dc2626" text-anchor="end">55</text>
+     <text x="295" y="128" font-size="9" font-weight="700" fill="#991b1b">Tüketici: 15 TL • Üretici: 5 TL</text>`);
+}
+
+// MODE 1: PROVALAR
+let activeExam = null;
+let examAnswers = {};
+let examTimer = null;
+let examSeconds = 3600;
+let examSubmitted = false;
+
+function renderProvaMenu() {
+  document.getElementById('prova-grid').innerHTML = window.FINAL_PROVALARI.map((e, i) => `
+    <div class="prova-tile">
+      <span class="prova-meta">Prova ${i + 1} • 100 Puan • 60 dk</span>
+      <h3>${e.title}</h3>
+      <p>${e.desc}</p>
+      <button type="button" class="btn" onclick="startFixedProva('${e.id}')">Bu Provayı Başlat &rarr;</button>
+    </div>
+  `).join('');
+}
+
+function startFixedProva(id) {
+  const found = window.FINAL_PROVALARI.find(x => x.id === id);
+  if (!found) return;
+  activeExam = {
+    label: found.title,
+    blanks: found.blanks,
+    mcqs: found.mcqIds.map(getQById).filter(Boolean),
+    classics: found.classicIds.map(getClassicById).filter(Boolean),
+    isFullProva: true
+  };
+  launchExam('prova-runner', 'prova-menu');
+}
+
+function startRandomProva() {
+  const makro = shuffle(window.FINAL_QUESTIONS.filter(x => x.period === 'makro')).slice(0, 12);
+  const mikro = shuffle(window.FINAL_QUESTIONS.filter(x => x.period === 'mikro')).slice(0, 8);
+  const cm = shuffle(window.PROVA_CLASSICS.filter(x => x.period === 'makro'))[0];
+  const ck = shuffle(window.PROVA_CLASSICS.filter(x => x.period === 'mikro'))[0];
+  const bl = shuffle(window.FINAL_PROVALARI)[0].blanks;
+  activeExam = {
+    label: 'Rastgele 100p Karma Final Provası',
+    blanks: bl,
+    mcqs: makro.concat(mikro),
+    classics: [cm, ck],
+    isFullProva: true
+  };
+  launchExam('prova-runner', 'prova-menu');
+}
+
+function startTest30(type) {
+  let pool = [];
+  if (type === 'karma') {
+    pool = shuffle(window.FINAL_QUESTIONS.filter(x => x.period === 'makro')).slice(0, 18)
+      .concat(shuffle(window.FINAL_QUESTIONS.filter(x => x.period === 'mikro')).slice(0, 12));
+  } else {
+    pool = shuffle(window.FINAL_QUESTIONS.filter(x => x.period === type)).slice(0, 30);
+  }
+  activeExam = {
+    label: type === 'karma' ? '30 Soruluk Karma Final Testi' : (type === 'makro' ? '30 Soruluk Makro Final Testi' : '30 Soruluk Mikro Tekrar Testi'),
+    blanks: null,
+    mcqs: pool,
+    classics: [],
+    isFullProva: false
+  };
+  launchExam('test30-runner', null);
+}
+
+function launchExam(runnerId, menuId) {
+  if (examTimer) clearInterval(examTimer);
+  examAnswers = {};
+  examSubmitted = false;
+  examSeconds = activeExam.isFullProva ? 3600 : 2700;
+  if (menuId) document.getElementById(menuId).style.display = 'none';
+  const r = document.getElementById(runnerId);
+  r.style.display = 'block';
+
+  let html = `
+    <div class="exam-sticky">
+      <div><strong>${activeExam.label}</strong></div>
+      <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+        <span class="timer-badge" id="ex-timer">60:00</span>
+        <button type="button" class="btn gold" onclick="submitExam('${runnerId}')">Sınavı Bitir &amp; Puanla</button>
+        ${menuId ? `<button type="button" class="btn secondary" onclick="backToMenu()">Listeye Dön</button>` : ''}
+      </div>
+    </div>
+    <div id="ex-result"></div>
+  `;
+
+  if (activeExam.blanks) {
+    const opts = `<option value="">— Seç —</option>` + activeExam.blanks.bank.map(w => `<option value="${w}">${w}</option>`).join('');
+    html += `<div class="section-head">Bölüm 1: Kelime Havuzlu Boşluk Doldurma (5 × 3 = 15 Puan)</div>
+      <div class="word-bank">${activeExam.blanks.bank.map(w => `<span class="wb-chip">${w}</span>`).join('')}</div>`;
+    activeExam.blanks.items.forEach((it, i) => {
+      html += `<div class="blank-row" id="pbr-${i}"><strong>${i+1}.</strong> ${it.pre} <select class="blank-sel" id="pbs-${i}">${opts}</select> ${it.post}<div id="pbf-${i}" style="font-size:0.83rem;font-weight:700;margin-top:4px;"></div></div>`;
+    });
+  }
+
+  const perQ = activeExam.isFullProva ? 3 : (100 / activeExam.mcqs.length);
+  html += `<div class="section-head">Bölüm ${activeExam.blanks ? '2' : '1'}: Çoktan Seçmeli Test (${activeExam.mcqs.length} Soru • ${activeExam.isFullProva ? '60 Puan' : '100 Puan'})</div>`;
+  activeExam.mcqs.forEach((q, idx) => {
+    html += `
+      <div class="q-card" id="exq-${idx}">
+        <div class="q-meta">
+          <span>Soru ${idx+1} • ${q.week} • ${q.topic}</span>
+          <span class="q-pill ${q.period}">${q.period === 'makro' ? 'Makro' : 'Mikro'}</span>
+        </div>
+        <div class="q-text">${q.q}</div>
+        <div class="opt-list">
+          ${q.opts.map((o, oi) => `
+            <button type="button" class="opt-btn" id="exopt-${idx}-${oi}" onclick="pickExamOpt(${idx}, ${oi})">
+              <span class="opt-letter">${LETTERS[oi]})</span><span>${o}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div class="q-exp" id="exexp-${idx}">${q.exp}</div>
+      </div>
+    `;
+  });
+
+  if (activeExam.classics.length) {
+    html += `<div class="section-head">Bölüm 3: Klasik Grafik Çizimi (2 × 12,5 = 25 Puan)</div>`;
+    activeExam.classics.forEach((c, ci) => {
+      html += `
+        <div class="classic-card">
+          <h3 style="color:#744210;margin-bottom:0.3rem;">Klasik ${ci+1} (12,5 Puan): ${c.title}</h3>
+          <p style="font-size:0.9rem;margin-bottom:0.65rem;">${c.prompt}</p>
+          <button type="button" class="btn secondary" onclick="toggleClassicSol(${ci})">Çözüm Grafiğini ve Öz-Puanlama Rubriğini Göster / Gizle</button>
+          <div class="classic-sol" id="csol-${ci}">
+            ${classicSvg(c.svgType)}
+            <strong style="display:block;margin-bottom:0.3rem;color:var(--brand-navy);">Öz-Puanlama Kontrol Listesi:</strong>
+            <ul class="rubric-list">${c.rubric.map(r => `<li><label><input type="checkbox" style="margin-right:6px;">${r}</label></li>`).join('')}</ul>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  r.innerHTML = html;
+  updateTimerLabel();
+  examTimer = setInterval(() => {
+    examSeconds--;
+    if (examSeconds <= 0) { clearInterval(examTimer); submitExam(runnerId); }
+    else updateTimerLabel();
+  }, 1000);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateTimerLabel() {
+  const el = document.getElementById('ex-timer');
+  if (!el) return;
+  const m = Math.floor(examSeconds / 60);
+  const s = examSeconds % 60;
+  el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+
+function pickExamOpt(idx, oi) {
+  if (examSubmitted) return;
+  examAnswers[idx] = oi;
+  for (let k = 0; k < 5; k++) {
+    const b = document.getElementById(`exopt-${idx}-${k}`);
+    if (b) b.classList.toggle('selected', k === oi);
+  }
+}
+
+function toggleClassicSol(ci) {
+  const el = document.getElementById('csol-' + ci);
+  el.style.display = el.style.display === 'block' ? 'none' : 'block';
+}
+
+function submitExam(runnerId) {
+  if (examSubmitted) return;
+  examSubmitted = true;
+  if (examTimer) clearInterval(examTimer);
+
+  let blankScore = 0;
+  if (activeExam.blanks) {
+    activeExam.blanks.items.forEach((it, i) => {
+      const sel = document.getElementById('pbs-' + i);
+      const row = document.getElementById('pbr-' + i);
+      const fb = document.getElementById('pbf-' + i);
+      if (sel.value === it.ans) {
+        blankScore += 3;
+        row.classList.add('ok');
+        fb.style.color = 'var(--ok-text)';
+        fb.textContent = 'Doğru (+3p)';
+      } else {
+        row.classList.add('err');
+        fb.style.color = 'var(--err-text)';
+        fb.textContent = `Doğru cevap: ${it.ans}`;
+      }
+    });
+  }
+
+  let okCount = 0;
+  activeExam.mcqs.forEach((q, idx) => {
+    const picked = examAnswers[idx];
+    const corrBtn = document.getElementById(`exopt-${idx}-${q.ans}`);
+    if (corrBtn) corrBtn.classList.add('correct');
+    if (picked === q.ans) {
+      okCount++;
+      removeWrong(q.id);
+    } else {
+      addWrong(q.id);
+      if (picked !== undefined) {
+        const wBtn = document.getElementById(`exopt-${idx}-${picked}`);
+        if (wBtn) wBtn.classList.add('wrong');
+      }
+    }
+    const exp = document.getElementById(`exexp-${idx}`);
+    if (exp) exp.style.display = 'block';
+  });
+
+  const testScore = activeExam.isFullProva ? (okCount * 3) : Math.round((okCount / activeExam.mcqs.length) * 100);
+  const autoTotal = activeExam.isFullProva ? (blankScore + testScore) : testScore;
+
+  const p = getProgress();
+  p.lastExam = { score: autoTotal, label: activeExam.isFullProva ? `${autoTotal}/75 (+25p klasik)` : `${autoTotal}/100` };
+  saveProgress(p);
+
+  document.getElementById('ex-result').innerHTML = `
+    <div class="result-banner">
+      <h3>Sınav Değerlendirme Özeti</h3>
+      ${activeExam.isFullProva
+        ? `<p>Boşluk Doldurma: <strong>${blankScore} / 15 Puan</strong> • Test: <strong>${okCount}/${activeExam.mcqs.length} doğru (${testScore} / 60 Puan)</strong> • Otomatik Toplam: <strong>${autoTotal} / 75 Puan</strong> (+25 puanlık klasik grafikleri aşağıdan açıp kendi kâğıdına göre ekle).</p>`
+        : `<p>Doğru Sayısı: <strong>${okCount} / ${activeExam.mcqs.length}</strong> • Puan: <strong>${testScore} / 100</strong>. Yanlışların otomatik olarak "Yanlışlarım" listesine kaydedildi.</p>`
+      }
+    </div>
+  `;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function backToMenu() {
+  if (examTimer) clearInterval(examTimer);
+  document.getElementById('prova-runner').style.display = 'none';
+  document.getElementById('prova-menu').style.display = 'block';
+}
+
+// MODE 3: TOPIC / WEEK STUDY
+let selectedWeek = 'H.9';
+function renderTopicPanel() {
+  const weeks = ['Tümü','H.9','H.10','H.11','H.12','B.10','H.13','H.14','H.15','H.1','H.2','H.3','H.4','H.5','H.6','B.6','H.7'];
+  document.getElementById('week-chips').innerHTML = weeks.map(w =>
+    `<button type="button" class="fchip ${w === selectedWeek ? 'active' : ''}" onclick="setWeekFilter('${w}')">${w}</button>`
+  ).join('');
+  const list = window.FINAL_QUESTIONS.filter(q => selectedWeek === 'Tümü' || q.week === selectedWeek);
+  document.getElementById('topic-list').innerHTML = list.map(q => renderInstantQ(q, 't')).join('');
+}
+function setWeekFilter(w) { selectedWeek = w; renderTopicPanel(); }
+
+function renderInstantQ(q, prefix) {
+  return `
+    <div class="q-card" id="${prefix}q-${q.id}">
+      <div class="q-meta">
+        <span>${q.id} • ${q.week} • ${q.topic}</span>
+        <span class="q-pill ${q.period}">${q.period === 'makro' ? 'Makro' : 'Mikro'}</span>
+      </div>
+      <div class="q-text">${q.q}</div>
+      <div class="opt-list">
+        ${q.opts.map((o, oi) => `
+          <button type="button" class="opt-btn" onclick="answerInstant('${prefix}', '${q.id}', ${oi})">
+            <span class="opt-letter">${LETTERS[oi]})</span><span>${o}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="q-exp" id="${prefix}exp-${q.id}">${q.exp}</div>
+    </div>
+  `;
+}
+
+function answerInstant(prefix, qid, oi) {
+  const q = getQById(qid);
+  const card = document.getElementById(`${prefix}q-${qid}`);
+  const btns = card.querySelectorAll('.opt-btn');
+  btns.forEach(b => b.classList.remove('correct', 'wrong'));
+  btns[q.ans].classList.add('correct');
+  if (oi === q.ans) {
+    removeWrong(qid);
+  } else {
+    btns[oi].classList.add('wrong');
+    addWrong(qid);
+  }
+  document.getElementById(`${prefix}exp-${qid}`).style.display = 'block';
+}
+
+// MODE 4: WRONGS
+function renderWrongs() {
+  const ids = getProgress().wrongIds || [];
+  const el = document.getElementById('wrong-list');
+  if (!ids.length) {
+    el.innerHTML = '<p style="color:var(--ok-text);font-weight:700;padding:1rem 0;">Şu an kayıtlı yanlış sorun yok. Harika gidiyorsun!</p>';
+    return;
+  }
+  el.innerHTML = ids.map(getQById).filter(Boolean).map(q => renderInstantQ(q, 'w')).join('');
+}
+
+renderProvaMenu();
+updateWrongCount();
+</script>
+</body>
+</html>

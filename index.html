@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YBS105 Genel İktisat — Final ve Tüm Dönem Çalışma Portalı</title>
+    <style>
+        :root {
+            --bg-page: #f4f5f7;
+            --bg-card: #ffffff;
+            --text-primary: #1a202c;
+            --text-secondary: #4a5568;
+            --brand-navy: #1e3a5f;
+            --brand-navy-light: #2c5282;
+            --accent-gold: #c89d54;
+            --border-color: #e2e8f0;
+            --success-bg: #f0fff4;
+            --success-border: #38a169;
+            --success-text: #22543d;
+            --warning-bg: #fffff0;
+            --warning-border: #d69e2e;
+            --warning-text: #744210;
+            --danger-bg: #fff5f5;
+            --danger-border: #e53e3e;
+            --danger-text: #742a2a;
+            --info-bg: #ebf8ff;
+            --info-border: #3182ce;
+            --info-text: #2b6cb0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--brand-navy);
+            color: #ffffff;
+            padding: 2.1rem 1.5rem;
+            border-bottom: 4px solid var(--accent-gold);
+        }
+
+        .header-container {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .course-tag {
+            display: inline-block;
+            background-color: rgba(200, 157, 84, 0.22);
+            color: #f6e0b5;
+            border: 1px solid var(--accent-gold);
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            margin-bottom: 0.7rem;
+            text-transform: uppercase;
+        }
+
+        header h1 {
+            font-size: 1.88rem;
+            font-weight: 700;
+            margin-bottom: 0.45rem;
+            letter-spacing: -0.2px;
+        }
+
+        header p {
+            color: #cbd5e0;
+            font-size: 0.98rem;
+            max-width: 820px;
+        }
+
+        .portal-nav {
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+        }
+
+        .portal-nav-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: flex;
+            gap: 0.5rem;
+            padding: 0.68rem 1.5rem;
+            overflow-x: auto;
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.48rem 0.95rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            transition: all 0.15s;
+        }
+
+        .nav-link:hover { background-color: #edf2f7; color: var(--brand-navy); }
+        .nav-link.active { background-color: var(--brand-navy); color: #ffffff; }
+
+        main {
+            max-width: 1140px;
+            margin: 1.85rem auto 3rem;
+            padding: 0 1.5rem;
+        }
+
+        .exam-banner {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-left: 5px solid var(--accent-gold);
+            border-radius: 8px;
+            padding: 1.35rem 1.5rem;
+            margin-bottom: 1.75rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .exam-banner-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .exam-banner h2 { font-size: 1.15rem; color: var(--brand-navy); }
+
+        .scope-badge {
+            background-color: var(--info-bg);
+            color: var(--info-text);
+            border: 1px solid #bee3f8;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+        }
+
+        .format-pills {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 0.75rem;
+            margin-top: 0.9rem;
+        }
+
+        .format-pill {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 0.7rem 0.9rem;
+            font-size: 0.88rem;
+        }
+
+        .format-pill strong {
+            display: block;
+            color: var(--brand-navy);
+            font-size: 0.95rem;
+        }
+
+        /* Progress Bar Card */
+        .progress-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.15rem 1.4rem;
+            margin-bottom: 1.75rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+
+        .progress-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .progress-top h3 { font-size: 1rem; color: var(--brand-navy); }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 11px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 0.75rem;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--brand-navy) 0%, var(--accent-gold) 100%);
+            transition: width 0.3s ease;
+        }
+
+        .stats-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem 1.4rem;
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+        }
+
+        .stats-row strong { color: var(--brand-navy); }
+
+        .section-heading {
+            font-size: 1.25rem;
+            color: var(--brand-navy);
+            margin: 2rem 0 1rem;
+            padding-bottom: 0.45rem;
+            border-bottom: 2px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+            gap: 1.1rem;
+        }
+
+        .module-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--brand-navy);
+            border-radius: 8px;
+            padding: 1.3rem 1.35rem;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+        }
+
+        .module-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(30, 58, 95, 0.11);
+            border-top-color: var(--accent-gold);
+        }
+
+        .module-card.gold-top { border-top-color: var(--accent-gold); }
+
+        .module-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--brand-navy-light);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .module-badge {
+            background: #edf2f7;
+            color: var(--brand-navy);
+            padding: 0.18rem 0.55rem;
+            border-radius: 999px;
+            font-size: 0.74rem;
+        }
+
+        .module-card h3 { font-size: 1.08rem; color: var(--brand-navy); }
+        .module-card p { font-size: 0.88rem; color: var(--text-secondary); flex: 1; }
+        .module-cta { font-size: 0.88rem; font-weight: 700; color: var(--brand-navy); margin-top: 0.35rem; }
+
+        /* Weeks Filter & Grid */
+        .filter-row {
+            display: flex;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .filter-btn {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 0.38rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .filter-btn.active {
+            background: var(--brand-navy);
+            color: #fff;
+            border-color: var(--brand-navy);
+        }
+
+        .weeks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 0.9rem;
+        }
+
+        .week-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--brand-navy);
+            border-radius: 7px;
+            padding: 0.95rem 1.05rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .week-card.makro { border-left-color: #b7791f; }
+        .week-card.bonus { border-left-color: #6b46c1; }
+        .week-card.done { background: var(--success-bg); border-color: #9ae6b4; border-left-color: var(--success-border); }
+
+        .week-card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .week-pill {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.14rem 0.5rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .week-pill.mikro { background: #ebf8ff; color: #2b6cb0; }
+        .week-pill.makro { background: #fefcbf; color: #744210; }
+        .week-pill.bonus { background: #faf5ff; color: #553c9a; }
+
+        .week-card h4 { font-size: 0.95rem; color: var(--brand-navy); line-height: 1.35; }
+        .week-card .pages { font-size: 0.78rem; color: #718096; }
+
+        .week-card-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 0.35rem;
+            border-top: 1px solid #edf2f7;
+            font-size: 0.82rem;
+        }
+
+        .week-card-actions a { color: var(--brand-navy-light); font-weight: 600; text-decoration: none; }
+        .week-card-actions a:hover { text-decoration: underline; }
+        .week-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            cursor: pointer;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            user-select: none;
+        }
+
+        /* Accordions */
+        .accordion {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 0.9rem;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            width: 100%;
+            text-align: left;
+            background: #f8fafc;
+            border: none;
+            padding: 1rem 1.25rem;
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--brand-navy);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .accordion-header:hover { background-color: #edf2f7; }
+        .accordion-content { display: none; padding: 1.2rem 1.3rem; border-top: 1px solid var(--border-color); overflow-x: auto; }
+        .accordion.active .accordion-content { display: block; }
+        .accordion-icon { transition: transform 0.2s ease; font-size: 0.9rem; }
+        .accordion.active .accordion-icon { transform: rotate(180deg); }
+
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+
+        .summary-table th, .summary-table td {
+            border: 1px solid var(--border-color);
+            padding: 0.65rem 0.8rem;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .summary-table th {
+            background: #f1f5f9;
+            color: var(--brand-navy);
+            font-weight: 700;
+        }
+
+        .formula-chip {
+            display: inline-block;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e3a8a;
+            font-family: Consolas, ui-monospace, monospace;
+            font-weight: 700;
+            padding: 0.16rem 0.45rem;
+            border-radius: 4px;
+            font-size: 0.84rem;
+            margin: 0.1rem 0;
+        }
+
+        .errata-card {
+            background: var(--warning-bg);
+            border: 1px solid #f6e05e;
+            border-left: 4px solid var(--warning-border);
+            border-radius: 6px;
+            padding: 0.85rem 1rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+            color: #4a3700;
+        }
+
+        .reset-btn {
+            background: transparent;
+            border: 1px solid #cbd5e0;
+            color: #718096;
+            padding: 0.25rem 0.65rem;
+            border-radius: 4px;
+            font-size: 0.76rem;
+            cursor: pointer;
+        }
+
+        .reset-btn:hover { background: var(--danger-bg); color: var(--danger-text); border-color: #feb2b2; }
+
+        footer {
+            text-align: center;
+            color: #718096;
+            font-size: 0.84rem;
+            padding: 1.5rem 1rem 2.5rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 680px) {
+            header h1 { font-size: 1.45rem; }
+            main { padding: 0 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <div>
+            <div class="course-tag">YBS105 • Genel İktisat • Final &amp; Tüm Dönem Portalı</div>
+            <h1>Genel İktisat Final Çalışma ve Sınav Simülasyon Merkezi</h1>
+            <p>Tüm dönem konuları tek çatı altında: Hafta 1–7 Mikroekonomi + Hafta 9–15 Makroekonomi + Bölüm 6 ve 10 özetleri. Ders kitabına (Palme 2025, 3. Baskı) göre hazırlanmış notlar, 28 interaktif grafik, hesap istasyonları ve şık dengeli 200 soruluk deneme bankası.</p>
+        </div>
+    </div>
+</header>
+
+<nav class="portal-nav">
+    <div class="portal-nav-inner">
+        <a href="index.html" class="nav-link active">Ana Sayfa</a>
+        <a href="konu_calisma_rehberi.html" class="nav-link">Konu Rehberi (H.1–15)</a>
+        <a href="grafik_cizim_atolyesi.html" class="nav-link">28 Grafik Atölyesi</a>
+        <a href="bosluk_ve_hesap_atolyesi.html" class="nav-link">Boşluk &amp; Hesap İstasyonu</a>
+        <a href="final_deneme_sinavi.html" class="nav-link">Final Denemeleri (200 Soru)</a>
+    </div>
+</nav>
+
+<main>
+    <section class="exam-banner">
+        <div class="exam-banner-top">
+            <h2>Final Sınavı Kapsamı ve Çalışma Düzeni</h2>
+            <span class="scope-badge">Final %60 • Tüm Dönem Sorumluluğu (H.1–15)</span>
+        </div>
+        <p style="font-size:0.92rem; color:var(--text-secondary);">
+            Finalde vize öncesi mikroekonomi konuları da dâhil olmak üzere <strong>tüm dönem konularından</strong> sorumlusun. Bu portalda Makroekonomi (H.9–15) ağırlıklı tutuldu, ancak Mikroekonomi (H.1–7) tekrar modülleri ve Bölüm 6–10 tamamlayıcı özetleri de eksiksiz yer alıyor.
+        </p>
+        <div class="format-pills">
+            <div class="format-pill">
+                <strong>200 Dengeli Soru</strong>
+                120 Makro (Final) + 80 Mikro (Vize Tekrarı). Alakasız şık yok, doğru şık uzun değil.
+            </div>
+            <div class="format-pill">
+                <strong>28 İnteraktif Grafik</strong>
+                18 Mikro + 10 Makro (4 adımlı SVG çizim, renkli sembol rehberi, klasik kamp).
+            </div>
+            <div class="format-pill">
+                <strong>20 Boşluk Seti + 8 Hesap</strong>
+                100 kitabi tanım cümlesi ve canlı formül hesaplayıcılar (TÜFE, GSYİH, Para Çarpanı vb.).
+            </div>
+            <div class="format-pill">
+                <strong>5 Sabit 100p Final Provası</strong>
+                5 Boşluk (15p) + 20 Test (60p) + 2 Klasik Grafik (25p) veya 30 soruluk test modu.
+            </div>
+        </div>
+    </section>
+
+    <section class="progress-card">
+        <div class="progress-top">
+            <h3>Kişisel Hazırlık İlerlemen</h3>
+            <button type="button" class="reset-btn" onclick="resetProgress()">İlerlemeyi Sıfırla</button>
+        </div>
+        <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="overall-progress-fill"></div>
+        </div>
+        <div class="stats-row">
+            <span>Konu Tamamlama: <strong id="stat-weeks">0 / 16</strong></span>
+            <span>Grafik Çalışma: <strong id="stat-graphs">0 / 28</strong></span>
+            <span>Boşluk Seti: <strong id="stat-blanks">0 / 20</strong></span>
+            <span>Kayıtlı Yanlış Soru: <strong id="stat-wrongs">0</strong></span>
+            <span>Son Final Denemesi: <strong id="stat-last-exam">—</strong></span>
+        </div>
+    </section>
+
+    <h2 class="section-heading">4 Çalışma Modülü</h2>
+    <section class="module-grid">
+        <a href="konu_calisma_rehberi.html" class="module-card">
+            <div class="module-meta"><span>1. Adım • Oku &amp; Kavra</span><span class="module-badge">H.1–15 + B.6/10</span></div>
+            <h3>Konu Çalışma Rehberi</h3>
+            <p>Ders kitabının tüm mikro ve makro bölümlerinden çıkarılmış sade notlar, vurgulu tanımlar, sınav tuzakları ve her haftanın sonunda 3 kontrol sorusu.</p>
+            <div class="module-cta">Rehbere Git &rarr;</div>
+        </a>
+
+        <a href="grafik_cizim_atolyesi.html" class="module-card gold-top">
+            <div class="module-meta"><span>2. Adım • Çiz &amp; Yorumla</span><span class="module-badge">28 SVG Grafik</span></div>
+            <h3>Grafik Çizim Atölyesi</h3>
+            <p>PPF, arz-talep, esneklik, monopol, dışsallık ve vergilerin yanına 10 makro grafik (AD-AS, para piyasası, stagflasyon, dışlama etkisi) eklendi.</p>
+            <div class="module-cta">Atölyeyi Aç &rarr;</div>
+        </a>
+
+        <a href="bosluk_ve_hesap_atolyesi.html" class="module-card">
+            <div class="module-meta"><span>3. Adım • Pekiştir</span><span class="module-badge">100 Cümle + 8 Araç</span></div>
+            <h3>Boşluk &amp; Hesap İstasyonu</h3>
+            <p>Kelime havuzlu 20 boşluk doldurma seti ve işsizlik, TÜFE, GSYİH, reel faiz, para çarpanı, çoğaltan ile esneklik için adım adım hesap araçları.</p>
+            <div class="module-cta">İstasyona Geç &rarr;</div>
+        </a>
+
+        <a href="final_deneme_sinavi.html" class="module-card gold-top">
+            <div class="module-meta"><span>4. Adım • Sınav Provası</span><span class="module-badge">200 Soru • 5 Prova</span></div>
+            <h3>Final Sınav Simülatörü</h3>
+            <p>5 sabit 100 puanlık karma final provası, 30 soruluk sadece test modu (Makro / Mikro / Karma), hafta filtresi ve yanlışları tekrar çözme modu.</p>
+            <div class="module-cta">Deneme Başlat &rarr;</div>
+        </a>
+    </section>
+
+    <h2 class="section-heading">
+        <span>Hafta Hafta Çalışma Takibi</span>
+        <span style="font-size:0.84rem; font-weight:500; color:var(--text-secondary);">Tamamladığın haftaları işaretle</span>
+    </h2>
+
+    <div class="filter-row">
+        <button type="button" class="filter-btn active" onclick="filterWeeks('all', this)">Tümü (16)</button>
+        <button type="button" class="filter-btn" onclick="filterWeeks('makro', this)">Makro / Final (H.9–15)</button>
+        <button type="button" class="filter-btn" onclick="filterWeeks('mikro', this)">Mikro / Vize (H.1–7)</button>
+        <button type="button" class="filter-btn" onclick="filterWeeks('bonus', this)">Bonus (B.6 &amp; B.10)</button>
+    </div>
+
+    <div class="weeks-grid" id="weeks-grid"></div>
+
+    <h2 class="section-heading">Sınav Öncesi 5 Dakikalık Hızlı Başvuru</h2>
+
+    <!-- Accordion 1: Tüm Mikro + Makro Formüller -->
+    <div class="accordion active">
+        <button type="button" class="accordion-header" onclick="toggleAccordion(this)">
+            <span>Tüm Formüller ve Denge Şartları (Mikro + Makro)</span>
+            <span class="accordion-icon">▼</span>
+        </button>
+        <div class="accordion-content">
+            <table class="summary-table">
+                <thead>
+                    <tr>
+                        <th style="width:185px;">Konu</th>
+                        <th style="width:270px;">Formül / Kural</th>
+                        <th>Kısa Yorum &amp; Sınav İpucu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Fırsat Maliyeti &amp; MRT</strong><br>(H.2 • s. 25–27)</td>
+                        <td><span class="formula-chip">MRT = −ΔY / ΔX</span></td>
+                        <td>PPF orijine göre içbükeydir; bir malın üretimi arttıkça vazgeçilen diğer mal miktarı büyür (artan fırsat maliyeti).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fayda Dengesi</strong><br>(H.2 • s. 34–37)</td>
+                        <td><span class="formula-chip">MU<sub>X</sub> = ΔTU / ΔQ</span><br><span class="formula-chip">MU<sub>X</sub> / P<sub>X</sub> = MU<sub>Y</sub> / P<sub>Y</sub></span></td>
+                        <td>TU maksimum (doyum noktası) olduğunda MU = 0 olur. Tüketim devam ederse MU negatife düşer ve TU azalır.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Esneklikler &amp; Hasılat</strong><br>(H.5 • s. 58–73)</td>
+                        <td><span class="formula-chip">E<sup>d</sup> = (ΔQ / ΔP) · (P<sub>0</sub> / Q<sub>0</sub>)</span><br><span class="formula-chip">TR = P × Q</span></td>
+                        <td>Esnek talepte (|E<sup>d</sup>| &gt; 1) fiyat düşerse TR artar. İnelastik talepte (|E<sup>d</sup>| &lt; 1) fiyat artarsa TR artar.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Piyasa Dengesi &amp; Kâr</strong><br>(H.6 • s. 75–90)</td>
+                        <td><span class="formula-chip">Kâr = TR − TC</span><br><span class="formula-chip">Denge: MR = MC</span></td>
+                        <td>Tam rekabette P = AR = MR = MC. Monopolde P = AR &gt; MR = MC olduğu için Q<sub>m</sub> &lt; Q<sub>c</sub> ve P<sub>m</sub> &gt; P<sub>c</sub> olur.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kısa Dönem Maliyet</strong><br>(Bonus B.6 • s. 123–130)</td>
+                        <td><span class="formula-chip">TC = FC + VC</span><br><span class="formula-chip">Ekonomik Kâr = TR − (Açık + Örtük)</span></td>
+                        <td>MC eğrisi AVC ve ATC eğrilerini daima en düşük (minimum) noktalarından keser.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>İşgücü &amp; İşsizlik</strong><br>(H.10 • s. 156–161)</td>
+                        <td><span class="formula-chip">İşsizlik Oranı = (İşsiz / İşgücü) × 100</span><br><span class="formula-chip">Katılım = (İşgücü / 15–65 Nüfus) × 100</span></td>
+                        <td>İşsiz sayılmak için çalışmamak, iş arıyor olmak ve iş başı yapmaya hazır olmak gerekir. Gücenmiş işçiler işgücü dışında sayılır.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Enflasyon &amp; Deflatör</strong><br>(H.11 • s. 163–172)</td>
+                        <td><span class="formula-chip">Deflatör = (Nominal GSYİH / Reel GSYİH) × 100</span><br><span class="formula-chip">Enflasyon = [(TÜFE<sub>t</sub> − TÜFE<sub>t−1</sub>) / TÜFE<sub>t−1</sub>] × 100</span></td>
+                        <td>TÜFE sabit tüketim sepetini ölçer; deflatör cari üretimin tamamını (tüm nihai mal/hizmetleri) kapsar. ÜFE öncü göstergedir.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>GSYİH (Harcama &amp; Gelir)</strong><br>(H.12 • s. 184–186)</td>
+                        <td><span class="formula-chip">GSYİH = C + I + G + (X − M)</span><br><span class="formula-chip">GSYİH = W + R + i + π + Dol. Vergi + Amort.</span></td>
+                        <td>2. el satışlar, finansal kâğıt alımları ve ara mallar GSYİH'ye dâhil edilmez; cari dönem stok artışı yatırıma (I) girer.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Milli Gelir Geçişleri</strong><br>(H.12 • s. 188–190)</td>
+                        <td><span class="formula-chip">GSMH = GSYİH + NDFG</span><br><span class="formula-chip">SMH = GSMH − Amortisman</span><br><span class="formula-chip">HG (Y<sub>d</sub>) = KG − Gelir Vergisi</span></td>
+                        <td>Sınır içi üretim GSYİH, ülke vatandaşlarının üretimi GSMH'dir. Dolaylı vergiler SMH'den çıkarılınca Milli Gelir (MG) bulunur.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Reel Faiz &amp; Tahvil</strong><br>(H.12 • s. 192–193, 279)</td>
+                        <td><span class="formula-chip">r = [(1 + i) / (1 + π)] − 1 ≈ i − π</span><br><span class="formula-chip">Tahvil Getirisi = (Getiri / Alış Fiyatı) × 100</span></td>
+                        <td>Tahvil fiyatı ile piyasa faiz oranı ters yönlü hareket eder. Nominal faiz artıp enflasyon daha çok artarsa reel faiz düşer.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Bütçe Açıkları</strong><br>(H.12 • s. 197–198)</td>
+                        <td><span class="formula-chip">Bütçe Açığı = Harcama − Gelir</span><br><span class="formula-chip">Birincil Açık = Bütçe Açığı − Faiz Ödemeleri</span></td>
+                        <td>Faiz dışı (birincil) denge hükümetin kontrol edebildiği bütçe performansını gösterir.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Para Çarpanı &amp; Miktar</strong><br>(H.13 • s. 240–244)</td>
+                        <td><span class="formula-chip">ΔD = (1 / r) × ΔR</span><br><span class="formula-chip">m = 1 / (r + e + c)</span><br><span class="formula-chip">M · V = P · Y</span></td>
+                        <td>Zorunlu karşılık (r), atıl rezerv (e) veya nakit tutma oranı (c) artarsa para çarpanı ve para arzı küçülür.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Harcama Çoğaltanı</strong><br>(Bonus B.10 • s. 220–222)</td>
+                        <td><span class="formula-chip">Basit: a = 1 / (1 − c)</span><br><span class="formula-chip">Vergili: a = 1 / [1 − c(1 − t)]</span></td>
+                        <td>Marjinal tüketim eğilimi (c) büyüdükçe veya vergi oranı (t) küçüldükçe çoğaltan büyür.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Accordion 2: 28 Grafik Özet Tablosu -->
+    <div class="accordion">
+        <button type="button" class="accordion-header" onclick="toggleAccordion(this)">
+            <span>28 Grafik Eksen ve Kayma Özeti (Grafik 1.1 – 12.12)</span>
+            <span class="accordion-icon">▼</span>
+        </button>
+        <div class="accordion-content">
+            <table class="summary-table">
+                <thead>
+                    <tr>
+                        <th style="width:120px;">Bölüm</th>
+                        <th>Grafik No &amp; Adı</th>
+                        <th style="width:210px;">Eksenler (Y / X)</th>
+                        <th style="width:140px;">Atölye</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>B.1 (H.1)</td><td>Grafik 1.1–1.5 — Doğrular ve 4 Temel Eğim</td><td>Y / X (bağımlı / bağımsız)</td><td><a href="grafik_cizim_atolyesi.html?g=g1">Grafik 1 &rarr;</a></td></tr>
+                    <tr><td>B.2 (H.2)</td><td>Grafik 2.1–2.4 — PPF, 3 Şekil ve Büyüme Kaymaları</td><td>Tereyağı / Bilgisayar</td><td><a href="grafik_cizim_atolyesi.html?g=g2">Grafik 2–4 &rarr;</a></td></tr>
+                    <tr><td>B.2 (H.2)</td><td>Grafik 2.5–2.6 — Toplam (TU) ve Marjinal Fayda (MU)</td><td>TU, MU / Q</td><td><a href="grafik_cizim_atolyesi.html?g=g5">Grafik 5 &rarr;</a></td></tr>
+                    <tr><td>B.3 (H.3–4)</td><td>Grafik 3.1–3.14 — Piyasa Talebi, Hareket vs Kayma, Denge, Eşanlı Kayma</td><td>P / Q</td><td><a href="grafik_cizim_atolyesi.html?g=g7">Grafik 6–10 &rarr;</a></td></tr>
+                    <tr><td>B.3 (H.5)</td><td>Tüketici/Üretici Artığı ve Grafik 3.15–3.20 — Esneklikler &amp; TR</td><td>P / Q</td><td><a href="grafik_cizim_atolyesi.html?g=g12">Grafik 11–13 &rarr;</a></td></tr>
+                    <tr><td>B.4 (H.6)</td><td>Grafik 4.1–4.2 — Tam Rekabet Firma Talebi ve Monopol Karşılaştırması</td><td>P / Q</td><td><a href="grafik_cizim_atolyesi.html?g=g14">Grafik 14 &rarr;</a></td></tr>
+                    <tr><td>B.5 (H.7)</td><td>Grafik 5.1–5.14 — Dışsallık, Taban/Tavan Fiyat, Asgari Ücret, Kotalar, Vergi</td><td>P (W) / Q (L)</td><td><a href="grafik_cizim_atolyesi.html?g=g15">Grafik 15–18 &rarr;</a></td></tr>
+                    <tr><td><strong>B.7 (H.9)</strong></td><td><strong>Grafik 7.1–7.2 — Ekonomik Dalgalanmalar ve Trend GSYİH</strong></td><td>Reel GSYİH / Zaman</td><td><a href="grafik_cizim_atolyesi.html?g=g19">Grafik 19 &rarr;</a></td></tr>
+                    <tr><td><strong>B.9 (H.12)</strong></td><td><strong>Şekil 9.2–9.4 — Dairesel Akım Modeli ve 3 Ölçüm Yöntemi</strong></td><td>Akım Diyagramı</td><td><a href="grafik_cizim_atolyesi.html?g=g20">Grafik 20 &rarr;</a></td></tr>
+                    <tr><td><strong>B.11 (H.13)</strong></td><td><strong>Grafik 11.1–11.2 — Para Talebi (M<sup>d</sup>) ve Denge Faiz Oranı</strong></td><td>Faiz Oranı (r) / Para (M)</td><td><a href="grafik_cizim_atolyesi.html?g=g21">Grafik 21 &rarr;</a></td></tr>
+                    <tr><td><strong>B.11 (H.13)</strong></td><td><strong>Grafik 11.3 — Para Arzı Kayması (M<sup>s</sup>) ve Yeni Faiz</strong></td><td>Faiz Oranı (r) / Para (M)</td><td><a href="grafik_cizim_atolyesi.html?g=g22">Grafik 22 &rarr;</a></td></tr>
+                    <tr><td><strong>B.12 (H.14)</strong></td><td><strong>Grafik 12.1–12.2 — Toplam Talep (AD) ve Kaymaları</strong></td><td>Fiyat Düzeyi (P) / Reel GSYİH (Y)</td><td><a href="grafik_cizim_atolyesi.html?g=g23">Grafik 23 &rarr;</a></td></tr>
+                    <tr><td><strong>B.12 (H.14)</strong></td><td><strong>Grafik 12.3–12.4 — Kısa Dönem (SAS) ve Uzun Dönem (LAS) Arz</strong></td><td>Fiyat Düzeyi (P) / Reel GSYİH (Y)</td><td><a href="grafik_cizim_atolyesi.html?g=g24">Grafik 24 &rarr;</a></td></tr>
+                    <tr><td><strong>B.12 (H.15)</strong></td><td><strong>Grafik 12.5–12.7 — Tam, Eksik ve Aşırı İstihdam Dengesi</strong></td><td>P / Y</td><td><a href="grafik_cizim_atolyesi.html?g=g25">Grafik 25 &rarr;</a></td></tr>
+                    <tr><td><strong>B.12 (H.15)</strong></td><td><strong>Bölüm 12 s. 271–272 — Talep Enflasyonu ve Stagflasyon</strong></td><td>P / Y</td><td><a href="grafik_cizim_atolyesi.html?g=g26">Grafik 26 &rarr;</a></td></tr>
+                    <tr><td><strong>B.12 (H.15)</strong></td><td><strong>Grafik 12.8–12.9 — Genişletici Maliye Politikası &amp; Dışlama Etkisi</strong></td><td>r / M ve r / I</td><td><a href="grafik_cizim_atolyesi.html?g=g27">Grafik 27 &rarr;</a></td></tr>
+                    <tr><td><strong>B.12 (H.15)</strong></td><td><strong>Grafik 12.10–12.12 — Genişletici Para ve Arz Yönlü Politikalar</strong></td><td>r / I ve P / Y</td><td><a href="grafik_cizim_atolyesi.html?g=g28">Grafik 28 &rarr;</a></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Accordion 3: Sembol & Kısaltma Sözlüğü -->
+    <div class="accordion">
+        <button type="button" class="accordion-header" onclick="toggleAccordion(this)">
+            <span>Tüm İktisat Sembol ve Kısaltma Sözlüğü (Mikro + Makro)</span>
+            <span class="accordion-icon">▼</span>
+        </button>
+        <div class="accordion-content">
+            <table class="summary-table">
+                <thead>
+                    <tr><th style="width:140px;">Sembol</th><th style="width:210px;">Açılım</th><th>Anlamı</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>P / Q</strong></td><td>Price / Quantity</td><td>Mikroekonomide dikey eksende fiyat, yatay eksende miktar.</td></tr>
+                    <tr><td><strong>S<sub>L</sub> / D<sub>L</sub> / W / L</strong></td><td>Labor Supply / Demand / Wage / Labor</td><td>Emek piyasası: işçiler S<sub>L</sub>, işverenler D<sub>L</sub>, dikeyde ücret (W), yatayda işçi sayısı (L).</td></tr>
+                    <tr><td><strong>P<sub>m</sub>, Q<sub>m</sub> / P<sub>c</sub>, Q<sub>c</sub></strong></td><td>Monopoly / Competitive</td><td>Monopolde fiyat yüksek (P<sub>m</sub>), miktar düşüktür (Q<sub>m</sub>).</td></tr>
+                    <tr><td><strong>PMC / SMC / PMB / SMB</strong></td><td>Private / Social Marginal Cost &amp; Benefit</td><td>Dışsallıklar: özel maliyet/fayda ile toplumsal maliyet/fayda eğrileri.</td></tr>
+                    <tr><td><strong>P<sub>K</sub></strong></td><td>Karaborsa Fiyatı</td><td>Tavan fiyat kıtlığında Q<sub>1</sub> miktarından talep eğrisine çıkılarak okunan yüksek fiyat.</td></tr>
+                    <tr><td><strong>GSYİH / GSMH</strong></td><td>GDP / GNP</td><td>Sınır içi üretim (GSYİH) vs ülke vatandaşlarının toplam üretimi (GSMH).</td></tr>
+                    <tr><td><strong>TÜFE / ÜFE</strong></td><td>CPI / PPI</td><td>Tüketici sepeti fiyat endeksi (TÜFE) ve üretici/toptan çıkış endeksi (ÜFE).</td></tr>
+                    <tr><td><strong>C, I, G, NX</strong></td><td>Consumption, Investment, Gov., Net Exports</td><td>Harcama yöntemiyle GSYİH bileşenleri (NX = X − M ihracat eksi ithalat).</td></tr>
+                    <tr><td><strong>M1, M2, M3</strong></td><td>Para Arzı Tanımları</td><td>M1 = nakit + vadesiz; M2 = M1 + vadeli; M3 = M2 + repo + B tipi likit fonlar.</td></tr>
+                    <tr><td><strong>M<sup>d</sup> / M<sup>s</sup> / r</strong></td><td>Money Demand / Supply / Interest Rate</td><td>Para piyasasında faiz oranı (r) dikey eksende, para miktarı (M) yatay eksendedir.</td></tr>
+                    <tr><td><strong>AD / SAS / LAS</strong></td><td>Aggregate Demand / Short &amp; Long-Run Supply</td><td>Toplam talep (negatif), kısa dönem toplam arz (pozitif), uzun dönem arz (dikey).</td></tr>
+                    <tr><td><strong>Y / Y<sub>F</sub></strong></td><td>Reel GSYİH / Tam İstihdam (Potansiyel) Hasıla</td><td>Ekonominin fiili üretimi (Y) ile doğal işsizlik oranındaki kapasite üretimi (Y<sub>F</sub>).</td></tr>
+                    <tr><td><strong>c / t / r / e</strong></td><td>MPC / Vergi / Zorunlu Karşılık / Atıl Rezerv</td><td>Çoğaltan ve para çarpanı katsayıları.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Accordion 4: Kitap Baskı Hataları -->
+    <div class="accordion">
+        <button type="button" class="accordion-header" onclick="toggleAccordion(this)">
+            <span>Palme 2025 (3. Baskı) Ders Kitabındaki Baskı / Dizgi Hataları</span>
+            <span class="accordion-icon">▼</span>
+        </button>
+        <div class="accordion-content">
+            <div class="errata-card">
+                <strong>1. Grafik 3.9 (Kitap s. 53):</strong> 30 TL denge fiyatının altındaki 20 TL bölgesine sehven <em>"Arz Fazlası"</em> yazılmıştır. Doğrusu <strong>Talep Fazlası (Kıtlık)</strong> bölgesidir (Q<sub>d</sub>=190 &gt; Q<sub>s</sub>=80).
+            </div>
+            <div class="errata-card">
+                <strong>2. Grafik 5.9 (Kitap s. 102):</strong> Başlık sehven <em>"Üretim Kotaları"</em> basılmıştır. İçinde S<sub>KOTALI</sub> olan Grafik 5.9'un doğrusu <strong>İthalat Kotaları</strong>'dır.
+            </div>
+            <div class="errata-card">
+                <strong>3. Grafik 5.10, 5.12 ve 5.14 (Kitap s. 103–107):</strong> Kutucuklarda sehven <code>T=2</code> veya <code>T=200</code> basılmıştır. Metinle tutarlı doğrusu <strong>T = 20 TL</strong>'dir.
+            </div>
+            <div class="errata-card">
+                <strong>4. GSYİH Deflatörü Formülü (Kitap s. 172):</strong> Pay kısmında dizgi hatasıyla <code>Nominal GSYİH20124</code> yazılmıştır. Doğrusu <strong>Nominal GSYİH<sub>2024</sub></strong>'tür.
+            </div>
+            <div class="errata-card">
+                <strong>5. "Cari Açık" Başlığı (Kitap s. 198) &amp; "Fiyat Para" (Kitap s. 232):</strong> Bölüm 9'da s. 198'deki <em>Cari Açık</em>, dış ticaret cari işlemler açığını değil kamu bütçesinin <strong>cari harcama − cari gelir</strong> farkını anlatır. Bölüm 11 s. 232'de geçen <em>"fiyat para"</em> ifadesi ise <strong>itibari (fiat) para</strong> anlamına gelir.
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    YBS105 Genel İktisat — Final ve Tüm Dönem Çalışma Portalı • Tüm veriler tarayıcında (localStorage) tutulur.
+</footer>
+
+<script>
+const STORAGE_KEY = 'ybs105_final_progress';
+
+const WEEKS = [
+    { id: 'h1', num: 'Hafta 1', group: 'mikro', title: 'İktisat Nedir? 3 Temel Soru ve Modeller', pages: 'B.1 • Kitap s. 1–20', href: 'konu_calisma_rehberi.html#h1' },
+    { id: 'h2', num: 'Hafta 2', group: 'mikro', title: 'Kıtlık, Tercih, PPF ve Fayda Teorisi', pages: 'B.2 • Kitap s. 21–38', href: 'konu_calisma_rehberi.html#h2' },
+    { id: 'h3', num: 'Hafta 3', group: 'mikro', title: 'Talep, Hareketlenme ve Talep Kaymaları', pages: 'B.3 • Kitap s. 39–46', href: 'konu_calisma_rehberi.html#h3' },
+    { id: 'h4', num: 'Hafta 4', group: 'mikro', title: 'Arz, Piyasa Dengesi ve Eşanlı Kaymalar', pages: 'B.3 • Kitap s. 46–58', href: 'konu_calisma_rehberi.html#h4' },
+    { id: 'h5', num: 'Hafta 5', group: 'mikro', title: 'Tüketici/Üretici Artığı ve Esneklikler', pages: 'B.3 • Kitap s. 58–74', href: 'konu_calisma_rehberi.html#h5' },
+    { id: 'h6', num: 'Hafta 6', group: 'mikro', title: 'Piyasa Yapıları (Tam Rekabet, Monopol vd.)', pages: 'B.4 • Kitap s. 75–90', href: 'konu_calisma_rehberi.html#h6' },
+    { id: 'h7', num: 'Hafta 7', group: 'mikro', title: 'Dışsallıklar, Kamusal Mallar, Devlet Müdahalesi', pages: 'B.5 • Kitap s. 91–108', href: 'konu_calisma_rehberi.html#h7' },
+    { id: 'b6', num: 'Bonus B.6', group: 'bonus', title: 'Üretim Fonksiyonu, Açık/Örtük Maliyetler', pages: 'B.6 • Kitap s. 109–134', href: 'konu_calisma_rehberi.html#b6' },
+    { id: 'h9', num: 'Hafta 9', group: 'makro', title: 'Makroekonomi: Tanım, Ekoller, Dalgalanmalar', pages: 'B.7 • Kitap s. 135–154', href: 'konu_calisma_rehberi.html#h9' },
+    { id: 'h10', num: 'Hafta 10', group: 'makro', title: 'İşgücü Piyasası ve İşsizlik Türleri', pages: 'B.8 • Kitap s. 155–162', href: 'konu_calisma_rehberi.html#h10' },
+    { id: 'h11', num: 'Hafta 11', group: 'makro', title: 'Enflasyon, Endeksler ve Reel GSYİH', pages: 'B.8 • Kitap s. 162–176', href: 'konu_calisma_rehberi.html#h11' },
+    { id: 'h12', num: 'Hafta 12', group: 'makro', title: 'Milli Gelir, Faiz, Döviz Kuru ve Kamu Açığı', pages: 'B.9 • Kitap s. 177–198', href: 'konu_calisma_rehberi.html#h12' },
+    { id: 'b10', num: 'Bonus B.10', group: 'bonus', title: 'Klasik (Say) vs Keynesyen Çoğaltan Modeli', pages: 'B.10 • Kitap s. 199–228', href: 'konu_calisma_rehberi.html#b10' },
+    { id: 'h13', num: 'Hafta 13', group: 'makro', title: 'Para, Banka, Kaydi Para ve Denge Faizi', pages: 'B.11 • Kitap s. 229–252', href: 'konu_calisma_rehberi.html#h13' },
+    { id: 'h14', num: 'Hafta 14', group: 'makro', title: 'Toplam Talep (AD) ve Toplam Arz (AS)', pages: 'B.12 • Kitap s. 253–266', href: 'konu_calisma_rehberi.html#h14' },
+    { id: 'h15', num: 'Hafta 15', group: 'makro', title: 'AD–AS Dengesi, Maliye ve Para Politikaları', pages: 'B.12 • Kitap s. 266–286', href: 'konu_calisma_rehberi.html#h15' }
+];
+
+let currentWeekFilter = 'all';
+
+function getProgress() {
+    try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    } catch (e) {
+        return {};
+    }
+}
+
+function saveProgress(p) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch (e) {}
+}
+
+function toggleWeek(id) {
+    const p = getProgress();
+    p.weeks = p.weeks || {};
+    p.weeks[id] = !p.weeks[id];
+    saveProgress(p);
+    renderWeeks();
+    updateStats();
+}
+
+function filterWeeks(group, btn) {
+    currentWeekFilter = group;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderWeeks();
+}
+
+function renderWeeks() {
+    const p = getProgress();
+    const doneMap = p.weeks || {};
+    const list = WEEKS.filter(w => currentWeekFilter === 'all' || w.group === currentWeekFilter);
+    const grid = document.getElementById('weeks-grid');
+    grid.innerHTML = list.map(w => {
+        const done = !!doneMap[w.id];
+        const pillLabel = w.group === 'makro' ? 'Final / Makro' : (w.group === 'mikro' ? 'Vize / Mikro' : 'Bonus');
+        return `
+            <article class="week-card ${w.group} ${done ? 'done' : ''}">
+                <div class="week-card-head">
+                    <span class="week-pill ${w.group}">${pillLabel}</span>
+                    <span style="font-size:0.78rem; font-weight:700; color:var(--brand-navy);">${w.num}</span>
+                </div>
+                <h4>${w.title}</h4>
+                <div class="pages">${w.pages}</div>
+                <div class="week-card-actions">
+                    <a href="${w.href}">Konuyu Oku &rarr;</a>
+                    <label class="week-check">
+                        <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleWeek('${w.id}')">
+                        <span>${done ? 'Tamam' : 'Bitti'}</span>
+                    </label>
+                </div>
+            </article>
+        `;
+    }).join('');
+}
+
+function updateStats() {
+    const p = getProgress();
+    const wDone = Object.values(p.weeks || {}).filter(Boolean).length;
+    const gDone = Object.values(p.graphsLearned || {}).filter(Boolean).length;
+    const bDone = Object.values(p.blanksDone || {}).filter(Boolean).length;
+    const wrongCnt = (p.wrongIds || []).length;
+
+    document.getElementById('stat-weeks').textContent = `${wDone} / 16`;
+    document.getElementById('stat-graphs').textContent = `${gDone} / 28`;
+    document.getElementById('stat-blanks').textContent = `${bDone} / 20`;
+    document.getElementById('stat-wrongs').textContent = String(wrongCnt);
+    document.getElementById('stat-last-exam').textContent = p.lastExam ? `${p.lastExam.score} Puan (${p.lastExam.label})` : '—';
+
+    const pct = Math.min(100, Math.round(((wDone / 16) * 40) + ((gDone / 28) * 35) + ((bDone / 20) * 25)));
+    document.getElementById('overall-progress-fill').style.width = `${pct}%`;
+}
+
+function toggleAccordion(btn) {
+    btn.parentElement.classList.toggle('active');
+}
+
+function resetProgress() {
+    if (!confirm('Tüm final çalışma ilerlemen sıfırlansın mı?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    renderWeeks();
+    updateStats();
+}
+
+renderWeeks();
+updateStats();
+</script>
+</body>
+</html>

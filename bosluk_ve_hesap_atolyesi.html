@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boşluk Doldurma ve Canlı Hesap İstasyonu | YBS105 Genel İktisat Final</title>
+  <style>
+    :root {
+      --bg-page: #f4f5f7;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-primary: #1a202c;
+      --text-secondary: #4a5568;
+      --brand-navy: #1e3a5f;
+      --brand-navy-light: #2c5282;
+      --accent-gold: #c89d54;
+      --border-color: #d8dee6;
+      --ok-bg: #f0fdf4;
+      --ok-border: #16a34a;
+      --ok-text: #166534;
+      --err-bg: #fef2f2;
+      --err-border: #dc2626;
+      --err-text: #991b1b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.55;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: var(--brand-navy);
+      color: #fff;
+      padding: 1.65rem 1.5rem;
+      border-bottom: 4px solid var(--accent-gold);
+    }
+    .header-inner { max-width: 1140px; margin: 0 auto; }
+    .course-tag {
+      display: inline-block;
+      background: rgba(200,157,84,0.22);
+      color: #f6e0b5;
+      border: 1px solid var(--accent-gold);
+      padding: 0.2rem 0.65rem;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.55rem;
+      text-transform: uppercase;
+    }
+    header h1 { font-size: 1.6rem; margin-bottom: 0.3rem; }
+    header p { color: #cbd5e0; font-size: 0.94rem; }
+
+    .portal-nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+    .portal-nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.65rem 1.5rem;
+      overflow-x: auto;
+    }
+    .nav-link {
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .nav-link:hover { background: #edf2f7; color: var(--brand-navy); }
+    .nav-link.active { background: var(--brand-navy); color: #fff; }
+
+    main { max-width: 1140px; margin: 1.5rem auto; padding: 0 1.25rem; }
+
+    .mode-tabs {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+    .mode-tab {
+      background: #fff;
+      border: 2px solid var(--border-color);
+      color: var(--brand-navy);
+      padding: 0.65rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+    }
+    .mode-tab.active {
+      background: var(--brand-navy);
+      border-color: var(--brand-navy);
+      color: #fff;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Blank Sets */
+    .filter-row { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .filter-btn {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      padding: 0.36rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--brand-navy); color: #fff; border-color: var(--brand-navy); }
+
+    .blank-layout {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 1.15rem;
+      align-items: start;
+    }
+    @media (max-width: 860px) { .blank-layout { grid-template-columns: 1fr; } }
+
+    .set-list {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.6rem;
+      max-height: 680px;
+      overflow-y: auto;
+    }
+    .set-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 0.6rem 0.7rem;
+      margin-bottom: 0.3rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.84rem;
+      color: var(--text-primary);
+    }
+    .set-item:hover { background: var(--bg-subtle); }
+    .set-item.active { background: #eff6ff; border-color: #93c5fd; color: var(--brand-navy); font-weight: 700; }
+    .set-item.done { border-left: 3px solid var(--ok-border); }
+    .set-tag { font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 4px; font-weight: 700; }
+    .set-tag.makro { background: #fefcbf; color: #744210; }
+    .set-tag.mikro { background: #ebf8ff; color: #2b6cb0; }
+
+    .blank-card {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--accent-gold);
+      border-radius: 8px;
+      padding: 1.35rem 1.5rem;
+    }
+    .blank-card h2 { font-size: 1.2rem; color: var(--brand-navy); margin-bottom: 0.25rem; }
+    .blank-sub { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem; }
+
+    .word-bank {
+      background: #fffbeb;
+      border: 1px dashed var(--accent-gold);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .wb-label { font-size: 0.82rem; font-weight: 700; color: #744210; margin-right: 0.4rem; width: 100%; }
+    .wb-chip {
+      background: #fff;
+      border: 1px solid #d69e2e;
+      color: var(--brand-navy);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .wb-chip:hover { background: #fef3c7; }
+    .wb-chip.used { opacity: 0.4; text-decoration: line-through; }
+
+    .blank-row {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 7px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.94rem;
+    }
+    .blank-row.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .blank-row.err { background: var(--err-bg); border-color: var(--err-border); }
+
+    .blank-select {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--brand-navy);
+      background: #fff;
+      border: 2px solid var(--brand-navy-light);
+      border-radius: 5px;
+      padding: 0.22rem 0.5rem;
+      margin: 0 0.25rem;
+      max-width: 240px;
+    }
+    .blank-feedback { margin-top: 0.4rem; font-size: 0.84rem; font-weight: 600; }
+
+    .action-bar { display: flex; gap: 0.65rem; flex-wrap: wrap; margin-top: 1.1rem; align-items: center; }
+    .btn {
+      background: var(--brand-navy);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.6rem 1.15rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--brand-navy-light); }
+    .btn.secondary { background: #edf2f7; color: var(--brand-navy); border: 1px solid var(--border-color); }
+    .btn.gold { background: var(--accent-gold); color: #1a202c; }
+    .score-pill { font-size: 0.92rem; font-weight: 700; color: var(--brand-navy); margin-left: auto; }
+
+    /* Calculators Grid */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.15rem;
+    }
+    .calc-card {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--brand-navy);
+      border-radius: 8px;
+      padding: 1.2rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .calc-card.makro { border-top-color: var(--accent-gold); }
+    .calc-card h3 { font-size: 1.04rem; color: var(--brand-navy); }
+    .calc-formula {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 5px;
+      padding: 0.45rem 0.7rem;
+      font-family: Consolas, ui-monospace, monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+    .calc-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+    .field label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.2rem; }
+    .field input {
+      width: 100%;
+      padding: 0.4rem 0.55rem;
+      border: 1px solid var(--border-color);
+      border-radius: 5px;
+      font-size: 0.9rem;
+    }
+    .calc-btns { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .calc-out {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--ok-border);
+      border-radius: 6px;
+      padding: 0.75rem 0.85rem;
+      font-size: 0.86rem;
+      min-height: 58px;
+    }
+    .calc-out strong { color: var(--brand-navy); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="course-tag">YBS105 • Modül 3 • Kavram &amp; Formül Pekiştirme</div>
+    <h1>Kelime Havuzlu Boşluk Doldurma ve Canlı Hesap İstasyonu</h1>
+    <p>20 set (100 kitabi tanım cümlesi: 12 Makro + 8 Mikro) ve sınavda çıkan tüm sayısal formüller için 8 etkileşimli hesap aracı.</p>
+  </div>
+</header>
+
+<nav class="portal-nav">
+  <div class="portal-nav-inner">
+    <a href="index.html" class="nav-link">Ana Sayfa</a>
+    <a href="konu_calisma_rehberi.html" class="nav-link">Konu Rehberi (H.1–15)</a>
+    <a href="grafik_cizim_atolyesi.html" class="nav-link">28 Grafik Atölyesi</a>
+    <a href="bosluk_ve_hesap_atolyesi.html" class="nav-link active">Boşluk &amp; Hesap İstasyonu</a>
+    <a href="final_deneme_sinavi.html" class="nav-link">Final Denemeleri (200 Soru)</a>
+  </div>
+</nav>
+
+<main>
+  <div class="mode-tabs">
+    <button type="button" class="mode-tab active" onclick="switchTab('blanks', this)">Boşluk Doldurma (20 Set / 100 Cümle)</button>
+    <button type="button" class="mode-tab" onclick="switchTab('calcs', this)">8 Canlı Hesap İstasyonu</button>
+  </div>
+
+  <!-- TAB 1: BOŞLUK DOLDURMA -->
+  <section id="tab-blanks" class="panel active">
+    <div class="filter-row">
+      <button type="button" class="filter-btn active" onclick="filterSets('all', this)">Tümü (20)</button>
+      <button type="button" class="filter-btn" onclick="filterSets('makro', this)">Makro / Final (12)</button>
+      <button type="button" class="filter-btn" onclick="filterSets('mikro', this)">Mikro / Vize (8)</button>
+    </div>
+
+    <div class="blank-layout">
+      <div class="set-list" id="set-list"></div>
+      <div class="blank-card" id="blank-card"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: 8 CANLI HESAP İSTASYONU -->
+  <section id="tab-calcs" class="panel">
+    <div class="calc-grid">
+
+      <!-- 1. İşsizlik & Katılım -->
+      <div class="calc-card makro">
+        <h3>1. İşsizlik, Katılım ve İstihdam Oranı (H.10)</h3>
+        <div class="calc-formula">İşsizlik = (İşsiz / İşgücü) × 100 • Katılım = (İşgücü / 15–65 Nüfus) × 100</div>
+        <div class="calc-inputs">
+          <div class="field"><label>İstihdam Edilen (bin)</label><input id="c1-emp" type="number" value="32620"></div>
+          <div class="field"><label>İşsiz Sayısı (bin)</label><input id="c1-unemp" type="number" value="3113"></div>
+          <div class="field"><label>İşgücü Dışı (bin)</label><input id="c1-out" type="number" value="30193"></div>
+        </div>
+        <div class="calc-btns">
+          <button type="button" class="btn" onclick="calcLabor()">Hesapla</button>
+          <button type="button" class="btn secondary" onclick="presetLabor()">Kitap 2024 (Tablo 8.1)</button>
+        </div>
+        <div class="calc-out" id="out-c1"></div>
+      </div>
+
+      <!-- 2. Enflasyon, Deflatör & Büyüme -->
+      <div class="calc-card makro">
+        <h3>2. GSYİH Deflatörü, Enflasyon ve Reel Büyüme (H.11)</h3>
+        <div class="calc-formula">Deflatör = (Nominal / Reel) × 100 • Büyüme = [(Reel<sub>t</sub> − Reel<sub>t−1</sub>) / Reel<sub>t−1</sub>] × 100</div>
+        <div class="calc-inputs">
+          <div class="field"><label>Nominal GSYİH (t)</label><input id="c2-nom" type="number" value="43410514"></div>
+          <div class="field"><label>Reel GSYİH (t)</label><input id="c2-real" type="number" value="2301550"></div>
+          <div class="field"><label>Önceki Yıl Reel GSYİH (t−1)</label><input id="c2-real0" type="number" value="2230529"></div>
+        </div>
+        <div class="calc-btns">
+          <button type="button" class="btn" onclick="calcDeflator()">Hesapla</button>
+          <button type="button" class="btn secondary" onclick="presetDeflator()">Kitap 2024 (Tablo 8.2–8.3)</button>
+        </div>
+        <div class="calc-out" id="out-c2"></div>
+      </div>
+
+      <!-- 3. GSYİH Harcama & Milli Gelir -->
+      <div class="calc-card makro">
+        <h3>3. GSYİH (Harcama) ve Milli Gelir Geçişleri (H.12)</h3>
+        <div class="calc-formula">GSYİH = C + I + G + (X − M) • GSMH = GSYİH + NDFG • SMH = GSMH − Amort.</div>
+        <div class="calc-inputs">
+          <div class="field"><label>Tüketim (C)</label><input id="c3-c" type="number" value="600"></div>
+          <div class="field"><label>Yatırım (I)</label><input id="c3-i" type="number" value="180"></div>
+          <div class="field"><label>Kamu (G)</label><input id="c3-g" type="number" value="150"></div>
+          <div class="field"><label>İhracat (X)</label><input id="c3-x" type="number" value="220"></div>
+          <div class="field"><label>İthalat (M)</label><input id="c3-m" type="number" value="250"></div>
+          <div class="field"><label>NDFG / Amortisman</label><input id="c3-ndfg" type="number" value="-20" placeholder="NDFG"><input id="c3-am" type="number" value="80" style="margin-top:4px;" placeholder="Amortisman"></div>
+        </div>
+        <div class="calc-btns">
+          <button type="button" class="btn" onclick="calcGDP()">Hesapla</button>
+        </div>
+        <div class="calc-out" id="out-c3"></div>
+      </div>
+
+      <!-- 4. Reel Faiz, Tahvil & Reel Kur -->
+      <div class="calc-card makro">
+        <h3>4. Reel Faiz (Fisher) ve Tahvil Getirisi (H.12 &amp; H.15)</h3>
+        <div class="calc-formula">r = [(1 + i) / (1 + π)] − 1 • Tahvil Faizi = [(Nominal − Alış) / Alış] × 100</div>
+        <div class="calc-inputs">
+          <div class="field"><label>Nominal Faiz (%)</label><input id="c4-i" type="number" step="0.1" value="8"></div>
+          <div class="field"><label>Enflasyon (%)</label><input id="c4-pi" type="number" step="0.1" value="6"></div>
+          <div class="field"><label>Tahvil Nominal (TL)</label><input id="c4-nom" type="number" value="1000"></div>
+          <div class="field"><label>Tahvil Alış Fiyatı (TL)</label><input id="c4-buy" type="number" value="860"></div>
+        </div>
+        <div class="calc-btns">
+          <button type="button" class="btn" onclick="calcInterest()">Hesapla</button>
+          <button type="button" class="btn secondary" onclick="presetInterest()">Kitap s. 193 &amp; s. 279</button>
+        </div>
+        <div class="calc-out" id="out-c4"></div>
+      </div>
+
+      <!-- 5. Para Çarpanı & Kaydi Para -->
+      <div class="calc-card makro">
+        <h3>5. Kaydi Para Yaratımı ve Para Çarpanı (H.13)</h3>
+        <div class="calc-formula">Basit: ΔD = (1 / r) × ΔR • Geniş: m = 1 / (r + e + c)</div>
+        <div class="calc-inputs">
+          <div class="field"><label>İlk Rezerv Artışı ΔR (TL)</label><input id="c5-r0" type="number" value="100000"></div>
+          <div class="field"><label>Zorunlu Karşılık r (örn. 0.10)</label><input id="c5-rr" type="number" step="0.01" value="0.10"></div>
+          <div class="field"><label>Atıl Rezerv e (0 ise basit)</label><input id="c5-e" type="number" step="0.01" value="0"></div>
+          <div class="field"><label>Nakit/Mevduat c (0 ise basit)</label><input id="c5-c" type="number" step="0.01" value="0"></div>
+        </div>
+        <div class="calc-btns">
+          <button type="button" class="btn" onclick="calcMoney()">Hesapla</button>
+          <button type="button" class="btn secondary" onclick="presetMoney()">Kitap Tablo 11.1</button>
+        </div>
+        <div class="calc-out" id="out-c5"></div>
+      </div>
+
+      <!-- 6. Harcama Çoğaltanı -->
+      <div class="calc-card makro">
+        <h3>6. Keynesyen Harcama Çoğaltanı (Bonus B.10 &amp; H.15)</h3>
+        <div class="calc-formula">a = 1 / [1 − c(1 − t)] • ΔY = a × ΔG</div>
+        <div class="calc-inputs">
+          <div class="field"><label>Marj. Tüketim Eğilimi (c)</label><input id="c6-c" type="number" step="0.05" value="0.80"></div>
+          <div class="field"><label>Vergi Oranı (t, 0 = vergisiz)</label><input id="c6-t" type="number" step="0.05" value="0.25"></div>
+          <div class="field"><label>Otonom Harcama Artışı ΔG</label><input id="c6-dg" type="number" value="40"></div>
+        </div>
+        <div class="calc-btns">
+          <button type="button" class="btn" onclick="calcMultiplier()">Hesapla</button>
+          <button type="button" class="btn secondary" onclick="presetMultiplier()">Kitap s. 222 &amp; s. 281</button>
+        </div>
+        <div class="calc-out" id="out-c6"></div>
+      </div>
+
+      <!-- 7. Talep Esnekliği & Toplam Hasılat -->
+      <div class="calc-card">
+        <h3>7. Talebin Fiyat Esnekliği ve Toplam Hasılat (H.5)</h3>
+        <div class="calc-formula">E<sup>d</sup> = [(Q<sub>1</sub>−Q<sub>0</sub>)/(P<sub>1</sub>−P<sub>0</sub>)] × (P<sub>0</sub>/Q<sub>0</sub>) • TR = P × Q</div>
+        <div class="calc-inputs">
+          <div class="field"><label>Başlangıç Fiyat P<sub>0</sub></label><input id="c7-p0" type="number" value="100"></div>
+          <div class="field"><label>Yeni Fiyat P<sub>1</sub></label><input id="c7-p1" type="number" value="90"></div>
+          <div class="field"><label>Başlangıç Miktar Q<sub>0</sub></label><input id="c7-q0" type="number" value="1000"></div>
+          <div class="field"><label>Yeni Miktar Q<sub>1</sub></label><input id="c7-q1" type="number" value="1200"></div>
+        </div>
+        <div class="calc-btns">
+          <button type="button" class="btn" onclick="calcElasticity()">Hesapla</button>
+          <button type="button" class="btn secondary" onclick="presetElasticity()">Kitap Grafik 3.19</button>
+        </div>
+        <div class="calc-out" id="out-c7"></div>
+      </div>
+
+      <!-- 8. Piyasa Dengesi / Tavan-Taban / Vergi -->
+      <div class="calc-card">
+        <h3>8. Kısa Dönem Maliyet &amp; Ekonomik Kâr (Bonus B.6 &amp; H.6)</h3>
+        <div class="calc-formula">TC = FC + VC • ATC = TC / Q • Ekonomik Kâr = TR − (Açık + Örtük)</div>
+        <div class="calc-inputs">
+          <div class="field"><label>Toplam Hasılat (TR)</label><input id="c8-tr" type="number" value="250000"></div>
+          <div class="field"><label>Açık Maliyet (kira, ücret)</label><input id="c8-exp" type="number" value="160000"></div>
+          <div class="field"><label>Örtük Maliyet (vazgeçilen maaş)</label><input id="c8-imp" type="number" value="70000"></div>
+          <div class="field"><label>Üretim Miktarı (Q)</label><input id="c8-q" type="number" value="1000"></div>
+        </div>
+        <div class="calc-btns">
+          <button type="button" class="btn" onclick="calcProfit()">Hesapla</button>
+        </div>
+        <div class="calc-out" id="out-c8"></div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<script>
+const STORAGE_KEY = 'ybs105_final_progress';
+
+const BLANK_SETS = [
+  // MİKRO (8 SET)
+  {
+    id: 'b1', group: 'mikro', title: 'Set 1 — İktisadın Temelleri ve Modeller (H.1)',
+    bank: ['Ceteris paribus', 'Fırsat maliyeti', 'Pozitif analiz', 'Normatif analiz', 'Kıtlık', 'Rasyonel'],
+    items: [
+      { pre: 'Sınırsız insan istekleri ile sınırlı kaynaklar arasındaki temel çatışmaya ', post: ' denir.', ans: 'Kıtlık' },
+      { pre: 'Bir seçeneği tercih ederken vazgeçilen en iyi alternatifin değerine ', post: ' denir.', ans: 'Fırsat maliyeti' },
+      { pre: 'Ekonomik modellerde incelenen değişkenler dışındaki etkenlerin sabit tutulması varsayımı ', post: ' olarak adlandırılır.', ans: 'Ceteris paribus' },
+      { pre: '"Ne var, ne oldu?" sorularına nesnel veriyle cevap veren yaklaşım ', post: ' olarak tanımlanır.', ans: 'Pozitif analiz' },
+      { pre: '"Ne olmalı?" sorusuna değer yargılarıyla cevap veren yaklaşım ', post: ' olarak tanımlanır.', ans: 'Normatif analiz' }
+    ]
+  },
+  {
+    id: 'b2', group: 'mikro', title: 'Set 2 — PPF ve Fayda Teorisi (H.2)',
+    bank: ['İçbükey', 'İşsizlik', 'Marjinal fayda', 'Doyum noktası', 'Toplam fayda', 'Dışbükey'],
+    items: [
+      { pre: 'Artan fırsat maliyeti nedeniyle PPF eğrisi orijine göre ', post: ' şekildedir.', ans: 'İçbükey' },
+      { pre: 'Ekonominin PPF eğrisinin içindeki bir noktada üretmesi atıl kapasite ve ', post: ' anlamına gelir.', ans: 'İşsizlik' },
+      { pre: 'Tüketilen ilave bir birim malın toplam faydaya eklediği değişime ', post: ' denir.', ans: 'Marjinal fayda' },
+      { pre: 'Marjinal faydanın sıfır olduğu ve toplam faydanın en yüksek düzeye çıktığı noktaya ', post: ' denir.', ans: 'Doyum noktası' },
+      { pre: 'Negatif marjinal fayda bölgesinde tüketim sürerse ', post: ' azalmaya başlar.', ans: 'Toplam fayda' }
+    ]
+  },
+  {
+    id: 'b3', group: 'mikro', title: 'Set 3 — Talep ve Talep Kaymaları (H.3)',
+    bank: ['Talep şedülü', 'İkame mallar', 'Tamamlayıcı mallar', 'Düşük mal', 'Normal mal', 'Hareketlenme'],
+    items: [
+      { pre: 'Farklı fiyatlarda talep edilen miktarları gösteren tabloya ', post: ' denir.', ans: 'Talep şedülü' },
+      { pre: 'Malın kendi fiyatındaki değişme talep eğrisi üzerinde ', post: ' yaratır.', ans: 'Hareketlenme' },
+      { pre: 'Gelir arttığında talebi artan mallar ', post: ' olarak sınıflandırılır.', ans: 'Normal mal' },
+      { pre: 'Birinin fiyatı arttığında diğerinin talebi artan mallar ', post: ' olarak adlandırılır.', ans: 'İkame mallar' },
+      { pre: 'Genellikle birlikte kullanılan ve birinin zammı diğerinin talebini düşüren mallar ', post: ' grubundadır.', ans: 'Tamamlayıcı mallar' }
+    ]
+  },
+  {
+    id: 'b4', group: 'mikro', title: 'Set 4 — Arz ve Piyasa Dengesi (H.4)',
+    bank: ['Piyasa temizlenmesi', 'Arz fazlası', 'Kıtlık', 'Teknoloji', 'Sübvansiyon', 'Denge fiyatı'],
+    items: [
+      { pre: 'Arz edilen miktarın talep edilen miktara eşit olduğu duruma ', post: ' denir.', ans: 'Piyasa temizlenmesi' },
+      { pre: 'Fiyat denge fiyatının üzerindeyse piyasada stok birikmesi yani ', post: ' oluşur.', ans: 'Arz fazlası' },
+      { pre: 'Fiyat denge fiyatının altındaysa talep edilen miktar arzı aşar ve ', post: ' ortaya çıkar.', ans: 'Kıtlık' },
+      { pre: 'Üretim maliyetlerini düşüren yeni ', post: ' arz eğrisini sağa kaydırır.', ans: 'Teknoloji' },
+      { pre: 'Devletin üreticiye verdiği destekleme ödemesi yani ', post: ' arz artışına yol açar.', ans: 'Sübvansiyon' }
+    ]
+  },
+  {
+    id: 'b5', group: 'mikro', title: 'Set 5 — Esneklik ve Artıklar (H.5)',
+    bank: ['Birim esnek', 'Tam inelastik', 'Tüketici artığı', 'Üretici artığı', 'Çapraz esneklik', 'Toplam hasılat'],
+    items: [
+      { pre: 'Doğrusal talep eğrisinin tam orta noktasında talep ', post: ' (|Ed| = 1) olur.', ans: 'Birim esnek' },
+      { pre: 'İnsülin gibi fiyatı değişse de miktarı değişmeyen malların talebi ', post: ' özelliktedir.', ans: 'Tam inelastik' },
+      { pre: 'Tüketicinin ödemeye razı olduğu fiyat ile piyasa fiyatı arasındaki farka ', post: ' denir.', ans: 'Tüketici artığı' },
+      { pre: 'Bir malın talebinin başka bir malın fiyatına duyarlılığını ', post: ' ölçer.', ans: 'Çapraz esneklik' },
+      { pre: 'Esnek talepte fiyat düşüşü satıcının ', post: ' tutarını artırır.', ans: 'Toplam hasılat' }
+    ]
+  },
+  {
+    id: 'b6', group: 'mikro', title: 'Set 6 — Piyasa Yapıları (H.6)',
+    bank: ['Fiyat alıcı', 'Monopol', 'Oligopol', 'Monopolcü rekabet', 'Homojen', 'Dara kaybı'],
+    items: [
+      { pre: 'Tam rekabette çok sayıda firma bulunduğu için her firma ', post: ' konumundadır.', ans: 'Fiyat alıcı' },
+      { pre: 'Tam rekabet piyasasının temel ürün özelliği malların ', post: ' (özdeş) olmasıdır.', ans: 'Homojen' },
+      { pre: 'Piyasada tek satıcının bulunduğu ve giriş engellerinin yüksek olduğu yapıya ', post: ' denir.', ans: 'Monopol' },
+      { pre: 'Az sayıda büyük firmanın birbirinin kararlarını izlediği piyasa ', post: ' olarak tanımlanır.', ans: 'Oligopol' },
+      { pre: 'Çok sayıda firmanın farklılaştırılmış ürün sattığı piyasa yapısı ', post: ' olarak adlandırılır.', ans: 'Monopolcü rekabet' }
+    ]
+  },
+  {
+    id: 'b7', group: 'mikro', title: 'Set 7 — Dışsallık ve Devlet Müdahalesi (H.7)',
+    bank: ['Negatif dışsallık', 'Bedavacılık', 'Taban fiyat', 'Tavan fiyat', 'Vergi yansıması', 'Pozitif dışsallık'],
+    items: [
+      { pre: 'Sosyal marjinal maliyetin özel maliyetten büyük olması (SMC > PMC) ', post: ' durumudur.', ans: 'Negatif dışsallık' },
+      { pre: 'Tam kamusal mallarda ödeme yapmayanların da faydalanabilmesi ', post: ' sorununu doğurur.', ans: 'Bedavacılık' },
+      { pre: 'Denge fiyatının üstünde konan asgari fiyat yani ', post: ' arz fazlası yaratır.', ans: 'Taban fiyat' },
+      { pre: 'Denge fiyatının altında belirlenen kira sınırı gibi ', post: ' kıtlık ve karaborsaya yol açar.', ans: 'Tavan fiyat' },
+      { pre: 'Vergi yükünün esnekliğe göre alıcı ve satıcı arasında paylaşılmasına ', post: ' denir.', ans: 'Vergi yansıması' }
+    ]
+  },
+  {
+    id: 'b8', group: 'mikro', title: 'Set 8 — Üretim ve Maliyetler (Bonus B.6)',
+    bank: ['Azalan verimler', 'Açık maliyet', 'Örtük maliyet', 'Ekonomik kâr', 'Sabit maliyet', 'Marjinal maliyet'],
+    items: [
+      { pre: 'Diğer girdiler sabitken işgücü arttıkça ek üretimin bir noktadan sonra düşmesi ', post: ' kanunudur.', ans: 'Azalan verimler' },
+      { pre: 'Kira ve işçi ücreti gibi muhasebe kayıtlarına geçen fiili ödemelere ', post: ' denir.', ans: 'Açık maliyet' },
+      { pre: 'Girişimcinin kendi dükkânını veya emeğini kullanarak vazgeçtiği gelir ', post: ' olarak adlandırılır.', ans: 'Örtük maliyet' },
+      { pre: 'Toplam hasılattan hem açık hem örtük maliyetler çıkarılınca ', post: ' bulunur.', ans: 'Ekonomik kâr' },
+      { pre: 'Üretim miktarı sıfır olsa bile katlanılmak zorunda kalınan gidere ', post: ' denir.', ans: 'Sabit maliyet' }
+    ]
+  },
+
+  // MAKRO / FINAL (12 SET)
+  {
+    id: 'b9', group: 'makro', title: 'Set 9 — Makroekonomi ve Ekoller (H.9)',
+    bank: ['Toplulaştırma', 'Büyük Buhran', 'Altın standardı', 'Rasyonel beklentiler', 'Yapışkan fiyatlar', 'Yeni Keynesyenler'],
+    items: [
+      { pre: 'Farklı malların tek bir GSYİH büyüklüğünde birleştirilmesine ', post: ' denir.', ans: 'Toplulaştırma' },
+      { pre: '1929 yılında başlayıp küresel işsizliğe yol açan büyük kriz ', post: ' olarak bilinir.', ans: 'Büyük Buhran' },
+      { pre: 'Temin ve Eichengreen’e göre krizin dünyaya yayılmasını hızlandıran sistem ', post: ' idi.', ans: 'Altın standardı' },
+      { pre: 'Bireylerin tüm bilgiyi kullanarak sistematik hata yapmadan tahmin kurması ', post: ' yaklaşımıdır.', ans: 'Rasyonel beklentiler' },
+      { pre: 'Eksik rekabet ve piyasa başarısızlıkları nedeniyle aktivist politikayı savunan okul ', post: ' grubudur.', ans: 'Yeni Keynesyenler' }
+    ]
+  },
+  {
+    id: 'b10', group: 'makro', title: 'Set 10 — Ekonomik Dalgalanmalar (H.9)',
+    bank: ['Zirve', 'Dip', 'Potansiyel GSYİH', 'Genişleme', 'Daralma', 'Stagflasyon'],
+    items: [
+      { pre: 'Ekonomik dalgalanmada reel GSYİH’nin ulaştığı en yüksek noktaya ', post: ' denir.', ans: 'Zirve' },
+      { pre: 'Ekonomik daralmanın sona erip üretimin en düşük seviyeye indiği noktaya ', post: ' denir.', ans: 'Dip' },
+      { pre: 'Üretim faktörlerinin tam kullanımı hâlinde ulaşılabilecek trend düzeyi ', post: ' olarak adlandırılır.', ans: 'Potansiyel GSYİH' },
+      { pre: 'Dipten zirveye doğru reel üretimin ve istihdamın arttığı evre ', post: ' dönemidir.', ans: 'Genişleme' },
+      { pre: 'Zirveden dibe doğru reel üretimin düştüğü evreye ', post: ' (resesyon) denir.', ans: 'Daralma' }
+    ]
+  },
+  {
+    id: 'b11', group: 'makro', title: 'Set 11 — İşgücü ve İşsizlik Türleri (H.10)',
+    bank: ['Friksiyonel işsizlik', 'Yapısal işsizlik', 'Devresel işsizlik', 'Doğal işsizlik oranı', 'İşgücü', 'Gücenmiş işçi'],
+    items: [
+      { pre: 'İstihdam edilenler ile aktif iş arayan işsizlerin toplamına ', post: ' denir.', ans: 'İşgücü' },
+      { pre: 'İş değiştirme veya yeni mezuniyet sırasındaki geçici iş arama süreci ', post: ' oluşturur.', ans: 'Friksiyonel işsizlik' },
+      { pre: 'Teknolojik dönüşüm nedeniyle beceri uyumsuzluğundan doğan işsizlik ', post: ' türüdür.', ans: 'Yapısal işsizlik' },
+      { pre: 'Ekonomideki durgunluk ve toplam talep yetersizliğinden kaynaklanan işsizliğe ', post: ' denir.', ans: 'Devresel işsizlik' },
+      { pre: 'Devresel işsizliğin sıfır olduğu tam istihdamdaki oran ', post: ' olarak tanımlanır.', ans: 'Doğal işsizlik oranı' }
+    ]
+  },
+  {
+    id: 'b12', group: 'makro', title: 'Set 12 — Enflasyon ve Fiyat Endeksleri (H.11)',
+    bank: ['TÜFE', 'ÜFE', 'GSYİH Deflatörü', 'Reel gelir', 'Beklenmeyen enflasyon', 'Satın alma gücü'],
+    items: [
+      { pre: 'Tüketicilerin satın aldığı sabit mal ve hizmet sepetindeki fiyat değişimini ', post: ' ölçer.', ans: 'TÜFE' },
+      { pre: 'Üreticiden dağıtım kanalına çıkarken vergisiz fiyatları ölçen öncü endeks ', post: ' olarak bilinir.', ans: 'ÜFE' },
+      { pre: 'Nominal GSYİH’nin Reel GSYİH’ye bölünüp 100 ile çarpılmasıyla ', post: ' bulunur.', ans: 'GSYİH Deflatörü' },
+      { pre: 'Gelirin satın alabileceği mal ve hizmet miktarını ifade eden kavram ', post: ' olarak adlandırılır.', ans: 'Reel gelir' },
+      { pre: 'Alacaklılardan borçlulara doğru servet transferi yaratan durum ', post: ' sonucudur.', ans: 'Beklenmeyen enflasyon' }
+    ]
+  },
+  {
+    id: 'b13', group: 'makro', title: 'Set 13 — Reel GSYİH ve Sınırları (H.11)',
+    bank: ['Nominal GSYİH', 'Reel GSYİH', 'SAGP', 'Kayıt dışı ekonomi', 'Boş zaman', 'Baz yıl'],
+    items: [
+      { pre: 'Üretimin cari yıl fiyatlarıyla hesaplanan parasal değerine ', post: ' denir.', ans: 'Nominal GSYİH' },
+      { pre: 'Fiyat etkisinden arındırılarak sabit yıl fiyatlarıyla ölçülen büyüklük ', post: ' olur.', ans: 'Reel GSYİH' },
+      { pre: 'Reel GSYİH hesabında fiyatların sabit tutulduğu referans yıla ', post: ' denir.', ans: 'Baz yıl' },
+      { pre: 'Ülkeler arası refah kıyaslamasında fiyat farkını gideren ölçü ', post: ' (PPP) yöntemidir.', ans: 'SAGP' },
+      { pre: 'Resmi kayıtlara girmeyen üretim yani ', post: ' GSYİH hesaplarının dışında kalır.', ans: 'Kayıt dışı ekonomi' }
+    ]
+  },
+  {
+    id: 'b14', group: 'makro', title: 'Set 14 — GSYİH Ölçümü ve Milli Gelir (H.12)',
+    bank: ['Nihai mal', 'Ara mal', 'Katma değer', 'Amortisman', 'GSMH', 'Harcanabilir gelir'],
+    items: [
+      { pre: 'Çift sayımı önlemek için GSYİH hesabına yalnızca ', post: ' ve hizmetler dâhil edilir.', ans: 'Nihai mal' },
+      { pre: 'Başka bir malın üretiminde kullanılan un gibi girdilere ', post: ' denir.', ans: 'Ara mal' },
+      { pre: 'Üretim değerinden kullanılan ara mal maliyetleri çıkarılınca ', post: ' elde edilir.', ans: 'Katma değer' },
+      { pre: 'GSYİH’ye net dış faktör gelirleri eklendiğinde ', post: ' büyüklüğüne ulaşılır.', ans: 'GSMH' },
+      { pre: 'Kişisel gelirden gelir vergisi çıkarıldığında kalan kısım ', post: ' (Y<sub>d</sub>) olur.', ans: 'Harcanabilir gelir' }
+    ]
+  },
+  {
+    id: 'b15', group: 'makro', title: 'Set 15 — Faiz, Döviz Kuru ve Bütçe Açığı (H.12)',
+    bank: ['Reel faiz', 'Nominal faiz', 'Devalüasyon', 'Revalüasyon', 'Birincil açık', 'Ters yönlü'],
+    items: [
+      { pre: 'Enflasyonun etkisinden arındırılmış faiz oranına ', post: ' oranı denir.', ans: 'Reel faiz' },
+      { pre: 'Tahvil fiyatları ile piyasa faiz oranı arasında ', post: ' ilişki vardır.', ans: 'Ters yönlü' },
+      { pre: 'Sabit kur sisteminde yerli paranın resmi kararla değerinin düşürülmesi ', post: ' olarak adlandırılır.', ans: 'Devalüasyon' },
+      { pre: 'Sabit kur sisteminde yerli paranın resmi kararla değerinin yükseltilmesi ', post: ' işlemidir.', ans: 'Revalüasyon' },
+      { pre: 'Faiz ödemeleri çıkarıldığında kalan bütçe açığına ', post: ' (faiz dışı açık) denir.', ans: 'Birincil açık' }
+    ]
+  },
+  {
+    id: 'b16', group: 'makro', title: 'Set 16 — Klasik ve Keynesyen Yaklaşım (Bonus B.10)',
+    bank: ['Say Yasası', 'Çoğaltan', 'Deflasyonist açık', 'Enflasyonist açık', 'Eksik istihdam', 'Otonom harcama'],
+    items: [
+      { pre: '"Her arz kendi talebini yaratır" ilkesi klasik ekonomide ', post: ' olarak bilinir.', ans: 'Say Yasası' },
+      { pre: 'Keynesyen modelde ekonomi kendi hâlinde ', post: ' dengesinde de kalabilir.', ans: 'Eksik istihdam' },
+      { pre: 'Otonom harcamadaki 1 birim artışın geliri kaç kat büyüttüğünü ', post: ' katsayısı gösterir.', ans: 'Çoğaltan' },
+      { pre: 'Tam istihdama ulaşmak için gereken planlanan harcama eksiğine ', post: ' denir.', ans: 'Deflasyonist açık' },
+      { pre: 'Planlanan harcamaların tam istihdam hasılasını aşması hâlinde ', post: ' oluşur.', ans: 'Enflasyonist açık' }
+    ]
+  },
+  {
+    id: 'b17', group: 'makro', title: 'Set 17 — Paranın Fonksiyonları ve Para Arzı (H.13)',
+    bank: ['Mübadele aracı', 'Hesap birimi', 'Değer saklama', 'M1', 'M2', 'M3'],
+    items: [
+      { pre: 'Trampa zorluğunu ortadan kaldıran temel işlev paranın ', post: ' olmasıdır.', ans: 'Mübadele aracı' },
+      { pre: 'Fiyatların ve borçların ortak ölçüde ifade edilmesi ', post: ' fonksiyonudur.', ans: 'Hesap birimi' },
+      { pre: 'Dolaşımdaki nakit ile vadesiz mevduatların toplamı ', post: ' para arzıdır.', ans: 'M1' },
+      { pre: 'M1 büyüklüğüne vadeli mevduatların eklenmesiyle ', post: ' elde edilir.', ans: 'M2' },
+      { pre: 'M2 büyüklüğüne repo ve B tipi likit fonlar eklenince ', post: ' bulunur.', ans: 'M3' }
+    ]
+  },
+  {
+    id: 'b18', group: 'makro', title: 'Set 18 — Kaydi Para, Para Talebi ve Bankalar (H.13)',
+    bank: ['Kaydi para', 'Zorunlu karşılık', 'Atıl rezerv', 'Spekülasyon güdüsü', 'Miktar teorisi', 'Katılım bankası'],
+    items: [
+      { pre: 'Ticari bankaların mevduat toplayıp kredi vererek oluşturduğu paraya ', post: ' denir.', ans: 'Kaydi para' },
+      { pre: 'Bankaların TCMB’de tutmak mecburiyetinde olduğu oran ', post: ' oranıdır.', ans: 'Zorunlu karşılık' },
+      { pre: 'Bankaların kendi isteğiyle kredi vermeden tuttuğu rezervlere ', post: ' denir.', ans: 'Atıl rezerv' },
+      { pre: 'Klasik para talebi yaklaşımı olan ', post: ' MV = PY eşitliğiyle gösterilir.', ans: 'Miktar teorisi' },
+      { pre: 'Keynes’te tahvil fiyatı ve faiz beklentisine dayalı para talebi ', post: ' olarak adlandırılır.', ans: 'Spekülasyon güdüsü' }
+    ]
+  },
+  {
+    id: 'b19', group: 'makro', title: 'Set 19 — Toplam Talep (AD) ve Toplam Arz (AS) (H.14)',
+    bank: ['Reel balans etkisi', 'Zamanlararası ikame', 'Uluslararası ikame', 'Uzun dönem AS', 'Nominal ücret', 'Verimlilik'],
+    items: [
+      { pre: 'Fiyat düzeyi düşünce finansal varlıkların alım gücünün artması ', post: ' (servet etkisi) olarak bilinir.', ans: 'Reel balans etkisi' },
+      { pre: 'Fiyat düşüşünün faizi indirip yatırım ve tüketimi artırması ', post: ' etkisidir.', ans: 'Zamanlararası ikame' },
+      { pre: 'Yurt içi fiyat düşüşünün ihracatı artırıp ithalatı azaltması ', post: ' etkisidir.', ans: 'Uluslararası ikame' },
+      { pre: 'Potansiyel GSYİH düzeyinde dikey olan eğri ', post: ' (LAS) eğrisidir.', ans: 'Uzun dönem AS' },
+      { pre: 'Teknolojik gelişme ve emek ', post: ' artışı kısa dönem AS eğrisini sağa kaydırır.', ans: 'Verimlilik' }
+    ]
+  },
+  {
+    id: 'b20', group: 'makro', title: 'Set 20 — AD-AS Dengesi ve Politikalar (H.15)',
+    bank: ['Stagflasyon', 'Dışlama etkisi', 'Otomatik stabilizatör', 'Genişletici maliye', 'Arz yönlü politika', 'Daraltıcı para'],
+    items: [
+      { pre: 'Hem enflasyonun hem işsizliğin (durgunluğun) birlikte yaşanmasına ', post: ' denir.', ans: 'Stagflasyon' },
+      { pre: 'Kamu harcaması artışının faizi yükseltip özel yatırımları azaltmasına ', post: ' denir.', ans: 'Dışlama etkisi' },
+      { pre: 'Ek yasa gerekmeden işsizlik sigortası ve artan oranlı vergilerin çalışması ', post: ' mekanizmasıdır.', ans: 'Otomatik stabilizatör' },
+      { pre: 'Durgunlukla mücadelede kamu harcamasını artırmak veya vergiyi indirmek ', post: ' politikasıdır.', ans: 'Genişletici maliye' },
+      { pre: 'Bürokrasiyi azaltıp yatırımı ve AS’yi sağa kaydırmayı hedefleyen yaklaşım ', post: ' olarak adlandırılır.', ans: 'Arz yönlü politika' }
+    ]
+  }
+];
+
+let currentFilter = 'all';
+let currentSetIdx = 0;
+
+function getProgress() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch (e) { return {}; }
+}
+function saveProgress(p) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch (e) {}
+}
+
+function switchTab(tab, btn) {
+  document.querySelectorAll('.mode-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+}
+
+function getFilteredSets() {
+  return BLANK_SETS.map((s, idx) => ({ ...s, origIdx: idx }))
+    .filter(s => currentFilter === 'all' || s.group === currentFilter);
+}
+
+function filterSets(group, btn) {
+  currentFilter = group;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const filtered = getFilteredSets();
+  if (filtered.length > 0 && !filtered.some(s => s.origIdx === currentSetIdx)) {
+    currentSetIdx = filtered[0].origIdx;
+  }
+  renderSetList();
+  renderCurrentSet();
+}
+
+function selectSet(idx) {
+  currentSetIdx = idx;
+  renderSetList();
+  renderCurrentSet();
+}
+
+function renderSetList() {
+  const p = getProgress();
+  const doneMap = p.blanksDone || {};
+  const list = getFilteredSets();
+  document.getElementById('set-list').innerHTML = list.map(s => `
+    <button type="button" class="set-item ${s.origIdx === currentSetIdx ? 'active' : ''} ${doneMap[s.id] ? 'done' : ''}" onclick="selectSet(${s.origIdx})">
+      <span>${doneMap[s.id] ? '✓ ' : ''}${s.title.replace(/^Set \d+ — /, '')}</span>
+      <span class="set-tag ${s.group}">${s.group === 'makro' ? 'Makro' : 'Mikro'}</span>
+    </button>
+  `).join('');
+}
+
+function renderCurrentSet() {
+  const s = BLANK_SETS[currentSetIdx];
+  const optsHtml = `<option value="">— Seç —</option>` + s.bank.map(w => `<option value="${w}">${w}</option>`).join('');
+  document.getElementById('blank-card').innerHTML = `
+    <h2>${s.title}</h2>
+    <div class="blank-sub">Üstteki kelime havuzundan her cümleye uygun kavramı seçip kontrol et.</div>
+    <div class="word-bank">
+      <div class="wb-label">Kelime Havuzu (${s.bank.length} terim — 1 tanesi çeldirici):</div>
+      ${s.bank.map(w => `<span class="wb-chip" data-word="${w}">${w}</span>`).join('')}
+    </div>
+    <div id="blank-rows">
+      ${s.items.map((it, i) => `
+        <div class="blank-row" id="brow-${i}">
+          <strong>${i + 1}.</strong> ${it.pre}
+          <select class="blank-select" id="bsel-${i}" onchange="refreshUsedChips()">${optsHtml}</select>
+          ${it.post}
+          <div class="blank-feedback" id="bfb-${i}"></div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="action-bar">
+      <button type="button" class="btn" onclick="checkSet()">Cevapları Kontrol Et</button>
+      <button type="button" class="btn secondary" onclick="resetSet()">Temizle</button>
+      <button type="button" class="btn gold" onclick="nextSet()">Sonraki Set &rarr;</button>
+      <span class="score-pill" id="set-score"></span>
+    </div>
+  `;
+}
+
+function refreshUsedChips() {
+  const s = BLANK_SETS[currentSetIdx];
+  const chosen = new Set();
+  s.items.forEach((_, i) => {
+    const val = document.getElementById('bsel-' + i).value;
+    if (val) chosen.add(val);
+  });
+  document.querySelectorAll('.wb-chip').forEach(ch => {
+    ch.classList.toggle('used', chosen.has(ch.dataset.word));
+  });
+}
+
+function checkSet() {
+  const s = BLANK_SETS[currentSetIdx];
+  let ok = 0;
+  s.items.forEach((it, i) => {
+    const sel = document.getElementById('bsel-' + i);
+    const row = document.getElementById('brow-' + i);
+    const fb = document.getElementById('bfb-' + i);
+    const isOk = sel.value === it.ans;
+    row.classList.remove('ok', 'err');
+    if (isOk) {
+      ok++;
+      row.classList.add('ok');
+      fb.style.color = 'var(--ok-text)';
+      fb.textContent = 'Doğru!';
+    } else {
+      row.classList.add('err');
+      fb.style.color = 'var(--err-text)';
+      fb.textContent = `Yanlış. Doğru cevap: ${it.ans}`;
+    }
+  });
+  document.getElementById('set-score').textContent = `Sonuç: ${ok} / ${s.items.length}`;
+  if (ok === s.items.length) {
+    const p = getProgress();
+    p.blanksDone = p.blanksDone || {};
+    p.blanksDone[s.id] = true;
+    saveProgress(p);
+    renderSetList();
+  }
+}
+
+function resetSet() { renderCurrentSet(); }
+function nextSet() {
+  currentSetIdx = (currentSetIdx + 1) % BLANK_SETS.length;
+  renderSetList();
+  renderCurrentSet();
+}
+
+// CALCULATORS
+function fmt(n, d = 2) {
+  return Number.isFinite(n) ? n.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d }) : '—';
+}
+
+function calcLabor() {
+  const emp = parseFloat(document.getElementById('c1-emp').value) || 0;
+  const un = parseFloat(document.getElementById('c1-unemp').value) || 0;
+  const out = parseFloat(document.getElementById('c1-out').value) || 0;
+  const lf = emp + un;
+  const pop = lf + out;
+  if (lf <= 0 || pop <= 0) return;
+  document.getElementById('out-c1').innerHTML = `
+    <strong>İşgücü:</strong> ${fmt(lf, 0)} bin | <strong>15–65 Nüfus:</strong> ${fmt(pop, 0)} bin<br>
+    <strong>İşsizlik Oranı:</strong> %${fmt((un / lf) * 100)}<br>
+    <strong>İşgücüne Katılım Oranı:</strong> %${fmt((lf / pop) * 100)}<br>
+    <strong>İstihdam Oranı:</strong> %${fmt((emp / pop) * 100)}
+  `;
+}
+function presetLabor() {
+  document.getElementById('c1-emp').value = 32620;
+  document.getElementById('c1-unemp').value = 3113;
+  document.getElementById('c1-out').value = 30193;
+  calcLabor();
+}
+
+function calcDeflator() {
+  const nom = parseFloat(document.getElementById('c2-nom').value) || 0;
+  const real = parseFloat(document.getElementById('c2-real').value) || 0;
+  const real0 = parseFloat(document.getElementById('c2-real0').value) || 0;
+  if (real <= 0) return;
+  const def = (nom / real) * 100;
+  const gr = real0 > 0 ? ((real - real0) / real0) * 100 : 0;
+  document.getElementById('out-c2').innerHTML = `
+    <strong>GSYİH Zımni Deflatörü:</strong> ${fmt(def)} (baz yıl = 100)<br>
+    <strong>Reel Büyüme Oranı:</strong> %${fmt(gr)}<br>
+    <span style="color:var(--text-secondary);">Fiyat düzeyi baz yıla göre ${fmt(def / 100)} katına çıkmış.</span>
+  `;
+}
+function presetDeflator() {
+  document.getElementById('c2-nom').value = 43410514;
+  document.getElementById('c2-real').value = 2301550;
+  document.getElementById('c2-real0').value = 2230529;
+  calcDeflator();
+}
+
+function calcGDP() {
+  const C = parseFloat(document.getElementById('c3-c').value) || 0;
+  const I = parseFloat(document.getElementById('c3-i').value) || 0;
+  const G = parseFloat(document.getElementById('c3-g').value) || 0;
+  const X = parseFloat(document.getElementById('c3-x').value) || 0;
+  const M = parseFloat(document.getElementById('c3-m').value) || 0;
+  const ndfg = parseFloat(document.getElementById('c3-ndfg').value) || 0;
+  const am = parseFloat(document.getElementById('c3-am').value) || 0;
+  const nx = X - M;
+  const gdp = C + I + G + nx;
+  const gnp = gdp + ndfg;
+  const nnp = gnp - am;
+  document.getElementById('out-c3').innerHTML = `
+    <strong>Net İhracat (NX = X − M):</strong> ${fmt(nx, 0)}<br>
+    <strong>GSYİH (C + I + G + NX):</strong> ${fmt(gdp, 0)}<br>
+    <strong>GSMH (GSYİH + NDFG):</strong> ${fmt(gnp, 0)} | <strong>SMH (GSMH − Amort.):</strong> ${fmt(nnp, 0)}
+  `;
+}
+
+function calcInterest() {
+  const i = parseFloat(document.getElementById('c4-i').value) || 0;
+  const pi = parseFloat(document.getElementById('c4-pi').value) || 0;
+  const nom = parseFloat(document.getElementById('c4-nom').value) || 0;
+  const buy = parseFloat(document.getElementById('c4-buy').value) || 0;
+  const rExact = (((1 + i / 100) / (1 + pi / 100)) - 1) * 100;
+  const rApprox = i - pi;
+  const bond = buy > 0 ? ((nom - buy) / buy) * 100 : 0;
+  document.getElementById('out-c4').innerHTML = `
+    <strong>Kesin Reel Faiz (Fisher):</strong> %${fmt(rExact)} <span style="color:var(--text-secondary);">(yaklaşık i−π: %${fmt(rApprox)})</span><br>
+    <strong>Tahvil Getirisi / Faizi:</strong> %${fmt(bond)} (Fiyat ↑ ise faiz ↓)
+  `;
+}
+function presetInterest() {
+  document.getElementById('c4-i').value = 8;
+  document.getElementById('c4-pi').value = 6;
+  document.getElementById('c4-nom').value = 1000;
+  document.getElementById('c4-buy').value = 860;
+  calcInterest();
+}
+
+function calcMoney() {
+  const dR = parseFloat(document.getElementById('c5-r0').value) || 0;
+  const rr = parseFloat(document.getElementById('c5-rr').value) || 0;
+  const e = parseFloat(document.getElementById('c5-e').value) || 0;
+  const c = parseFloat(document.getElementById('c5-c').value) || 0;
+  const denom = rr + e + c;
+  if (denom <= 0) return;
+  const m = 1 / denom;
+  const dD = m * dR;
+  const credit = dD - dR;
+  document.getElementById('out-c5').innerHTML = `
+    <strong>Para / Mevduat Çarpanı:</strong> ${fmt(m)} kat<br>
+    <strong>Toplam Mevduat Artışı (ΔD):</strong> ${fmt(dD, 0)} TL<br>
+    <strong>Ek Kredi / Kaydi Para Hacmi:</strong> ${fmt(credit, 0)} TL
+  `;
+}
+function presetMoney() {
+  document.getElementById('c5-r0').value = 100000;
+  document.getElementById('c5-rr').value = 0.10;
+  document.getElementById('c5-e').value = 0;
+  document.getElementById('c5-c').value = 0;
+  calcMoney();
+}
+
+function calcMultiplier() {
+  const c = parseFloat(document.getElementById('c6-c').value) || 0;
+  const t = parseFloat(document.getElementById('c6-t').value) || 0;
+  const dG = parseFloat(document.getElementById('c6-dg').value) || 0;
+  const denom = 1 - c * (1 - t);
+  if (denom <= 0) return;
+  const a = 1 / denom;
+  const dY = a * dG;
+  document.getElementById('out-c6').innerHTML = `
+    <strong>Harcama Çoğaltanı (a):</strong> ${fmt(a, 3)}<br>
+    <strong>Denge Gelir Artışı (ΔY = a × ΔG):</strong> +${fmt(dY, 1)} birim<br>
+    <span style="color:var(--text-secondary);">Vergi oranı (t) düşerse çarpan büyür.</span>
+  `;
+}
+function presetMultiplier() {
+  document.getElementById('c6-c').value = 0.80;
+  document.getElementById('c6-t').value = 0.25;
+  document.getElementById('c6-dg').value = 40;
+  calcMultiplier();
+}
+
+function calcElasticity() {
+  const p0 = parseFloat(document.getElementById('c7-p0').value) || 0;
+  const p1 = parseFloat(document.getElementById('c7-p1').value) || 0;
+  const q0 = parseFloat(document.getElementById('c7-q0').value) || 0;
+  const q1 = parseFloat(document.getElementById('c7-q1').value) || 0;
+  if (p1 === p0 || q0 === 0) return;
+  const ed = ((q1 - q0) / (p1 - p0)) * (p0 / q0);
+  const absEd = Math.abs(ed);
+  const tr0 = p0 * q0;
+  const tr1 = p1 * q1;
+  const kind = absEd > 1 ? 'Esnek (|Ed| > 1)' : (absEd < 1 ? 'İnelastik (|Ed| < 1)' : 'Birim Esnek (|Ed| = 1)');
+  document.getElementById('out-c7').innerHTML = `
+    <strong>Talebin Fiyat Esnekliği (E<sup>d</sup>):</strong> ${fmt(ed)} → <strong>${kind}</strong><br>
+    <strong>TR<sub>0</sub>:</strong> ${fmt(tr0, 0)} TL → <strong>TR<sub>1</sub>:</strong> ${fmt(tr1, 0)} TL (${tr1 >= tr0 ? '+' : ''}${fmt(tr1 - tr0, 0)} TL)
+  `;
+}
+function presetElasticity() {
+  document.getElementById('c7-p0').value = 100;
+  document.getElementById('c7-p1').value = 90;
+  document.getElementById('c7-q0').value = 1000;
+  document.getElementById('c7-q1').value = 1200;
+  calcElasticity();
+}
+
+function calcProfit() {
+  const tr = parseFloat(document.getElementById('c8-tr').value) || 0;
+  const exp = parseFloat(document.getElementById('c8-exp').value) || 0;
+  const imp = parseFloat(document.getElementById('c8-imp').value) || 0;
+  const q = parseFloat(document.getElementById('c8-q').value) || 0;
+  const muh = tr - exp;
+  const eko = tr - (exp + imp);
+  const atc = q > 0 ? (exp + imp) / q : 0;
+  document.getElementById('out-c8').innerHTML = `
+    <strong>Muhasebe Kârı (TR − Açık):</strong> ${fmt(muh, 0)} TL<br>
+    <strong>Ekonomik Kâr (TR − Açık − Örtük):</strong> ${fmt(eko, 0)} TL<br>
+    <strong>Toplam Fırsat Birim Maliyeti:</strong> ${fmt(atc)} TL / birim
+  `;
+}
+
+renderSetList();
+renderCurrentSet();
+calcLabor();
+calcDeflator();
+calcGDP();
+calcInterest();
+calcMoney();
+calcMultiplier();
+calcElasticity();
+calcProfit();
+</script>
+</body>
+</html>
