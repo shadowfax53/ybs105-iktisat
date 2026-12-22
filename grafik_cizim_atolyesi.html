@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>28 Grafik Çizim ve Klasik Soru Atölyesi | YBS105 Genel İktisat Final</title>
+  <title>32 Grafik Çizim ve Klasik Soru Atölyesi | YBS105 Genel İktisat Final</title>
   <style>
     :root {
       --bg-page: #f4f5f7;
@@ -747,8 +747,8 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="header-title">
-        <h1>YBS105 Genel İktisat – 28 Grafik Çizim ve Klasik Soru Atölyesi</h1>
-        <p>18 Mikro + 10 Makro (Grafik 1.1 – 12.12) • Adım Adım SVG Çizim, Sembol Sözlüğü &amp; Boş Kâğıt Kampı</p>
+        <h1>YBS105 Genel İktisat – 32 Grafik Çizim ve Klasik Soru Atölyesi</h1>
+        <p>20 Mikro + 12 Makro (Grafik 1.1 – 12.12 + B.6 &amp; B.10) • Adım Adım SVG Çizim, Sembol Sözlüğü &amp; Boş Kâğıt Kampı</p>
       </div>
       <nav class="header-nav">
         <a href="index.html" class="nav-btn">&larr; Ana Portal</a>
@@ -765,20 +765,20 @@
         <strong>Nasıl Çalışılmalı?</strong> Soldan bir grafik seçin &rarr; <strong>1–4. Çizim Adımlarını</strong> sırayla tıklayarak kağıda hangi sırayla çizileceğini öğrenin &rarr; <strong>"Boş Kağıt Klasik Provası"</strong> moduna geçip grafiği bakmadan kendi kağıdınıza çizin!
       </div>
       <div class="filter-pills">
-        <button type="button" class="fpill active" onclick="filterGraphs('all', this)">Tümü (28)</button>
-        <button type="button" class="fpill" onclick="filterGraphs('makro', this)">Makro / Final (10)</button>
-        <button type="button" class="fpill" onclick="filterGraphs('mikro', this)">Mikro / Vize (18)</button>
+        <button type="button" class="fpill active" onclick="filterGraphs('all', this)">Tümü (32)</button>
+        <button type="button" class="fpill" onclick="filterGraphs('makro', this)">Makro / Final (12)</button>
+        <button type="button" class="fpill" onclick="filterGraphs('mikro', this)">Mikro / Vize (20)</button>
         <button type="button" class="fpill" onclick="filterGraphs('banko', this)">Banko Adayları</button>
         <button type="button" class="fpill" onclick="filterGraphs('todo', this)">Çizilmemişler</button>
       </div>
     </div>
 
     <div class="studio-grid">
-      <!-- Sol Menü: 28 Grafik -->
+      <!-- Sol Menü: 32 Grafik -->
       <aside class="graph-sidebar">
         <div class="sidebar-header">
           <span>Çizilecek Grafikler Listesi</span>
-          <span id="learned-counter">0 / 28 Tamam</span>
+          <span id="learned-counter">0 / 32 Tamam</span>
         </div>
         <div class="sidebar-list" id="sidebar-list"></div>
       </aside>
@@ -1875,6 +1875,148 @@
           { sym: 'P_1 → P_2', badgeType: 'demand', name: 'Fiyat Düşüşü', origin: 'Disinflation', desc: 'Fiyat düzeyi üzerindeki baskı azalır.' },
           { sym: 'Y_1 → Y_2', badgeType: 'qty', name: 'Reel Büyüme', origin: 'Higher Output', desc: 'Ekonominin gerçek üretim düzeyi artar.' }
         ]
+      },
+      {
+        id: 'g29',
+        num: 29,
+        group: 'mikro',
+        week: 'Bonus B.6 • Bölüm 6',
+        bookRef: 'Grafik 6.1 & Tablo 6.1 (Kitap s. 114–116)',
+        banko: true,
+        title: 'Kısa Dönem Ürün Eğrileri: TPPL, MPPL, APPL ve Azalan Verimler Yasası',
+        classicPrompt: 'Kısa dönemde sermaye sabitken emek miktarı arttıkça Toplam Fiziksel Ürün (TPPL), Marjinal Fiziksel Ürün (MPPL) ve Ortalama Fiziksel Ürün (APPL) eğrilerini alt alta çizerek 3 üretim bölgesini ve kesişim noktalarını gösteriniz.',
+        variants: [
+          { id: 'v1', name: 'TPPL, MPPL ve APPL (Tablo 6.1 — Grafik 6.1)', type: 'prod_short_run' }
+        ],
+        steps: [
+          '1. Adım (Alt Alta İki Panel): Üst panele TPPL–Emek (L), alt panele MPPL/APPL–Emek (L) eksenleri aynı L ölçeğiyle çizilir.',
+          '2. Adım (TPPL Eğrisi): L=0’dan başlayıp L=3’te bükülen (artan verim → azalan verim), L=8’de maksimum (168) olan ve sonra düşen S-biçimli TPPL eğrisi çizilir.',
+          '3. Adım (MPPL Eğrisi): L=3’te zirve yapan (40), L=8’de sıfırdan geçen ve L=9–10’da negatife inen MPPL eğrisi eklenir.',
+          '4. Adım (APPL ve 3 Bölge): L=4’te maksimum (30) olan ve MPPL tarafından tam tepeden kesilen APPL eğrisi ile 1., 2. ve 3. üretim bölgeleri işaretlenir.'
+        ],
+        axesRules: [
+          '<strong>Dikey Hizalama:</strong> Üstteki <code>TPPL</code> zirvesi (<code>L=8</code>) ile alttaki <code>MPPL = 0</code> noktası tam aynı düşey çizgidedir.',
+          '<strong>Kesişim Kuralı:</strong> <code>MPPL</code> eğrisi, <code>APPL</code> eğrisini tam maksimumundan (<code>L=4, 30</code>) keser.'
+        ],
+        comments: [
+          '<strong>1. Bölge (L=0–3):</strong> Artan marjinal verimlilik; <code>TPPL</code> artarak artar.',
+          '<strong>2. Bölge (L=3–8):</strong> Azalan verimler yasası işler; <code>TPPL</code> azalarak artar ve <code>L=8</code>’de zirve yapar.',
+          '<strong>3. Bölge (L&gt;8):</strong> <code>MPPL &lt; 0</code>; ilave işçi toplam üretimi düşürür.'
+        ],
+        trap: '⚠️ <strong>Sınav Tuzağı:</strong> <code>MPPL</code> azalmaya başladığında (<code>L=3</code>) <code>TPPL</code> hemen düşmez! <code>TPPL</code> ancak <code>MPPL = 0</code> olduktan (<code>L=8</code>) sonra düşmeye başlar.',
+        symbols: [
+          { sym: 'TPP_L', badgeType: 'demand', name: 'Toplam Fiziksel Ürün', origin: 'Total Physical Product', desc: 'Kullanılan L birim emekle üretilen toplam çıktı miktarı (L=8 iken max 168).' },
+          { sym: 'MPP_L', badgeType: 'cost', name: 'Marjinal Fiziksel Ürün', origin: 'ΔTPP_L / ΔL', desc: 'İlave 1 işçinin toplam üretime eklediği çıktı (L=3 max 40, L=8 sıfır).' },
+          { sym: 'APP_L', badgeType: 'supply', name: 'Ortalama Fiziksel Ürün', origin: 'TPP_L / L', desc: 'İşçi başına düşen ortalama üretim (L=4 max 30).' },
+          { sym: 'L', badgeType: 'qty', name: 'Emek Miktarı', origin: 'Labor (Değişken Girdi)', desc: 'Kısa dönemde miktarı artırılabilen değişken üretim faktörü.' }
+        ]
+      },
+      {
+        id: 'g30',
+        num: 30,
+        group: 'mikro',
+        week: 'Bonus B.6 • Bölüm 6',
+        bookRef: 'Grafik 6.3 – 6.6 (Kitap s. 125–133)',
+        banko: true,
+        title: 'Kısa Dönem Maliyet Eğrileri (MC, ATC, AVC, AFC) ve Uzun Dönem LRAC Zarf Eğrisi',
+        classicPrompt: 'Kısa dönem ortalama ve marjinal maliyet eğrilerini (ATC, AVC, AFC, MC) çizerek MC eğrisinin minimum kesim kuralını gösteriniz. Ayrıca uzun dönem LRAC zarf eğrisi üzerinde ölçek ekonomilerini açıklayınız.',
+        variants: [
+          { id: 'v1', name: 'Kısa Dönem Maliyetler: MC, ATC, AVC, AFC (Grafik 6.3)', type: 'cost_short_run' },
+          { id: 'v2', name: 'Uzun Dönem LRAC Zarf Eğrisi &amp; Ölçek Ekonomileri (Grafik 6.4–6.6)', type: 'cost_lrac' }
+        ],
+        steps: [
+          '1. Adım (Eksenler): Dikey eksene Birim Maliyet (TL), yatay eksene Üretim Miktarı (Q) çizilir.',
+          '2. Adım (AFC ve AVC): Sürekli azalıp eksene yaklaşan AFC ile U-biçimli AVC eğrisi çizilir.',
+          '3. Adım (ATC Eğrisi): AVC’nin üzerinde, çıktı arttıkça AVC’ye yaklaşan (aradaki fark = AFC) U-biçimli ATC çizilir.',
+          '4. Adım (MC Kesimi): Önce düşen sonra dik yükselen MC eğrisi hem AVC hem ATC’yi tam en düşük (minimum) noktalarından kesecek biçimde çizilir.'
+        ],
+        axesRules: [
+          '<strong>ATC–AVC Mesafesi:</strong> Çıktı (Q) büyüdükçe <code>ATC − AVC = AFC</code> daralır ama iki eğri asla kesişmez.',
+          '<strong>MC Altın Kuralı:</strong> <code>MC</code> hem <code>AVC</code> hem <code>ATC</code>’yi minimumlarından keser (<code>ATC</code> min., <code>AVC</code> min.’in biraz sağındadır).'
+        ],
+        comments: [
+          'Azalan verimler nedeniyle <code>MC</code> belli bir noktadan sonra yükselir ve ortalamaları yukarı çeker.',
+          'Uzun dönemde <code>LRAC</code>, kısa dönem <code>SRAC</code> eğrilerine teğet geçen zarf eğrisidir; sol kol ölçek ekonomisi (artan getiri), sağ kol ölçek ekonomisi yokluğu (azalan getiri) gösterir.'
+        ],
+        trap: '⚠️ <strong>Sınav Tuzağı:</strong> Sabit maliyet (<code>TFC</code>) artarsa <code>AFC</code> ve <code>ATC</code> yukarı kayar ama <strong>MC ve AVC eğrileri yerinden oynamaz!</strong>',
+        symbols: [
+          { sym: 'MC', badgeType: 'cost', name: 'Marjinal Maliyet', origin: 'ΔTC / ΔQ = ΔTVC / ΔQ', desc: 'Son 1 birim üretmenin ek maliyeti; AVC ve ATC’yi minimumlarından keser.' },
+          { sym: 'ATC', badgeType: 'price', name: 'Ortalama Toplam Maliyet', origin: 'TC / Q = AFC + AVC', desc: 'Birim başına düşen toplam maliyet.' },
+          { sym: 'AVC', badgeType: 'supply', name: 'Ortalama Değişken Maliyet', origin: 'TVC / Q', desc: 'Birim başına düşen değişken girdi (işçilik/hammadde) maliyeti.' },
+          { sym: 'AFC', badgeType: 'neutral', name: 'Ortalama Sabit Maliyet', origin: 'TFC / Q', desc: 'Üretim arttıkça sürekli düşen ama sıfır olmayan sabit maliyet payı.' },
+          { sym: 'LRAC', badgeType: 'demand', name: 'Uzun Dönem Ortalama Maliyet', origin: 'Long-Run Average Cost', desc: 'SRAC eğrilerini alttan saran zarf eğrisi.' }
+        ]
+      },
+      {
+        id: 'g31',
+        num: 31,
+        group: 'makro',
+        week: 'Bonus B.10 • Bölüm 10',
+        bookRef: 'Grafik 10.5 – 10.7 (Kitap s. 207–211)',
+        banko: true,
+        title: 'Klasik Model: Emek Piyasası, Ödünç Verilebilir Fonlar ve Dikey AS Eğrisi',
+        classicPrompt: 'Klasik tam istihdam modelinde (a) emek piyasasında tam istihdam dengesinin (LF) nasıl kurulduğunu ve toplam arz eğrisinin (AS) neden dikey olduğunu; (b) ödünç verilebilir fon piyasasında faizin tasarrufu yatırıma nasıl eşitlediğini grafikle gösteriniz.',
+        variants: [
+          { id: 'v1', name: 'Emek Piyasası + Dikey Klasik AS (Grafik 10.5 &amp; 10.7)', type: 'classic_labor_as' },
+          { id: 'v2', name: 'Ödünç Verilebilir Fonlar &amp; Faiz (Grafik 10.6)', type: 'classic_loanable' }
+        ],
+        steps: [
+          '1. Adım (İki Panel): Sol panele Emek Piyasası (W/P – L), sağ panele Klasik AD–AS (P – Y) eksenleri çizilir.',
+          '2. Adım (Emek Dengesi): Negatif DL (MPPL) ile pozitif SL kesiştirilip tam istihdam emek düzeyi LF ve reel ücret (W/P)* belirlenir.',
+          '3. Adım (Dikey AS): Sağ panelde LF’nin ürettiği tam istihdam hasılası YF üzerinde dikey AS doğrusu çizilir.',
+          '4. Adım (Para Arzı / AD Kayması): AD1 → AD2 sağa kaydığında çıktı YF’de sabit kalır, sadece fiyatlar P1 → P2 yükselir (Paranın Yansızlığı).'
+        ],
+        axesRules: [
+          '<strong>Emek Piyasası Dikey Ekseni:</strong> Nominal ücret (W) değil <strong>reel ücret (W / P)</strong> yazılır!',
+          '<strong>Ödünç Verilebilir Fonlar:</strong> Tasarruf <code>S(r)</code> pozitif, yatırım <code>I(r)</code> negatif eğimlidir.'
+        ],
+        comments: [
+          'Klasiklere göre esnek fiyat ve ücretler her piyasayı temizler; ekonomi kendiliğinden <code>YF</code> tam istihdam düzeyinde dengededir.',
+          'Say Yasası gereği esnek faiz oranı <code>S(r) = I(r)</code> eşitliğini sağlar ve genel talep yetersizliği oluşmaz.'
+        ],
+        trap: '⚠️ <strong>Klasik Dikotomi:</strong> Para arzını artırmak AD’yi sağa kaydırır ama Klasik dikey AS üzerinde reel üretimi (<code>YF</code>) <strong>hiç değiştirmez</strong>, sadece fiyatları artırır!',
+        symbols: [
+          { sym: 'W/P', badgeType: 'price', name: 'Reel Ücret', origin: 'Real Wage', desc: 'Nominal ücretin fiyat düzeyine oranı; emek piyasasını temizleyen fiyattır.' },
+          { sym: 'D_L, S_L', badgeType: 'demand', name: 'Emek Talebi ve Arzı', origin: 'Labor Demand & Supply', desc: 'DL = MPPL negatif, SL pozitif eğimlidir; kesişimde LF bulunur.' },
+          { sym: 'Y_F', badgeType: 'qty', name: 'Tam İstihdam Hasılası', origin: 'Full-Employment Output', desc: 'AS eğrisinin dikey olduğu potansiyel reel üretim düzeyi.' },
+          { sym: 'S(r), I(r)', badgeType: 'supply', name: 'Tasarruf ve Yatırım Fonksiyonları', origin: 'Loanable Funds', desc: 'Klasik modelde her ikisi de faiz oranına (r) bağlıdır.' }
+        ]
+      },
+      {
+        id: 'g32',
+        num: 32,
+        group: 'makro',
+        week: 'Bonus B.10 • Bölüm 10',
+        bookRef: 'Grafik 10.9 – 10.12 (Kitap s. 217–225)',
+        banko: true,
+        title: 'Keynesyen 45° Harcama–Gelir Modeli, Çoğaltan, Deflasyonist ve Enflasyonist Açık',
+        classicPrompt: 'Keynesyen 45° diyagramında (a) otonom harcama artışının çoğaltan etkisiyle geliri nasıl büyüttüğünü; (b) Y1 = 5.000, YF = 6.000 ve çoğaltan a = 2 iken deflasyonist açık (500) ve GSYİH açığını (1.000) grafik üzerinde gösteriniz.',
+        variants: [
+          { id: 'v1', name: '45° Denge ve Harcama Çoğaltanı (Grafik 10.9 &amp; 10.10)', type: 'keynes_45_mult' },
+          { id: 'v2', name: 'Deflasyonist Açık &amp; Enflasyonist Açık (Grafik 10.11 &amp; 10.12)', type: 'keynes_gaps' }
+        ],
+        steps: [
+          '1. Adım (Eksenler &amp; 45° Doğrusu): Dikey eksene Toplam Planlanan Harcama (AE), yatay eksene Reel Gelir/Çıktı (Y) çizilip orijinden 45° (Y=AE) doğrusu çekilir.',
+          '2. Adım (İlk Harcama Eğrisi AE1): Pozitif kesimli (A1) ve eğimi c(1−t) olan AE1 doğrusu çizilir; 45° doğrusunu kestiği E1 (Y1) dengedir.',
+          '3. Adım (Kayma / Tam İstihdam): Çoğaltan grafiğinde ΔG = 40 ile AE2’ye paralel yukarı kayılır; açık grafiğinde tam istihdam çizgisi YF = 6.000 eklenir.',
+          '4. Adım (Çıktı Artışı &amp; Açık): Dikey fark (ΔA veya Deflasyonist Açık = 500) ile yatay farkın (ΔY = 100 veya GSYİH Açığı = 1.000) çoğaltan katı olduğu gösterilir.'
+        ],
+        axesRules: [
+          '<strong>Dikey Mesafe vs Yatay Mesafe:</strong> Dikey fark <strong>Deflasyonist Açık (ΔAE)</strong>, yatay fark <strong>GSYİH / Çıktı Açığı (YF − Y1)</strong>’dır.',
+          '<strong>Stok Kuralı:</strong> <code>E1</code>’in sağında <code>Y &gt; AE</code> (stok artışı → üretim düşer); solunda <code>Y &lt; AE</code> (stok azalışı → üretim artar).'
+        ],
+        comments: [
+          'Kitap s. 221: <code>c=0,8, t=0,25 → a=2,5</code>. <code>ΔG = 40</code> geliri <code>800 → 900 (+100)</code> artırır.',
+          'Kitap s. 223: <code>a=2</code> iken <code>500</code> birimlik deflasyonist açık, <code>1.000</code> birimlik çıktı açığına (<code>6.000 − 5.000</code>) karşılık gelir.'
+        ],
+        trap: '⚠️ <strong>En Sık Yapılan Hata:</strong> Sınavda <em>deflasyonist açık</em> ile <em>GSYİH açığını</em> aynı sayı sanmayın! <code>GSYİH Açığı = Deflasyonist Açık × Çoğaltan</code>.',
+        symbols: [
+          { sym: 'AE', badgeType: 'demand', name: 'Toplam Planlanan Harcama', origin: 'Aggregate Expenditure = C+I+G+NX', desc: 'Eğimi marjinal tüketim eğilimine bağlı pozitif doğrudur.' },
+          { sym: '45°', badgeType: 'neutral', name: 'Denge Doğrusu (Y = AE)', origin: 'Equilibrium Line', desc: 'Üretilen gelirin planlanan harcamaya eşit olduğu noktalar kümesi.' },
+          { sym: 'ΔA', badgeType: 'price', name: 'Otonom Harcama / Deflasyonist Açık', origin: 'Vertical Shift', desc: 'AE eğrisinin dikey kayma miktarı (örn. ΔG = 40 veya açık = 500).' },
+          { sym: 'a', badgeType: 'cost', name: 'Harcama Çoğaltanı', origin: '1 / [1 − c(1 − t)]', desc: '1 TL’lik otonom harcamanın milli geliri kaç kat artırdığını gösterir.' },
+          { sym: 'Y_F', badgeType: 'supply', name: 'Tam İstihdam Çıktısı', origin: 'Potential Output', desc: 'Doğal işsizlikte üretilebilen ideal milli gelir düzeyi (örn. 6.000).' }
+        ]
       }
     ];
 
@@ -1918,8 +2060,9 @@
       listEl.innerHTML = '';
       GRAPHS.forEach((g, idx) => {
         const isDone = !!learned[g.id];
-        if (currentFilter === 'makro' && g.num < 19) return;
-        if (currentFilter === 'mikro' && g.num >= 19) return;
+        const grp = g.group || (g.num >= 19 ? 'makro' : 'mikro');
+        if (currentFilter === 'makro' && grp !== 'makro') return;
+        if (currentFilter === 'mikro' && grp !== 'mikro') return;
         if (currentFilter === 'banko' && !g.banko) return;
         if (currentFilter === 'todo' && isDone) return;
 
@@ -2163,6 +2306,9 @@
           </marker>
           <marker id="arrow-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+          </marker>
+          <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
           </marker>
         </defs>
         <rect width="${w}" height="${h}" fill="#ffffff"/>`;
@@ -3253,6 +3399,218 @@
             out += `<line x1="516" y1="230" x2="516" y2="315" stroke="#16a34a" stroke-dasharray="4,4"/><text x="516" y="331" font-size="10.5" font-weight="800" fill="#166534" text-anchor="middle">I2 ↑</text>
                     <line x1="458" y1="300" x2="510" y2="300" stroke="#16a34a" stroke-width="2.2" marker-end="url(#arrow-green)"/>
                     <text x="320" y="362" font-size="11" font-weight="800" fill="#166534" text-anchor="middle">Para Politikası Kanalı: Ms ↑ → Faiz Düşer (r2 &lt; r1) → Yatırım ve AD Artar</text>`;
+          }
+          return out + '</svg>';
+        }
+
+        case 'prod_short_run': {
+          let out = svgHeader(660, 410);
+          // Üst Panel: TPPL
+          out += `<line x1="80" y1="185" x2="80" y2="25" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow)"/>
+                  <line x1="80" y1="185" x2="590" y2="185" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow)"/>
+                  <text x="72" y="34" font-size="11.5" font-weight="800" fill="#1e3a5f" text-anchor="end">TPPL</text>
+                  <text x="595" y="189" font-size="11" font-weight="700" fill="#1e3a5f">L</text>`;
+          // Alt Panel: MPPL / APPL
+          out += `<line x1="80" y1="345" x2="80" y2="212" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow)"/>
+                  <line x1="80" y1="345" x2="590" y2="345" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow)"/>
+                  <line x1="80" y1="345" x2="590" y2="345" stroke="#64748b" stroke-width="1" stroke-dasharray="3,3"/>
+                  <text x="72" y="220" font-size="10.5" font-weight="800" fill="#1e3a5f" text-anchor="end">MPP / APP</text>
+                  <text x="595" y="349" font-size="11" font-weight="700" fill="#1e3a5f">L</text>
+                  <text x="70" y="349" font-size="10" font-weight="700" text-anchor="end">0</text>`;
+          if (s >= 2) {
+            out += `<path d="M 80 185 C 140 180, 175 135, 224 105 C 295 62, 395 40, 464 40 C 510 40, 540 50, 560 66" fill="none" stroke="#2563eb" stroke-width="3.2"/>
+                    <text x="464" y="30" font-size="11" font-weight="800" fill="#1e40af" text-anchor="middle">TPPL Max (L=8, 168)</text>
+                    <circle cx="224" cy="105" r="4.5" fill="#dc2626"/>
+                    <text x="210" y="96" font-size="10" font-weight="700" fill="#dc2626" text-anchor="end">Büküm (L=3, 90)</text>
+                    <circle cx="464" cy="40" r="5" fill="#16a34a"/>`;
+          }
+          if (s >= 3) {
+            out += `<path d="M 80 325 C 140 315, 185 225, 224 225 C 275 225, 365 290, 464 345 C 505 368, 535 382, 560 390" fill="none" stroke="#dc2626" stroke-width="3"/>
+                    <text x="224" y="216" font-size="11" font-weight="800" fill="#dc2626" text-anchor="middle">MPPL Max (40)</text>
+                    <text x="530" y="370" font-size="10.5" font-weight="800" fill="#dc2626">MPPL</text>
+                    <line x1="224" y1="105" x2="224" y2="345" stroke="#9ca3af" stroke-dasharray="4,4"/>
+                    <line x1="464" y1="40" x2="464" y2="345" stroke="#16a34a" stroke-dasharray="4,4"/>
+                    <circle cx="464" cy="345" r="4.5" fill="#16a34a"/>`;
+          }
+          if (s >= 4) {
+            out += `<path d="M 105 318 C 165 292, 225 256, 272 256 C 340 256, 440 288, 560 318" fill="none" stroke="#16a34a" stroke-width="3"/>
+                    <circle cx="272" cy="256" r="5" fill="#1e3a5f"/>
+                    <text x="292" y="250" font-size="10.5" font-weight="800" fill="#166534">APPL Max = MPPL (L=4, 30)</text>
+                    <text x="548" y="308" font-size="10.5" font-weight="800" fill="#166534">APPL</text>
+                    <text x="150" y="198" font-size="9.5" font-weight="800" fill="#1e40af" text-anchor="middle">1. Bölge (Artan)</text>
+                    <text x="345" y="198" font-size="9.5" font-weight="800" fill="#166534" text-anchor="middle">2. Bölge (Azalan Verim)</text>
+                    <text x="520" y="198" font-size="9.5" font-weight="800" fill="#991b1b" text-anchor="middle">3. Bölge (MPPL&lt;0)</text>
+                    <text x="224" y="362" font-size="10" font-weight="700" text-anchor="middle">3</text>
+                    <text x="272" y="362" font-size="10" font-weight="700" text-anchor="middle">4</text>
+                    <text x="464" y="362" font-size="10" font-weight="700" text-anchor="middle">8</text>`;
+          }
+          return out + '</svg>';
+        }
+
+        case 'cost_short_run': {
+          let out = svgHeader() + stdAxes('Birim Maliyet (TL)', 'Üretim Miktarı (Q)');
+          if (s >= 2) {
+            out += `<path d="M 110 85 Q 150 285 560 315" fill="none" stroke="#64748b" stroke-width="2.4" stroke-dasharray="6,4"/>
+                    <text x="550" y="306" font-size="11.5" font-weight="800" fill="#475569" text-anchor="end">AFC (Sürekli Düşer)</text>
+                    <path d="M 140 245 Q 290 305 535 160" fill="none" stroke="#16a34a" stroke-width="3"/>
+                    <text x="542" y="160" font-size="12" font-weight="800" fill="#166534">AVC</text>`;
+          }
+          if (s >= 3) {
+            out += `<path d="M 140 120 Q 320 265 535 105" fill="none" stroke="#2563eb" stroke-width="3.2"/>
+                    <text x="542" y="108" font-size="12" font-weight="800" fill="#1e40af">ATC (= AFC + AVC)</text>`;
+          }
+          if (s >= 4) {
+            out += `<path d="M 160 225 Q 225 320 315 245 Q 375 182 440 55" fill="none" stroke="#dc2626" stroke-width="3.2"/>
+                    <text x="448" y="60" font-size="12.5" font-weight="800" fill="#dc2626">MC</text>
+                    <circle cx="315" cy="245" r="5" fill="#16a34a"/><text x="315" y="268" font-size="10.5" font-weight="800" fill="#166534" text-anchor="middle">AVC Min</text>
+                    <circle cx="372" cy="186" r="5" fill="#2563eb"/><text x="392" y="198" font-size="10.5" font-weight="800" fill="#1e40af">ATC Min</text>
+                    <text x="330" y="368" font-size="11.5" font-weight="800" fill="#991b1b" text-anchor="middle">Altın Kural: MC hem AVC hem ATC’yi tam minimum noktalarından keser!</text>`;
+          }
+          return out + '</svg>';
+        }
+
+        case 'cost_lrac': {
+          let out = svgHeader() + stdAxes('Birim Maliyet (TL)', 'Üretim Ölçeği / Miktar (Q)');
+          if (s >= 2) {
+            out += `<path d="M 105 90 Q 175 235 255 155" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="5,4"/>
+                    <text x="175" y="206" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">SRAC1</text>
+                    <path d="M 240 165 Q 330 285 420 165" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="5,4"/>
+                    <text x="330" y="250" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">SRAC2</text>
+                    <path d="M 405 155 Q 485 235 555 90" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="5,4"/>
+                    <text x="485" y="206" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">SRAC3</text>`;
+          }
+          if (s >= 3) {
+            out += `<path d="M 105 140 Q 210 250 330 250 Q 450 250 555 140" fill="none" stroke="#1e3a5f" stroke-width="3.6"/>
+                    <text x="540" y="128" font-size="12" font-weight="800" fill="#1e3a5f" text-anchor="end">LRAC (Zarf Eğrisi)</text>`;
+          }
+          if (s >= 4) {
+            out += `<line x1="255" y1="70" x2="255" y2="330" stroke="#16a34a" stroke-dasharray="4,4"/>
+                    <line x1="405" y1="70" x2="405" y2="330" stroke="#dc2626" stroke-dasharray="4,4"/>
+                    <text x="175" y="310" font-size="10.5" font-weight="800" fill="#166534" text-anchor="middle">Ölçek Ekonomisi</text>
+                    <text x="175" y="324" font-size="9.5" fill="#166534" text-anchor="middle">(Artan Getiri)</text>
+                    <text x="330" y="310" font-size="10.5" font-weight="800" fill="#1e40af" text-anchor="middle">Sabit Getiri</text>
+                    <text x="330" y="324" font-size="9.5" fill="#1e40af" text-anchor="middle">(Min. Etkin Ölçek)</text>
+                    <text x="485" y="310" font-size="10.5" font-weight="800" fill="#991b1b" text-anchor="middle">Ölçek Ekon. Yokluğu</text>
+                    <text x="485" y="324" font-size="9.5" fill="#991b1b" text-anchor="middle">(Azalan Getiri)</text>`;
+          }
+          return out + '</svg>';
+        }
+
+        case 'classic_labor_as': {
+          let out = svgHeader();
+          // Sol Panel: Emek Piyasası
+          out += `<line x1="65" y1="315" x2="65" y2="65" stroke="#374151" stroke-width="2" marker-end="url(#arrow)"/>
+                  <line x1="65" y1="315" x2="295" y2="315" stroke="#374151" stroke-width="2" marker-end="url(#arrow)"/>
+                  <text x="180" y="42" font-size="12" font-weight="800" fill="#1e3a5f" text-anchor="middle">a) Klasik Emek Piyasası</text>
+                  <text x="58" y="68" font-size="10.5" font-weight="700" text-anchor="end">W/P</text>
+                  <text x="292" y="332" font-size="10.5" font-weight="700" text-anchor="end">L</text>`;
+          // Sağ Panel: Dikey Klasik AS
+          out += `<line x1="365" y1="315" x2="365" y2="65" stroke="#374151" stroke-width="2" marker-end="url(#arrow)"/>
+                  <line x1="365" y1="315" x2="595" y2="315" stroke="#374151" stroke-width="2" marker-end="url(#arrow)"/>
+                  <text x="480" y="42" font-size="12" font-weight="800" fill="#1e3a5f" text-anchor="middle">b) Klasik Dikey AS Modeli</text>
+                  <text x="358" y="68" font-size="10.5" font-weight="700" text-anchor="end">P</text>
+                  <text x="592" y="332" font-size="10.5" font-weight="700" text-anchor="end">Y</text>`;
+          if (s >= 2) {
+            out += `<line x1="95" y1="95" x2="265" y2="285" stroke="#2563eb" stroke-width="3"/><text x="268" y="290" font-size="11" font-weight="800" fill="#2563eb">DL</text>
+                    <line x1="95" y1="285" x2="265" y2="95" stroke="#16a34a" stroke-width="3"/><text x="268" y="96" font-size="11" font-weight="800" fill="#166534">SL</text>
+                    <circle cx="180" cy="190" r="5" fill="#1e3a5f"/>
+                    <line x1="65" y1="190" x2="180" y2="190" stroke="#9ca3af" stroke-dasharray="4,4"/>
+                    <line x1="180" y1="190" x2="180" y2="315" stroke="#9ca3af" stroke-dasharray="4,4"/>
+                    <text x="58" y="194" font-size="10" font-weight="700" text-anchor="end">(W/P)*</text>
+                    <text x="180" y="332" font-size="10.5" font-weight="800" text-anchor="middle">LF</text>`;
+          }
+          if (s >= 3) {
+            out += `<line x1="480" y1="75" x2="480" y2="315" stroke="#1e3a5f" stroke-width="3.6"/>
+                    <text x="480" y="68" font-size="11.5" font-weight="800" fill="#1e3a5f" text-anchor="middle">AS (Dikey)</text>
+                    <text x="480" y="332" font-size="11" font-weight="800" fill="#1e3a5f" text-anchor="middle">YF</text>
+                    <line x1="395" y1="130" x2="570" y2="275" stroke="#2563eb" stroke-width="2.8"/><text x="572" y="280" font-size="11" font-weight="800" fill="#2563eb">AD1</text>
+                    <line x1="365" y1="201" x2="480" y2="201" stroke="#9ca3af" stroke-dasharray="4,4"/><text x="358" y="205" font-size="10.5" font-weight="700" text-anchor="end">P1</text>`;
+          }
+          if (s >= 4) {
+            out += `<line x1="395" y1="75" x2="570" y2="220" stroke="#dc2626" stroke-width="3" stroke-dasharray="6,4"/><text x="572" y="224" font-size="11" font-weight="800" fill="#dc2626">AD2</text>
+                    <circle cx="480" cy="145" r="5" fill="#dc2626"/><circle cx="480" cy="201" r="4.5" fill="#2563eb"/>
+                    <line x1="365" y1="145" x2="480" y2="145" stroke="#dc2626" stroke-dasharray="4,4"/><text x="358" y="149" font-size="10.5" font-weight="800" fill="#dc2626" text-anchor="end">P2 ↑</text>
+                    <text x="320" y="366" font-size="11" font-weight="800" fill="#991b1b" text-anchor="middle">Paranın Yansızlığı: AD1→AD2 sağa kayınca YF değişmez, sadece fiyat yükselir!</text>`;
+          }
+          return out + '</svg>';
+        }
+
+        case 'classic_loanable': {
+          let out = svgHeader() + stdAxes('Reel Faiz Oranı (r %)', 'Ödünç Verilebilir Fonlar (S, I)');
+          if (s >= 2) {
+            out += `<line x1="140" y1="295" x2="510" y2="85" stroke="#16a34a" stroke-width="3.2"/>
+                    <text x="518" y="88" font-size="12" font-weight="800" fill="#166534">S(r) Tasarruf</text>`;
+          }
+          if (s >= 3) {
+            out += `<line x1="140" y1="85" x2="510" y2="295" stroke="#2563eb" stroke-width="3.2"/>
+                    <text x="518" y="298" font-size="12" font-weight="800" fill="#1e40af">I(r) Yatırım</text>`;
+          }
+          if (s >= 4) {
+            out += `<circle cx="325" cy="190" r="5.5" fill="#7c3aed"/>
+                    <text x="342" y="185" font-size="12" font-weight="800" fill="#7c3aed">E (S = I)</text>
+                    <line x1="85" y1="190" x2="325" y2="190" stroke="#7c3aed" stroke-dasharray="4,4"/>
+                    <line x1="325" y1="190" x2="325" y2="330" stroke="#7c3aed" stroke-dasharray="4,4"/>
+                    <text x="75" y="194" font-size="12" font-weight="800" fill="#7c3aed" text-anchor="end">r*</text>
+                    <text x="325" y="348" font-size="11.5" font-weight="800" fill="#7c3aed" text-anchor="middle">S* = I*</text>
+                    <text x="330" y="370" font-size="11" font-weight="800" fill="#1e3a5f" text-anchor="middle">Say Yasası: Esnek faiz oranı tüm tasarrufları yatırıma dönüştürür.</text>`;
+          }
+          return out + '</svg>';
+        }
+
+        case 'keynes_45_mult': {
+          let out = svgHeader() + stdAxes('Toplam Harcama (AE)', 'Reel Gelir / Çıktı (Y)');
+          out += `<line x1="85" y1="330" x2="405" y2="45" stroke="#64748b" stroke-width="2.2" stroke-dasharray="6,4"/>
+                  <text x="412" y="55" font-size="11.5" font-weight="800" fill="#475569">45° (Y = AE)</text>`;
+          if (s >= 2) {
+            out += `<line x1="85" y1="245" x2="520" y2="105" stroke="#2563eb" stroke-width="3"/>
+                    <text x="526" y="109" font-size="11.5" font-weight="800" fill="#1e40af">AE1</text>
+                    <circle cx="235" cy="197" r="5" fill="#1e40af"/><text x="225" y="186" font-size="11.5" font-weight="800" fill="#1e40af" text-anchor="end">E1</text>
+                    <line x1="235" y1="197" x2="235" y2="330" stroke="#9ca3af" stroke-dasharray="4,4"/>
+                    <text x="235" y="348" font-size="11" font-weight="700" text-anchor="middle">Y1 (800)</text>
+                    <text x="75" y="249" font-size="10.5" font-weight="700" text-anchor="end">A1</text>`;
+          }
+          if (s >= 3) {
+            out += `<line x1="85" y1="195" x2="520" y2="55" stroke="#dc2626" stroke-width="3.2"/>
+                    <text x="526" y="60" font-size="11.5" font-weight="800" fill="#dc2626">AE2 (ΔG = +40)</text>
+                    <line x1="125" y1="230" x2="125" y2="184" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arrow-red)"/>
+                    <text x="132" y="210" font-size="10" font-weight="800" fill="#dc2626">ΔA = 40</text>`;
+          }
+          if (s >= 4) {
+            out += `<circle cx="323" cy="118" r="5.5" fill="#dc2626"/><text x="336" y="114" font-size="11.5" font-weight="800" fill="#dc2626">E2</text>
+                    <line x1="323" y1="118" x2="323" y2="330" stroke="#dc2626" stroke-dasharray="4,4"/>
+                    <text x="323" y="348" font-size="11" font-weight="800" fill="#dc2626" text-anchor="middle">Y2 (900)</text>
+                    <line x1="240" y1="305" x2="318" y2="305" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+                    <text x="279" y="297" font-size="10" font-weight="800" fill="#166534" text-anchor="middle">ΔY = 100</text>
+                    <text x="340" y="370" font-size="11" font-weight="800" fill="#1e3a5f" text-anchor="middle">Çoğaltan (a = 2,5): 40 birimlik ΔG geliri 100 birim artırır!</text>`;
+          }
+          return out + '</svg>';
+        }
+
+        case 'keynes_gaps': {
+          let out = svgHeader() + stdAxes('Toplam Harcama (AE)', 'Reel Gelir / Çıktı (Y)');
+          out += `<line x1="85" y1="330" x2="405" y2="45" stroke="#64748b" stroke-width="2.2" stroke-dasharray="6,4"/>
+                  <text x="412" y="55" font-size="11" font-weight="800" fill="#475569">45° (Y = AE)</text>`;
+          if (s >= 2) {
+            out += `<line x1="315" y1="45" x2="315" y2="330" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="5,4"/>
+                    <text x="315" y="348" font-size="11" font-weight="800" fill="#166534" text-anchor="middle">YF (6.000)</text>
+                    <line x1="85" y1="230" x2="510" y2="125" stroke="#2563eb" stroke-width="3"/>
+                    <text x="516" y="129" font-size="11" font-weight="800" fill="#1e40af">AE1 (Eksik)</text>
+                    <circle cx="242" cy="191" r="5" fill="#1e40af"/>
+                    <line x1="242" y1="191" x2="242" y2="330" stroke="#1e40af" stroke-dasharray="4,4"/>
+                    <text x="242" y="348" font-size="10.5" font-weight="700" fill="#1e40af" text-anchor="middle">Y1 (5.000)</text>`;
+          }
+          if (s >= 3) {
+            out += `<line x1="85" y1="185" x2="510" y2="80" stroke="#16a34a" stroke-width="3"/>
+                    <text x="516" y="84" font-size="11" font-weight="800" fill="#166534">AE2 (Tam İst.)</text>
+                    <line x1="315" y1="173" x2="315" y2="128" stroke="#dc2626" stroke-width="3" marker-start="url(#arrow-red)" marker-end="url(#arrow-red)"/>
+                    <text x="328" y="154" font-size="10" font-weight="800" fill="#dc2626">Deflasyonist Açık (500)</text>`;
+          }
+          if (s >= 4) {
+            out += `<line x1="85" y1="140" x2="480" y2="42" stroke="#d97706" stroke-width="2.4" stroke-dasharray="5,3"/>
+                    <text x="486" y="45" font-size="10.5" font-weight="800" fill="#b45309">AE3 (Enflasyonist)</text>
+                    <line x1="246" y1="308" x2="311" y2="308" stroke="#1e40af" stroke-width="2.2" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)"/>
+                    <text x="278" y="299" font-size="9.5" font-weight="800" fill="#1e40af" text-anchor="middle">Çıktı Açığı (1.000)</text>
+                    <text x="340" y="370" font-size="10.5" font-weight="800" fill="#991b1b" text-anchor="middle">a = 2 ⇒ GSYİH Açığı (1.000) = Deflasyonist Açık (500) × 2</text>`;
           }
           return out + '</svg>';
         }
