@@ -2961,6 +2961,10 @@
       if (ALL_IDS.includes(h)) openWeek(h);
       else openWeek('h9');
     });
+    window.addEventListener('hashchange', () => {
+      const h = (window.location.hash || '').replace('#', '').toLowerCase();
+      if (ALL_IDS.includes(h)) openWeek(h);
+    });
   </script>
 </body>
 </html>
