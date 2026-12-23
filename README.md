@@ -8,7 +8,7 @@
 2. **`konu_calisma_rehberi.html`** — 14 haftalık + bonus bölümlü (Bölüm 1–12) eksiksiz ders notları, vurgulu anahtar kavramlar, tablolar, sınav tuzakları ve hafta sonu kontrol soruları.
 3. **`grafik_cizim_atolyesi.html`** — 20 Mikro + 12 Makro olmak üzere toplam **32 adet** 4 adımlı animasyonlu SVG grafik, renk kodlu sembol sözlüğü ve boş kâğıt klasik çizim kampı (Bölüm 6 ve Bölüm 10 çekirdek grafikleri dâhil).
 4. **`bosluk_ve_hesap_atolyesi.html`** — 20 set (100 cümle) kelime havuzlu boşluk doldurma simülatörü + 8 canlı formül ve hesap istasyonu.
-5. **`final_deneme_sinavi.html`** & **`final_soru_bankasi.js`** — Dengeli 5 şıklı **200 soruluk** tüm dönem soru bankası (120 Makro + 80 Mikro), 20 klasik grafik sorusu (SVG çözüm ve rubrikli) ve 5 sabit 100 puanlık final provası.
+5. **`final_deneme_sinavi.html`** & **`final_soru_bankasi.js`** — **%100 test** final formatına göre güncellenmiş, dengeli 5 şıklı **260 soruluk** tüm dönem soru bankası (**40 SVG grafikli soru** + 170 Makro / 90 Mikro), **5 sabit 40 soruluk** ağırlıklı final provası (`%20` Vize + `%80` son hafta ağırlıklı Final), **20 soruluk hızlı prova**, **Grafikli Test Kampı** ve **Son 3 Hafta (H.13–15)** hız kampı.
 
 ## Kullanılan Kaynak Yapısı
 

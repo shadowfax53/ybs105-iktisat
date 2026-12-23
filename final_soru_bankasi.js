@@ -1,5 +1,6 @@
-// YBS105 Genel İktisat — Dengeli 200 Soruluk Final & Tüm Dönem Soru Bankası
-// 120 Makro (H.9-15 + B.10) + 80 Mikro (H.1-7 + B.6) • Eşit A-E dağılımı • Sıfır uzunluk önyargısı
+// YBS105 Genel İktisat — Final ve Tüm Dönem Dengeli Soru Bankası (260 Soru, 40 SVG Grafikli)
+// Dağılım: 170 Makro (Final) + 90 Mikro (Vize) | A–E: [52, 52, 52, 52, 52]
+// 5 Sabit 40 Soruluk %100 Test Final Provası: %20 Vize (8) + %80 Son-Hafta Ağırlıklı Final (32), her birinde 10 SVG Grafikli Soru
 
 window.FINAL_QUESTIONS = [
   {
@@ -3201,6 +3202,1006 @@ window.FINAL_QUESTIONS = [
     ],
     "ans": 3,
     "exp": "Grafik 5.12 (s. 105): Tam inelastik talepte miktar düşmez, verginin tamamı fiyata yansır."
+  },
+  {
+    "id": "G001",
+    "week": "H.15",
+    "period": "makro",
+    "topic": "AD-AS Şokları",
+    "q": "Grafikte E1 dengesindeki bir ekonomide SAS1 eğrisinin sola (SAS2) kayarak E2 dengesine geçmesi hangi makroekonomik durumu gösterir?",
+    "opts": [
+      "Deflasyonist durgunluk (düşük fiyat ve çıktı)",
+      "Tam istihdam dengesi (sabit fiyat ve çıktı)",
+      "Stagflasyon (yüksek fiyat, düşük üretim)",
+      "Arz yönlü büyüme (düşük fiyat, yüksek çıktı)",
+      "Talep enflasyonu (yüksek fiyat, yüksek üretim)"
+    ],
+    "ans": 2,
+    "exp": "SAS eğrisinin sola kayması fiyat düzeyini P1'den P2'ye yükseltirken reel üretimi Y1'den Y2'ye düşürür; bu duruma stagflasyon (maliyet enflasyonu) denir.",
+    "svgType": "q_adas_stagflation"
+  },
+  {
+    "id": "G002",
+    "week": "H.15",
+    "period": "makro",
+    "topic": "AD-AS Şokları",
+    "q": "Grafikte AD1 eğrisinin sağa (AD2) kaymasıyla E1'den E2'ye geçiş aşağıdakilerden hangisiyle uyumludur?",
+    "opts": [
+      "Fiyat artarken üretimin gerilemesi (stagflasyon)",
+      "Fiyat sabitken üretimin düşmesi (kısmi şok)",
+      "Fiyat ve üretimin birlikte düşmesi (durgunluk)",
+      "Fiyat ve çıktı artışı (talep enflasyonu)",
+      "Fiyat düşerken üretimin büyümesi (arz artışı)"
+    ],
+    "ans": 3,
+    "exp": "AD sağa kaydığında kısa dönem pozitif eğimli SAS üzerinde yukarı hareket edilir; hem fiyat düzeyi (P2>P1) hem reel çıktı (Y2>Y1) yükselir.",
+    "svgType": "q_adas_demand_inf"
+  },
+  {
+    "id": "G003",
+    "week": "H.15",
+    "period": "makro",
+    "topic": "Uzun Dönem Uyum",
+    "q": "Grafikte Y1 < YF eksik istihdam dengesindeki bir ekonominin uzun dönemde kendiliğinden E2 tam istihdam dengesine dönmesini ne sağlar?",
+    "opts": [
+      "Nominal ücretlerin düşmesiyle SAS'ın sağa kayması",
+      "Vergi artışlarıyla AD eğrisinin sola kayması",
+      "Nominal ücretlerin artmasıyla SAS'ın sola kayması",
+      "Devlet alımlarının artmasıyla AD'nin sağa kayması",
+      "Sermaye kaybıyla LAS eğrisinin sola kayması"
+    ],
+    "ans": 0,
+    "exp": "Eksik istihdamda işsizlik baskısı uzun dönemde nominal ücret ve girdi maliyetlerini aşağı çeker; SAS1 sağa (SAS2) kayarak çıktıyı YF'ye taşır.",
+    "svgType": "q_adas_recession_adj"
+  },
+  {
+    "id": "G004",
+    "week": "H.15",
+    "period": "makro",
+    "topic": "Uzun Dönem Uyum",
+    "q": "Grafikte Y1 > YF aşırı istihdam dengesindeki ekonominin E2'ye geri çekilmesinde fiyat ve çıktı yönü nasıl gerçekleşir?",
+    "opts": [
+      "Fiyat düşer (P2 < P1), üretim YF'ye yükselir",
+      "Fiyat yükselir, üretim Y1'in üstüne çıkar",
+      "Fiyat yükselir (P2 > P1), üretim YF'ye düşer",
+      "Fiyat sabit kalır, üretim YF'ye yükselir",
+      "Fiyat düşer, üretim Y1'in altına iner"
+    ],
+    "ans": 2,
+    "exp": "Aşırı istihdamda işgücü kıtlığı nominal ücretleri yükseltir; SAS sola kayar, fiyat düzeyi yükselir ve çıktı potansiyel düzey YF'ye döner.",
+    "svgType": "q_adas_boom_adj"
+  },
+  {
+    "id": "G005",
+    "week": "H.15",
+    "period": "makro",
+    "topic": "Dışlama Etkisi",
+    "q": "Yan yana verilen grafiklerde Md1'den Md2'ye kayma sonrası sağ panelde I0'dan I1'e geçiş hangi iktisadi mekanizmayı gösterir?",
+    "opts": [
+      "Azalan faizin özel yatırımları büyütmesi",
+      "Artan faizin özel yatırımları dışlaması",
+      "Azalan gelirin para talebini büyütmesi",
+      "Artan tasarrufun kamu açığını kapatması",
+      "Artan vergilerin para arzını azaltması"
+    ],
+    "ans": 1,
+    "exp": "Genişletici maliye politikası geliri artırıp Md'yi sağa kaydırır; sabit Ms altında yükselen faiz (r0→r1) özel yatırımları I0'dan I1'e düşürür (dışlama etkisi).",
+    "svgType": "q_crowding_out"
+  },
+  {
+    "id": "G006",
+    "week": "H.15",
+    "period": "makro",
+    "topic": "Dışlama Etkisi",
+    "q": "Şekildeki mekanizmada aynı faiz artışı (r0 → r1) karşısında sağ paneldeki I(r) eğrisi daha dik (faize duyarsız) olsaydı ne olurdu?",
+    "opts": [
+      "Para arzı eğrisi otomatik sağa kayardı",
+      "Özel yatırım kaybı ve dışlama etkisi büyürdü",
+      "Gelir artışı tamamen sıfıra inerdi",
+      "Yatırım kaybı ve dışlama etkisi küçülürdü",
+      "Para talebi eğrisi sola kayardı"
+    ],
+    "ans": 3,
+    "exp": "Yatırımların faize duyarlılığı azaldıkça (daha dik I eğrisi) r0→r1 artışına verilen yatırım tepkisi küçülür ve çoğaltan daha güçlü işler.",
+    "svgType": "q_crowding_out"
+  },
+  {
+    "id": "G007",
+    "week": "H.15",
+    "period": "makro",
+    "topic": "Para Politikası",
+    "q": "Grafikte sol panelde Ms1 → Ms2 kayması sonucunda sağ paneldeki I1 → I2 değişimi hangi politika sonucunu ifade eder?",
+    "opts": [
+      "Genişletici para ile yatırım artışı",
+      "Daraltıcı maliye politikasıyla faiz düşüşü",
+      "Daraltıcı para politikasıyla yatırım düşüşü",
+      "Genişletici maliye politikasıyla faiz artışı",
+      "Otomatik stabilizatörle vergi artışı"
+    ],
+    "ans": 0,
+    "exp": "Merkez bankası para arzını artırınca (Ms1→Ms2) faiz oranı r1'den r2'ye düşer ve özel yatırımlar I1'den I2'ye yükselerek AD'yi sağa taşır.",
+    "svgType": "q_monetary_trans"
+  },
+  {
+    "id": "G008",
+    "week": "H.15",
+    "period": "makro",
+    "topic": "Para Politikası",
+    "q": "Enflasyonla mücadelede merkez bankasının grafikteki gibi Ms1'den Ms2'ye sola kayma yaratması hangi sonucu doğurur?",
+    "opts": [
+      "Faiz artar, yatırım ve AD azalır",
+      "Faiz yükselir, üretim kapasitesi büyür",
+      "Faiz düşer, yatırım ve toplam talep artar",
+      "Faiz sabit kalır, fiyat düzeyi yükselir",
+      "Faiz düşer, ihracat ve tüketim daralır"
+    ],
+    "ans": 0,
+    "exp": "Daraltıcı para politikası para arzını kısar (sola kayma), denge faizini yukarı iter; yükselen faiz yatırımı ve AD'yi soğutur.",
+    "svgType": "q_money_shift_left"
+  },
+  {
+    "id": "G009",
+    "week": "H.15",
+    "period": "makro",
+    "topic": "Arz Yönlü Politika",
+    "q": "Grafikte E1 dengesinden AS2 eğrisiyle E2 dengesine geçiş hangi politika başarısını temsil eder?",
+    "opts": [
+      "Çıktı sabitken fiyat düzeyinin artması",
+      "Çıktı düşerken fiyat düzeyinin düşmesi",
+      "Çıktı artarken fiyat düzeyinin düşmesi",
+      "Çıktı düşerken fiyat düzeyinin yükselmesi",
+      "Çıktı artarken fiyat düzeyinin yükselmesi"
+    ],
+    "ans": 2,
+    "exp": "Arz yönlü politikalar AS eğrisini sağa kaydırarak hem reel büyümeyi artırır (Y2>Y1) hem de fiyat düzeyini aşağı çeker (P2<P1).",
+    "svgType": "q_adas_supply_side"
+  },
+  {
+    "id": "G010",
+    "week": "H.15",
+    "period": "makro",
+    "topic": "Arz Yönlü Politika",
+    "q": "Grafikteki AS1 → AS2 sağa kaymasını sağlamak için aşağıdakilerden hangisi uygun bir arz yönlü politika aracıdır?",
+    "opts": [
+      "Para arzının açık piyasa ile daraltılması",
+      "İthal hammaddeye yüksek gümrük konması",
+      "Yatırım teşvikleri ve bürokrasinin azaltılması",
+      "Kurumlar ve gelir vergisi oranının artırılması",
+      "Kamu tüketim harcamalarının artırılması"
+    ],
+    "ans": 2,
+    "exp": "Yatırım teşvikleri, vergi sadeleştirmesi ve düzenleme/bürokrasi azaltımı üretim maliyetini düşürüp AS eğrisini sağa kaydırır (s. 284–285).",
+    "svgType": "q_adas_supply_side"
+  },
+  {
+    "id": "G011",
+    "week": "H.14",
+    "period": "makro",
+    "topic": "AD Hareket ve Kayma",
+    "q": "Grafikte A noktasından B noktasına geçişi (fiyat düzeyinin P1'den P2'ye düşmesi) açıklayan temel etki seti hangisidir?",
+    "opts": [
+      "Zorunlu karşılık, reeskont ve kredi tavanı",
+      "Servet, faiz ve dış ikame etkileri",
+      "Teknoloji, nominal ücret ve petrol şokları",
+      "Nüfus artışı, sermaye stoku ve verimlilik",
+      "Kamu harcaması, vergi indirimi ve para arzı"
+    ],
+    "ans": 1,
+    "exp": "Fiyat düzeyi değiştiğinde AD eğrisi kaymaz, eğri üzerinde hareket edilir; bu ters ilişki servet (reel balans), faiz ve dış ticaret ikame etkilerine dayanır.",
+    "svgType": "q_ad_move"
+  },
+  {
+    "id": "G012",
+    "week": "H.14",
+    "period": "makro",
+    "topic": "AD Kaymaları",
+    "q": "Aşağıdakilerden hangisi grafikte AD1 eğrisinin AD2 konumuna sağa kaymasına neden olmaz?",
+    "opts": [
+      "Yabancı ülkelerin milli gelir artışı",
+      "Hane halkı iyimserliğinin güçlenmesi",
+      "Devletin kamu yatırımlarını artırması",
+      "Genel fiyat düzeyinin düşmesi (P ↓)",
+      "Borsa ve konut servetinin yükselmesi"
+    ],
+    "ans": 3,
+    "exp": "Genel fiyat düzeyi dikey eksendedir; fiyat düşüşü AD'yi sağa kaydırmaz, yalnızca aynı AD eğrisi üzerinde aşağı harekete yol açar.",
+    "svgType": "q_ad_shift_right"
+  },
+  {
+    "id": "G013",
+    "week": "H.14",
+    "period": "makro",
+    "topic": "AD Kaymaları",
+    "q": "Aşağıdaki gelişmelerden hangisi grafikte gösterilen AD1 → AD2 sola kaymasını doğurur?",
+    "opts": [
+      "Vergilerin artırılması ve tüketici karamsarlığı",
+      "Kamu transfer harcamalarının artırılması",
+      "Merkez bankasının para arzını genişletmesi",
+      "Ulusal paranın değer kaybedip ihracatın artması",
+      "Gelecekteki kâr beklentilerinin yükselmesi"
+    ],
+    "ans": 0,
+    "exp": "Vergi artışı ve olumsuz beklentiler harcamaları kısarak toplam talep eğrisini sola kaydırır.",
+    "svgType": "q_ad_shift_left"
+  },
+  {
+    "id": "G014",
+    "week": "H.14",
+    "period": "makro",
+    "topic": "SAS ve LAS",
+    "q": "Grafikte LAS eğrisinin tam istihdam hasılasında (YF) dikey çizilmesinin temel nedeni nedir?",
+    "opts": [
+      "Uzun dönemde nominal ücretlerin sabit kalması",
+      "Kısa dönemde petrol fiyatlarının değişmemesi",
+      "Merkez bankasının faizi sıfırda sabitlemesi",
+      "Ekonomide dış ticaretin kapalı kabul edilmesi",
+      "Uzun dönemde fiyat ve ücretler esnektir"
+    ],
+    "ans": 4,
+    "exp": "Uzun dönemde nominal ücretler fiyatlara tam uyum sağladığından reel üretim fiyat düzeyinden bağımsız olarak YF'de sabitlenir.",
+    "svgType": "q_sas_las"
+  },
+  {
+    "id": "G015",
+    "week": "H.14",
+    "period": "makro",
+    "topic": "SAS Kaymaları",
+    "q": "Grafikte SAS1 eğrisinin sola (SAS2) kaymasına aşağıdakilerden hangisi doğrudan yol açar?",
+    "opts": [
+      "Çalışma çağındaki işgücü arzının büyümesi",
+      "Üretim teknolojisi ve verimlilikte sıçrama",
+      "Firmaların yeni fabrika ve makine yatırımı",
+      "Hane halkı enflasyon beklentisinin düşmesi",
+      "Ham petrol ve ithal girdi fiyatında artış"
+    ],
+    "ans": 4,
+    "exp": "Enerji, petrol veya ithal girdi fiyatlarındaki yükseliş birim üretim maliyetlerini artırıp kısa dönem toplam arz eğrisini sola kaydırır.",
+    "svgType": "q_sas_shift_left"
+  },
+  {
+    "id": "G016",
+    "week": "H.14",
+    "period": "makro",
+    "topic": "SAS Kaymaları",
+    "q": "Grafikte SAS1 eğrisinin sağa (SAS2) kayması ekonomide aynı fiyat düzeyinde ne anlama gelir?",
+    "opts": [
+      "Maliyet düştüğünden üretim artar",
+      "İthalat arttığı için reel gelir sıfırlanır",
+      "Toplam talep azaldığı için fiyatlar yükselir",
+      "Ücretler arttığı için istihdam hızla daralır",
+      "Maliyet arttığı için daha az üretim yapılır"
+    ],
+    "ans": 0,
+    "exp": "Verimlilik artışı veya girdi ucuzlaması firmaların her fiyat düzeyinde daha yüksek reel çıktı sunmasını sağlar (SAS sağa kayar).",
+    "svgType": "q_sas_shift_right"
+  },
+  {
+    "id": "G017",
+    "week": "H.14",
+    "period": "makro",
+    "topic": "LAS Kaymaları",
+    "q": "Grafikte LAS1 eğrisinin LAS2'ye sağa kayması (YF1 → YF2) aşağıdakilerden hangisinin sonucudur?",
+    "opts": [
+      "Tüketici harcamalarında geçici yükseliş",
+      "Para arzının kısa vadede artırılması",
+      "Merkez bankasının zorunlu karşılık indirimi",
+      "Kamu tüketiminin borçla finanse edilmesi",
+      "Sermaye birikimi ve teknolojik ilerleme"
+    ],
+    "ans": 4,
+    "exp": "Uzun dönem toplam arzı (potansiyel çıktıyı) yalnızca reel kapasite artışları — sermaye, emek, doğal kaynak ve teknoloji — sağa taşır.",
+    "svgType": "q_las_shift_right"
+  },
+  {
+    "id": "G018",
+    "week": "H.14",
+    "period": "makro",
+    "topic": "AD-AS Dengesi",
+    "q": "Grafikte AD, SAS ve LAS eğrilerinin aynı E noktasında kesiştiği ekonomi için hangisi doğrudur?",
+    "opts": [
+      "Nominal ücretler hızla düşme eğilimindedir",
+      "Fiyatlar genel düzeyi sıfıra doğru inmektedir",
+      "Devresel işsizlik oranı en yüksek düzeydedir",
+      "Ekonomide şiddetli stagflasyon yaşanmaktadır",
+      "Fiili üretim tam istihdam hasılasına eşittir"
+    ],
+    "ans": 4,
+    "exp": "Üç eğrinin YF üzerinde kesiştiği E noktası uzun dönem tam istihdam dengesidir; devresel işsizlik sıfır, yalnız doğal işsizlik mevcuttur.",
+    "svgType": "q_adas_full"
+  },
+  {
+    "id": "G019",
+    "week": "H.13",
+    "period": "makro",
+    "topic": "Para Piyasası Dengesi",
+    "q": "Grafikte faiz oranı denge düzeyi r*'ın üzerindeki r1 seviyesindeyken piyasada ne oluşur ve dengeye nasıl dönülür?",
+    "opts": [
+      "Para arz fazlası olur, tahvil alımıyla r düşer",
+      "Piyasa temizlenir, faiz r1 düzeyinde sabit kalır",
+      "Para arz fazlası olur, tahvil satışıyla r artar",
+      "Para talep fazlası olur, tahvil alımıyla r düşer",
+      "Para talep fazlası olur, tahvil satışıyla r artar"
+    ],
+    "ans": 0,
+    "exp": "r1 > r* iken nakit tutmanın fırsat maliyeti yüksektir; fazla parayla tahvil alınır, tahvil fiyatı yükselir ve faiz r*'a iner.",
+    "svgType": "q_money_eq_high_r"
+  },
+  {
+    "id": "G020",
+    "week": "H.13",
+    "period": "makro",
+    "topic": "Para Piyasası Dengesi",
+    "q": "Grafikte faiz oranı denge düzeyi r*'ın altındaki r2 seviyesindeyken hangi uyum mekanizması işler?",
+    "opts": [
+      "Para arz fazlası tahvil satışıyla faizi düşürür",
+      "Merkez bankası zorunlu olarak faizi sıfırlar",
+      "Para arz fazlası tahvil alımıyla faizi düşürür",
+      "Para talep fazlası tahvil satışıyla faizi artırır",
+      "Para talep fazlası tahvil alımıyla faizi artırır"
+    ],
+    "ans": 3,
+    "exp": "r2 < r* düzeyinde halk daha çok nakit tutmak ister (talep fazlası); nakit için tahvil satılınca tahvil fiyatı düşer ve faiz r*'a yükselir.",
+    "svgType": "q_money_eq_low_r"
+  },
+  {
+    "id": "G021",
+    "week": "H.13",
+    "period": "makro",
+    "topic": "Para Arzı Kayması",
+    "q": "Grafikte Ms1'den Ms2'ye sağa kaymaya aşağıdakilerden hangisi neden olur?",
+    "opts": [
+      "TCMB'nin tahvil alması veya karşılık indirimi",
+      "Halkın nakit tutma oranının yükselmesi",
+      "Bankaların atıl rezerv oranını artırması",
+      "Reeskont faiz oranının sert yükseltilmesi",
+      "TCMB'nin tahvil satması veya karşılık artışı"
+    ],
+    "ans": 0,
+    "exp": "Açık piyasa alımı (APİ) ve zorunlu karşılık indirimi bankacılık rezervlerini büyütüp para arzını (Ms) sağa kaydırır; faiz r1'den r2'ye düşer.",
+    "svgType": "q_money_shift_right"
+  },
+  {
+    "id": "G022",
+    "week": "H.13",
+    "period": "makro",
+    "topic": "Para Arzı Kayması",
+    "q": "Para talebi (Md) sabitken grafikte Ms1 → Ms2 sola kayması denge faizi ve tahvil fiyatı üzerinde ne etki yaratır?",
+    "opts": [
+      "Faiz ve tahvil fiyatları birlikte düşer",
+      "Faiz yükselir, mevcut tahvil fiyatları düşer",
+      "Faiz düşer, mevcut tahvil fiyatları yükselir",
+      "Faiz ve tahvil fiyatları birlikte yükselir",
+      "Faiz yükselir, tahvil fiyatları değişmez"
+    ],
+    "ans": 1,
+    "exp": "Para arzı daralınca faiz r1'den r2'ye çıkar; faiz ile tahvil fiyatı ters yönlü olduğundan tahvil fiyatları geriler.",
+    "svgType": "q_money_shift_left"
+  },
+  {
+    "id": "G023",
+    "week": "H.13",
+    "period": "makro",
+    "topic": "Para Talebi Kayması",
+    "q": "Grafikte sabit Ms altında Md1 eğrisinin Md2'ye sağa kaymasına ne sebep olur ve faiz nasıl değişir?",
+    "opts": [
+      "Reel gelir düşüşü nedeniyle faiz geriler",
+      "Fiyat düşüşü nedeniyle faiz sabit kalır",
+      "Kredi kartı yaygınlaşmasıyla faiz düşer",
+      "Zorunlu karşılık indirimiyle faiz düşer",
+      "Reel gelir artışı nedeniyle faiz yükselir"
+    ],
+    "ans": 4,
+    "exp": "Reel gelir (Y) veya fiyat düzeyi yükselince işlem amaçlı para talebi sağa (Md2) kayar; sabit para arzında faiz r1'den r2'ye yükselir.",
+    "svgType": "q_money_md_right"
+  },
+  {
+    "id": "G024",
+    "week": "H.13",
+    "period": "makro",
+    "topic": "Para Talebi Eğimi",
+    "q": "Grafikte Md eğrisinin negatif eğimli olması Keynesyen yaklaşımda en çok hangi güdünün sonucudur?",
+    "opts": [
+      "Enflasyona endeksli ihracat güdüsü",
+      "Merkez bankası rezerv tutma güdüsü",
+      "Sabit tutarlı işlem yapma güdüsü",
+      "Faize duyarlı spekülasyon güdüsü",
+      "Gelirden bağımsız vergi ödeme güdüsü"
+    ],
+    "ans": 3,
+    "exp": "Faiz yükseldiğinde nakit tutmanın fırsat maliyeti arttığı için spekülatif para talebi azalır; bu durum Md eğrisine negatif eğim verir.",
+    "svgType": "q_money_md_curve"
+  },
+  {
+    "id": "G025",
+    "week": "B.10",
+    "period": "makro",
+    "topic": "Klasik Model",
+    "q": "Klasik modele ait bu iki panelde AD1'in AD2'ye sağa kayması reel ücret (W/P) ve çıktı (Y) üzerinde ne sonuç verir?",
+    "opts": [
+      "Reel ücret düşer, istihdam ve çıktı büyür",
+      "İkisi de değişmez, sadece fiyat düzeyi artar",
+      "Fiyat sabit kalır, reel ücret yarıya iner",
+      "Reel ücret artar, tam istihdam çıktısı düşer",
+      "Reel ücret sabit kalır, çıktı iki katına çıkar"
+    ],
+    "ans": 1,
+    "exp": "Klasik modelde fiyat ve nominal ücret aynı oranda arttığından W/P, LF ve YF değişmez; yalnızca fiyatlar yükselir (paranın yansızlığı).",
+    "svgType": "q_classic_vert_as"
+  },
+  {
+    "id": "G026",
+    "week": "B.10",
+    "period": "makro",
+    "topic": "Klasik Model",
+    "q": "Sol paneldeki emek piyasasında yasal bir asgari ücret (W/P)* dengesinin üzerinde sabit tutulursa ne ortaya çıkar?",
+    "opts": [
+      "Tam istihdam düzeyinin otomatik artışı",
+      "Nominal fiyat düzeyinin hızla düşmesi",
+      "Emek talep fazlası ve işgücü kıtlığı",
+      "Emek arz fazlası ve kalıcı işsizlik",
+      "Dikey AS eğrisinin yataya dönüşmesi"
+    ],
+    "ans": 3,
+    "exp": "Ücret dengenin üzerinde katılaştırıldığında SL > DL oluşur; Klasik modele göre kurumsal müdahale kalıcı işsizliğe yol açar (Grafik 10.8).",
+    "svgType": "q_classic_vert_as"
+  },
+  {
+    "id": "G027",
+    "week": "B.10",
+    "period": "makro",
+    "topic": "Klasik Faiz Teorisi",
+    "q": "Klasik ödünç verilebilir fonlar grafiğinde S(r) ve I(r) kesişimi (E noktası) Say Yasası'nı nasıl destekler?",
+    "opts": [
+      "Esnek faiz tüm tasarrufları yatırıma çevirir",
+      "Sabit faiz gelir yetersizliğini kalıcı kılar",
+      "Para arzı doğrudan yatırım eğrisini kaydırır",
+      "Devlet harcaması tasarruf ihtiyacını siler",
+      "Tasarruflar yalnızca gelir düzeyine bağlıdır"
+    ],
+    "ans": 0,
+    "exp": "Klasiklere göre esnek faiz oranı (r*) tasarruf sızıntısını yatırımla tam eşitler ve toplam talebin yetersiz kalmasını önler.",
+    "svgType": "q_classic_loanable"
+  },
+  {
+    "id": "G028",
+    "week": "B.10",
+    "period": "makro",
+    "topic": "Keynesyen 45° Model",
+    "q": "Grafikte ΔA = 40 birimlik kayma geliri Y1=800'den Y2=900'e çıkarıyorsa harcama çoğaltanı kaçtır?",
+    "opts": [
+      "4,00",
+      "2,00",
+      "3,125",
+      "2,50",
+      "1,25"
+    ],
+    "ans": 3,
+    "exp": "Çoğaltan a = ΔY / ΔA = (900 − 800) / 40 = 100 / 40 = 2,50'dir (Kitap s. 221).",
+    "svgType": "q_keynes_45_mult"
+  },
+  {
+    "id": "G029",
+    "week": "B.10",
+    "period": "makro",
+    "topic": "Deflasyonist Açık",
+    "q": "Grafikte Y1 = 5.000, YF = 6.000 ve YF hizasındaki dikey AE2 − AE1 mesafesi 500 ise aşağıdaki ifadelerden hangisi doğrudur?",
+    "opts": [
+      "Ekonomi aşırı istihdam dengesinde çalışır",
+      "Çoğaltan katsayısı 0,5 olarak hesaplanır",
+      "Deflasyonist açık 500, çıktı açığı 1.000'dir",
+      "Enflasyonist açık 500, çıktı açığı 1.000'dir",
+      "Deflasyonist açık 1.000, çıktı açığı 500'dür"
+    ],
+    "ans": 2,
+    "exp": "Dikey harcama eksiği (500) deflasyonist açıktır; yatay mesafe (YF − Y1 = 1.000) GSYİH (çıktı) açığıdır. Çoğaltan = 1.000 / 500 = 2'dir.",
+    "svgType": "q_keynes_defl_gap"
+  },
+  {
+    "id": "G030",
+    "week": "B.10",
+    "period": "makro",
+    "topic": "Keynesyen AS",
+    "q": "Keynesyen ters-L toplam arz (AS) grafiğinde AD eğrisi yatay bölgedeyken (Y < YF) genişletici maliye politikası ne yapar?",
+    "opts": [
+      "Hem fiyat hem işsizlik oranı yükselir",
+      "Fiyat ve reel çıktı birlikte azalır",
+      "Fiyat sabit kalırken reel çıktı artar",
+      "Fiyat düşerken reel çıktı hızla artar",
+      "Çıktı sabit kalırken fiyat düzeyi artar"
+    ],
+    "ans": 2,
+    "exp": "Tam istihdam öncesi atıl kapasite bulunduğundan Keynesyen AS yataydır; AD artışı enflasyon yaratmadan üretimi ve istihdamı büyütür.",
+    "svgType": "q_keynes_infl_gap"
+  },
+  {
+    "id": "G031",
+    "week": "H.2",
+    "period": "mikro",
+    "topic": "PPF",
+    "q": "Şekildeki Üretim İmkânları Sınırı (PPF) üzerinde işaretlenen M (içte) ve H (dışta) noktaları sırasıyla neyi ifade eder?",
+    "opts": [
+      "Sermaye artışı — Teknolojik çöküş",
+      "Etkin üretim — Atıl kapasite",
+      "Tam istihdam — Eksik istihdam",
+      "Ulaşılamaz üretim — Etkin üretim",
+      "Eksik istihdam — Ulaşılamaz üretim"
+    ],
+    "ans": 4,
+    "exp": "PPF içindeki M noktası kaynakların atıl kaldığını (eksik istihdam), dışındaki H noktası ise mevcut kaynak/teknolojiyle ulaşılamayacağını gösterir.",
+    "svgType": "q_ppf_points"
+  },
+  {
+    "id": "G032",
+    "week": "H.2",
+    "period": "mikro",
+    "topic": "Fayda Teorisi",
+    "q": "Alt alta verilen TU ve MU grafiklerinde toplam faydanın (TU) zirveye ulaştığı Q = 5 noktasında marjinal fayda (MU) kaçtır?",
+    "opts": [
+      "Sonsuza yaklaşan değerde",
+      "Sıfıra eşit (MU = 0)",
+      "Ortalama faydaya eşit",
+      "En yüksek pozitif değerde",
+      "Negatif bölgede (−10)"
+    ],
+    "ans": 1,
+    "exp": "5. birimde tüketici doyuma ulaşır (TU maksimum); bu noktada ek fayda MU = 0 olur, 6. birimde MU negatife iner ve TU düşer.",
+    "svgType": "q_tu_mu"
+  },
+  {
+    "id": "G033",
+    "week": "H.3",
+    "period": "mikro",
+    "topic": "Talep Hareket/Kayma",
+    "q": "Verilen iki panelden hareketle, bir malın yalnızca KENDİ fiyatı arttığında hangi paneldeki değişim gerçekleşir?",
+    "opts": [
+      "Sağ panel: D1'den D2'ye sağa kayma",
+      "Sağ panel: D1'den D3'e sola kayma",
+      "Sağ panel: İki eğrinin de kaybolması",
+      "Sol panel: D üzerinde yukarı hareket",
+      "Sol panel: D eğrisinin dikleşmesi"
+    ],
+    "ans": 3,
+    "exp": "Malın kendi fiyatı değiştiğinde talep eğrisi kaymaz; aynı eğri boyunca yukarı/aşağı hareket edilir (sol panel).",
+    "svgType": "q_demand_move_shift"
+  },
+  {
+    "id": "G034",
+    "week": "H.4",
+    "period": "mikro",
+    "topic": "Piyasa Dengesi",
+    "q": "Grafikte piyasa fiyatı dengenin (30 TL) altında 20 TL olarak oluşursa piyasada ne kadar dengesizlik vardır?",
+    "opts": [
+      "80 birim arz fazlası (artık)",
+      "110 birim arz fazlası (artık)",
+      "55 birim talep fazlası (kıtlık)",
+      "110 birim talep fazlası (kıtlık)",
+      "190 birim tam piyasa fazlası"
+    ],
+    "ans": 3,
+    "exp": "P=20 TL'de talep edilen miktar Qd=190, arz edilen Qs=80 olduğundan 190 − 80 = 110 birim kıtlık (talep fazlası) oluşur.",
+    "svgType": "q_market_eq"
+  },
+  {
+    "id": "G035",
+    "week": "H.4",
+    "period": "mikro",
+    "topic": "Eşanlı Kayma",
+    "q": "Grafikte hem D1→D2 hem S1→S2 sağa kaymış, ancak talep artışı daha büyük olmuştur. Denge e2'de ne olur?",
+    "opts": [
+      "Denge fiyatı artar, miktar düşer",
+      "Denge fiyatı düşer, miktar artar",
+      "Denge fiyatı ve miktarı düşer",
+      "Denge fiyatı sabit, miktar artar",
+      "Denge fiyatı ve miktarı artar"
+    ],
+    "ans": 4,
+    "exp": "Her iki eğri sağa kaydığında miktar kesin artar; talep artışı arz artışından baskın olduğundan fiyat da yükselir (e2 > e1).",
+    "svgType": "q_simul_d_big"
+  },
+  {
+    "id": "G036",
+    "week": "H.5",
+    "period": "mikro",
+    "topic": "Fiyat Esnekliği",
+    "q": "Doğrusal talep eğrisi üzerindeki işaretli noktalardan hangisinde fiyat düşüşü toplam hasılatı (TR) artırır?",
+    "opts": [
+      "Yatay eksen kesimi (Ed = 0)",
+      "Orta noktanın altı (Ed < 1)",
+      "Hiçbir bölgede hasılat artmaz",
+      "Orta noktanın üstü (Ed > 1)",
+      "Tam orta nokta (Ed = 1)"
+    ],
+    "ans": 3,
+    "exp": "Esnek bölgede (Ed > 1, orta noktanın üst yarısı) fiyat indirimi miktarda daha büyük yüzde artış yaratarak toplam hasılatı büyütür.",
+    "svgType": "q_linear_elast"
+  },
+  {
+    "id": "G037",
+    "week": "H.6",
+    "period": "mikro",
+    "topic": "Monopol vs Rekabet",
+    "q": "Grafikte monopol dengesi (B) ile tam rekabet dengesi (C) karşılaştırıldığında hangisi doğrudur?",
+    "opts": [
+      "Tam rekabette fiyat MR'ın üzerindedir",
+      "Monopolde fiyat yüksek, çıktı düşüktür",
+      "Monopolde tüketici artığı daha büyüktür",
+      "İki piyasada da fiyat ve çıktı eşittir",
+      "Monopolde fiyat düşük, çıktı yüksektir"
+    ],
+    "ans": 1,
+    "exp": "Monopolde MR=MC kesişiminden talep eğrisine çıkıldığı için Pm > Pc ve Qm < Qc gerçekleşir; tüketici artığı küçülür.",
+    "svgType": "q_monopoly_vs_pc"
+  },
+  {
+    "id": "G038",
+    "week": "B.6",
+    "period": "mikro",
+    "topic": "Kısa Dönem Maliyet",
+    "q": "Kısa dönem maliyet grafiğinde kırmızı MC eğrisinin yeşil AVC ve mavi ATC eğrilerini kestiği noktalar neyi gösterir?",
+    "opts": [
+      "Her iki eğrinin en düşük noktaları",
+      "Ekonomik kârın maksimum olduğu miktar",
+      "Sabit maliyetin sıfır olduğu noktalar",
+      "Her iki eğrinin en yüksek noktaları",
+      "AFC eğrisinin yatay ekseni kestiği yer"
+    ],
+    "ans": 0,
+    "exp": "Matematiksel kural gereği marjinal maliyet (MC) eğrisi hem AVC hem ATC eğrilerini daima en düşük (minimum) noktalarından keser.",
+    "svgType": "q_cost_short_run"
+  },
+  {
+    "id": "G039",
+    "week": "H.7",
+    "period": "mikro",
+    "topic": "Negatif Dışsallık",
+    "q": "Negatif dışsallık grafiğinde serbest piyasa çıktısı (QP) ile sosyal optimum (QS) arasındaki farkı kapatmak için ne gerekir?",
+    "opts": [
+      "İthalat yasağı ve gümrük kotası",
+      "Üreticilere karşılıksız kredi desteği",
+      "KL kadar tüketim sübvansiyonu",
+      "KL kadar optimal Pigou vergisi",
+      "QP düzeyinde bağlayıcı tavan fiyat"
+    ],
+    "ans": 3,
+    "exp": "SMC > PMC olduğundan piyasa aşırı üretir (QP > QS); dışsal zararı yansıtan KL büyüklüğünde vergi üretimi QS'ye indirir.",
+    "svgType": "q_neg_ext"
+  },
+  {
+    "id": "G040",
+    "week": "H.7",
+    "period": "mikro",
+    "topic": "Tavan Fiyat",
+    "q": "Denge kirasının (P1) altında belirlenen bağlayıcı tavan fiyat (P2) grafiğinde PK noktası neyi temsil eder?",
+    "opts": [
+      "Belediyenin açıkladığı asgari kira sınırı",
+      "Tam rekabetin doğal denge kira düzeyi",
+      "Devletin üreticiye ödediği destek fiyatı",
+      "Arz fazlasıyla düşen indirimli piyasa fiyatı",
+      "Kıtlık nedeniyle oluşan karaborsa fiyatı"
+    ],
+    "ans": 4,
+    "exp": "Tavan fiyat P2'de arz Q1'de kalırken talep Q3'e çıkar; Q1 miktarı için tüketicilerin ödemeye razı olduğu talep fiyatı (PK) karaborsayı doğurur.",
+    "svgType": "q_ceiling_rent"
+  },
+  {
+    "id": "M121",
+    "week": "H.15",
+    "period": "makro",
+    "topic": "Otomatik Stabilizatör",
+    "q": "Yeni bir yasa çıkarılmadan ekonomik durgunlukta bütçe açığını büyüterek talebi destekleyen araç hangisidir?",
+    "opts": [
+      "Geçici ÖTV indirimi yasası",
+      "Zorunlu karşılık indirimi",
+      "Yeni otoyol kamu ihalesi",
+      "Açık piyasa tahvil alımı",
+      "Artan oranlı gelir vergisi"
+    ],
+    "ans": 4,
+    "exp": "Artan oranlı gelir vergisi ve işsizlik sigortası ek yasal düzenleme gerekmeden işleyen otomatik stabilizatörlerdir (s. 274–275)."
+  },
+  {
+    "id": "M122",
+    "week": "H.15",
+    "period": "makro",
+    "topic": "Bütçe Anlayışları",
+    "q": "Bütçe denkliğini tek bir yıl yerine tüm konjonktür (daralma–genişleme) dönemi boyunca arayan yaklaşım hangisidir?",
+    "opts": [
+      "Sıfır faizli bütçe modeli",
+      "Yıllık denk bütçe ilkesi",
+      "Konjonktürel (devri) bütçe",
+      "Fonksiyonel maliye ilkesi",
+      "Klasik mali disiplin kuralı"
+    ],
+    "ans": 2,
+    "exp": "Konjonktürel bütçe durgunluk yıllarında açık, canlanma yıllarında fazla verilerek dönem ortalamasında denge hedefler."
+  },
+  {
+    "id": "M123",
+    "week": "H.15",
+    "period": "makro",
+    "topic": "Bütçe Anlayışları",
+    "q": "Bütçe dengesinden çok tam istihdam ve fiyat istikrarını birinci amaç sayan bütçe politikası hangisidir?",
+    "opts": [
+      "Monetarist sabit kural",
+      "Fonksiyonel maliye",
+      "Altın standardı bütçesi",
+      "Dış denge odaklı bütçe",
+      "Geleneksel denk bütçe"
+    ],
+    "ans": 1,
+    "exp": "Fonksiyonel maliyede bütçe açığı ya da fazlası ekonomik istikrarı sağlamak için kullanılan esnek bir araçtır."
+  },
+  {
+    "id": "M124",
+    "week": "H.15",
+    "period": "makro",
+    "topic": "Tahvil Getirisi",
+    "q": "1 yıl vadeli 1.000 TL nominal değerli bir tahvil 800 TL'ye satın alınırsa yıllık basit faiz getirisi yüzde kaçtır?",
+    "opts": [
+      "%20,0",
+      "%25,0",
+      "%22,0",
+      "%16,7",
+      "%18,5"
+    ],
+    "ans": 1,
+    "exp": "Getiri = 1.000 − 800 = 200 TL. Faiz oranı = (200 / 800) × 100 = %25,0'tir (s. 279 yöntemi)."
+  },
+  {
+    "id": "M125",
+    "week": "H.15",
+    "period": "makro",
+    "topic": "Tahvil Getirisi",
+    "q": "Piyasa talebi arttığı için 1.000 TL nominal değerli 1 yıllık tahvilin fiyatı 860 TL'den 880 TL'ye çıkarsa faiz ne olur?",
+    "opts": [
+      "%16,28'de sabit kalır",
+      "%14,00'ten %12,00'ye düşer",
+      "%16,28'den %13,64'e düşer",
+      "%12,00'den %14,00'e çıkar",
+      "%13,64'ten %16,28'e çıkar"
+    ],
+    "ans": 2,
+    "exp": "Kitap s. 279: (140/860)×100 = %16,28 iken fiyat 880 TL olunca (120/880)×100 = %13,64'e geriler."
+  },
+  {
+    "id": "M126",
+    "week": "H.15",
+    "period": "makro",
+    "topic": "İçleme Etkisi",
+    "q": "Kamu harcaması sonrası faizler yükseldiği hâlde iyimser kâr beklentisiyle özel yatırımların artmasına ne denir?",
+    "opts": [
+      "Otomatik dengeleyici etki",
+      "Reel balans (servet) etkisi",
+      "İçleme (crowding-in) etkisi",
+      "Parasal yanılsama etkisi",
+      "Dışlama (crowding-out) etkisi"
+    ],
+    "ans": 2,
+    "exp": "Kitap s. 282: Kamu harcaması veya teşvikler kârlılık beklentisini güçlendirirse artan faize rağmen özel yatırımlar artabilir (içleme etkisi)."
+  },
+  {
+    "id": "M127",
+    "week": "H.15",
+    "period": "makro",
+    "topic": "Dışlama Etkisi",
+    "q": "Y0 = 500, ΔG = +40 ve çoğaltan 2,5 iken dışlama etkisi (faiz artışı) gerçekleşirse yeni denge gelir nasıl olur?",
+    "opts": [
+      "460 düzeyine geriler",
+      "500 ile 600 arasında kalır",
+      "600 düzeyinin üzerine çıkar",
+      "Tam 600 düzeyine ulaşır",
+      "Tam 500 düzeyinde kalır"
+    ],
+    "ans": 1,
+    "exp": "Faiz sabit kalsaydı Y = 500 + (40×2,5) = 600 olurdu; artan faiz özel yatırımları kıstığı için gelir 600'ün altında kalır (s. 281)."
+  },
+  {
+    "id": "M128",
+    "week": "H.15",
+    "period": "makro",
+    "topic": "Kamu Borcu",
+    "q": "Kamu borcunun gelecek nesiller üzerindeki reel üretim yükü en çok hangi borçlanma türünde belirgindir?",
+    "opts": [
+      "Kamu bankası içi nakit devri",
+      "Merkez bankası rezerv artışı",
+      "Belediye bütçe içi mahsubu",
+      "Vatandaşlara satılan iç tahvil",
+      "Ülke dışına yapılan borçlanma"
+    ],
+    "ans": 4,
+    "exp": "İç borçta 'birinin borcu diğerinin varlığıdır'; dış borçta ise faiz ve anapara ödemeleri doğrudan ülke dışına reel kaynak aktarır."
+  },
+  {
+    "id": "M129",
+    "week": "H.15",
+    "period": "makro",
+    "topic": "Stagflasyon İkilemi",
+    "q": "Petrol şoku kaynaklı stagflasyonda hükümetin AD'yi artıran genişletici politika uygulaması neye yol açar?",
+    "opts": [
+      "Üretimi destekler ama enflasyonu büyütür",
+      "Fiyatları sabit tutup işsizliği siler",
+      "Hem enflasyonu hem işsizliği düşürür",
+      "Maliyet şokunu tamamen ortadan kaldırır",
+      "Enflasyonu düşürür, üretimi daraltır"
+    ],
+    "ans": 0,
+    "exp": "Stagflasyonda talep politikası ikilem yaratır: AD sağa kaydırılırsa işsizlik azalsa da fiyat düzeyi daha da yükselir."
+  },
+  {
+    "id": "M130",
+    "week": "H.15",
+    "period": "makro",
+    "topic": "Para Politikası",
+    "q": "Merkez bankasının aynı anda hem para arzını hem de piyasa faiz oranını bağımsızca sabitleyememesinin nedeni nedir?",
+    "opts": [
+      "Vergi oranlarının meclisçe konması",
+      "Yalnızca tek tip tahvil basılması",
+      "İkisinin para piyasasında bağlı olması",
+      "Dış ticaretin sabit kurla yapılması",
+      "Ticari bankaların kâr amacı gütmesi"
+    ],
+    "ans": 2,
+    "exp": "Para talebi veriyken merkez bankası Ms'yi belirlerse faiz piyasada oluşur; faizi hedeflerse Ms'yi o düzeye uydurmak zorundadır."
+  },
+  {
+    "id": "M131",
+    "week": "H.15",
+    "period": "makro",
+    "topic": "Para Politikası Kanalı",
+    "q": "Genişletici para politikası sonrası faizlerin düşmesinin tahvil ve hisse senedi sahiplerinin tüketimini artırması hangi kanaldır?",
+    "opts": [
+      "Dışlama etkisi kanalı",
+      "Finansal servet kanalı",
+      "Otomatik bütçe kanalı",
+      "Gelir vergisi dilimi kanalı",
+      "Zorunlu karşılık kanalı"
+    ],
+    "ans": 1,
+    "exp": "Düşük faiz tahvil/hisse fiyatlarını yükselterek hanehalkı servetini büyütür ve tüketim harcamalarını (C) canlandırır (s. 279)."
+  },
+  {
+    "id": "M132",
+    "week": "H.15",
+    "period": "makro",
+    "topic": "Geri Besleme Etkisi",
+    "q": "Genişletici para politikası geliri artırdığında para talebinin (Md) bir miktar sağa kayması faiz düşüşünü nasıl etkiler?",
+    "opts": [
+      "Para arzını otomatik sıfırlar",
+      "Faiz düşüşünü kısmen sınırlar",
+      "Faiz düşüşünü iki kat büyütür",
+      "Yatırım talebini tamamen durdurur",
+      "Faizi başlangıç üstüne fırlatır"
+    ],
+    "ans": 1,
+    "exp": "Gelir artışı işlem amaçlı para talebini yukarı çektiği için faizdeki ilk düşüş bir miktar frenlenir (geri besleme etkisi)."
+  },
+  {
+    "id": "M133",
+    "week": "H.14",
+    "period": "makro",
+    "topic": "AD Eğim Nedenleri",
+    "q": "Fiyatlar genel düzeyi düştüğünde halkın elindeki sabit nominal değerli mevduatın alım gücünün artması hangi etkidir?",
+    "opts": [
+      "Reel balans (servet) etkisi",
+      "Uluslararası ikame etkisi",
+      "Zamanlararası ikame etkisi",
+      "İçleme (crowding-in) etkisi",
+      "Dışlama (crowding-out) etkisi"
+    ],
+    "ans": 0,
+    "exp": "Fiyat düzeyi düşünce sabit parasal varlıkların reel değeri yükselir ve tüketim artar; buna reel balans (servet) etkisi denir."
+  },
+  {
+    "id": "M134",
+    "week": "H.14",
+    "period": "makro",
+    "topic": "AD Eğim Nedenleri",
+    "q": "Yurt içi fiyatlar düştüğünde yerli malların ucuzlayıp net ihracatın (NX) büyümesi AD'nin eğimini hangi mekanizmayla açıklar?",
+    "opts": [
+      "Parasal yanılsama etkisi",
+      "Uluslararası ikame etkisi",
+      "İçleme (crowding-in) etkisi",
+      "Reel balans (servet) etkisi",
+      "Zamanlararası ikame etkisi"
+    ],
+    "ans": 1,
+    "exp": "İhracatın artması ve ithalatın azalması yoluyla AD'nin negatif eğimini açıklayan mekanizma uluslararası ikame etkisidir."
+  },
+  {
+    "id": "M135",
+    "week": "H.14",
+    "period": "makro",
+    "topic": "AD Türetilmesi",
+    "q": "Keynesyen 45° AE–Y diyagramından AD eğrisi türetilirken genel fiyat düzeyi (P) yükseldiğinde AE doğrusu nereye kayar?",
+    "opts": [
+      "Sabit kalır, 45° doğrusu dikleşir",
+      "Yatay eksene paralel hâle gelir",
+      "Yukarı kayar, denge çıktı artar",
+      "Aşağı kayar, denge çıktı düşer",
+      "Aşağı kayar, denge çıktı artar"
+    ],
+    "ans": 3,
+    "exp": "Fiyat yükseldiğinde servet, faiz ve dış ticaret etkileri planlanan harcamayı (AE) aşağı çeker; bu da daha düşük Y vererek negatif AD'yi üretir."
+  },
+  {
+    "id": "M136",
+    "week": "H.14",
+    "period": "makro",
+    "topic": "AD Kaymaları",
+    "q": "Yabancı ülkelerin ekonomik durgunluğa girip ihracat talebimizi kısması AD eğrisini nasıl etkiler?",
+    "opts": [
+      "AD üzerinde yukarı hareket olur",
+      "SAS eğrisi doğrudan sağa kayar",
+      "Net ihracat artar, AD sağa kayar",
+      "LAS eğrisi sola doğru kayar",
+      "Net ihracat düşer, AD sola kayar"
+    ],
+    "ans": 4,
+    "exp": "Dış gelir düşüşü ihracatı (X) azaltarak AD'nin uluslararası faktörler grubundan sola kaymasına yol açar."
+  },
+  {
+    "id": "M137",
+    "week": "H.14",
+    "period": "makro",
+    "topic": "AD Kaymaları",
+    "q": "Tüketicilerin yakın gelecekte yüksek enflasyon beklemesi bugünkü harcamaları ve AD eğrisini nasıl değiştirir?",
+    "opts": [
+      "Tasarruflar artar, AD sola kayar",
+      "AD üzerinde aşağı hareket olur",
+      "Harcamalar ertelenir, AD sola kayar",
+      "AD sabit kalır, yalnız LAS kayar",
+      "Harcamalar öne çekilir, AD sağa kayar"
+    ],
+    "ans": 4,
+    "exp": "Yüksek enflasyon beklentisi fiyatlar artmadan alım yapma güdüsü yaratarak cari tüketimi büyütür ve AD'yi sağa taşır."
+  },
+  {
+    "id": "M138",
+    "week": "H.14",
+    "period": "makro",
+    "topic": "SAS Eğimi",
+    "q": "Kısa dönemde fiyat düzeyi yükseldiğinde firmaların daha çok üretim yapmasının temel kâr mekanizması nedir?",
+    "opts": [
+      "Ücretler fiyattan hızlı yükselir",
+      "Faiz oranları negatife doğru iner",
+      "Ücretler yapışkan, kâr marjı artar",
+      "Vergi oranları otomatik sıfırlanır",
+      "Petrol fiyatları aynı oranda düşer"
+    ],
+    "ans": 2,
+    "exp": "Kısa dönemde ücret ve girdi sözleşmeleri sabit/yapışkan olduğundan fiyat artışı firma kârını büyütüp üretimi teşvik eder (SAS pozitif eğimli)."
+  },
+  {
+    "id": "M139",
+    "week": "H.14",
+    "period": "makro",
+    "topic": "AS Kaymaları",
+    "q": "Kötü hava koşulları ve kuraklık nedeniyle tarımsal üretimin sert düşmesi hangi eğriyi nasıl kaydırır?",
+    "opts": [
+      "SAS eğrisini sola kaydırır",
+      "AD eğrisini sola kaydırır",
+      "LAS eğrisini sağa kaydırır",
+      "SAS eğrisini sağa kaydırır",
+      "AD eğrisini sağa kaydırır"
+    ],
+    "ans": 0,
+    "exp": "Tarım arzı ve hava koşulları emek dışı girdi/arz şoku grubundadır; kuraklık kısa dönem toplam arzı sola kaydırır."
+  },
+  {
+    "id": "M140",
+    "week": "H.14",
+    "period": "makro",
+    "topic": "AS Kaymaları",
+    "q": "Toplu sözleşmelerle nominal ücretlerin verimlilik artışından çok daha hızlı yükselmesi neye yol açar?",
+    "opts": [
+      "Maliyet düşer, SAS sağa kayar",
+      "Fiyatlar sabit, çıktı büyür",
+      "Maliyet artar, SAS sola kayar",
+      "LAS eğrisi hızla sağa kayar",
+      "Sadece AD eğrisi sağa kayar"
+    ],
+    "ans": 2,
+    "exp": "Üretkenliği aşan nominal ücret artışı birim maliyeti yükseltir ve kısa dönem toplam arz eğrisini (SAS) sola kaydırır."
   }
 ];
 
@@ -3470,343 +4471,253 @@ window.PROVA_CLASSICS = [
 
 window.FINAL_PROVALARI = [
   {
-    "id": "f1",
-    "title": "Deneme 1: Makroekonomi, İşsizlik & PPF",
-    "desc": "H.9–11 + H.1–2 ağırlıklı karma final provası",
-    "blanks": {
-      "bank": [
-        "Toplulaştırma",
-        "Friksiyonel işsizlik",
-        "ÜFE",
-        "Stagflasyon",
-        "Fırsat maliyeti",
-        "Devalüasyon"
-      ],
-      "items": [
-        {
-          "pre": "Farklı malların tek bir GSYİH büyüklüğünde birleştirilmesi işlemine ",
-          "post": " denir.",
-          "ans": "Toplulaştırma"
-        },
-        {
-          "pre": "Yeni mezunların ilk işini ararken yaşadığı geçici işsizlik ",
-          "post": " türüdür.",
-          "ans": "Friksiyonel işsizlik"
-        },
-        {
-          "pre": "TÜFE için öncü/haberci kabul edilen KDV’siz üretici endeksi ",
-          "post": " olarak bilinir.",
-          "ans": "ÜFE"
-        },
-        {
-          "pre": "Enflasyon ile durgunluğun aynı anda görülmesine ",
-          "post": " denir.",
-          "ans": "Stagflasyon"
-        },
-        {
-          "pre": "Vazgeçilen en iyi alternatifin değerine ",
-          "post": " denir.",
-          "ans": "Fırsat maliyeti"
-        }
-      ]
-    },
+    "id": "final_p1",
+    "title": "1. Final Provası (40 Soru • 100p)",
+    "desc": "Ağırlık: %20 Vize (2 grafikli) + %80 Final (H.13–15 yoğun, 8 grafikli). Süre: 60 dk.",
+    "format": "40_test",
+    "durationMin": 60,
+    "graphCount": 10,
     "mcqIds": [
-      "M001",
-      "M002",
-      "M003",
-      "M004",
-      "M005",
-      "M006",
-      "M007",
-      "M008",
-      "M009",
-      "M010",
-      "M011",
-      "M012",
-      "K121",
-      "K122",
-      "K123",
-      "K124",
-      "K125",
-      "K126",
-      "K127",
-      "K128"
-    ],
-    "classicIds": [
-      "cm1",
-      "ck1"
-    ]
-  },
-  {
-    "id": "f2",
-    "title": "Deneme 2: Para, Banka, Enflasyon & Tavan Fiyat",
-    "desc": "H.11–13 + H.3–4 + H.7 karma final provası",
-    "blanks": {
-      "bank": [
-        "M1",
-        "M3",
-        "Reel faiz",
-        "Dışlama etkisi",
-        "Tavan fiyat",
-        "Taban fiyat"
-      ],
-      "items": [
-        {
-          "pre": "Nakit ile vadesiz mevduatların toplamı ",
-          "post": " para arzıdır.",
-          "ans": "M1"
-        },
-        {
-          "pre": "M2 büyüklüğüne repo ve B tipi likit fonlar eklenince ",
-          "post": " bulunur.",
-          "ans": "M3"
-        },
-        {
-          "pre": "Enflasyondan arındırılmış faiz oranı ",
-          "post": " olarak adlandırılır.",
-          "ans": "Reel faiz"
-        },
-        {
-          "pre": "Kamu harcaması artışının faizi yükseltip özel yatırımı kısma etkisi ",
-          "post": " olarak bilinir.",
-          "ans": "Dışlama etkisi"
-        },
-        {
-          "pre": "Denge fiyatının altında konan kira sınırı gibi ",
-          "post": " kıtlık yaratır.",
-          "ans": "Tavan fiyat"
-        }
-      ]
-    },
-    "mcqIds": [
-      "M025",
-      "M026",
-      "M027",
-      "M028",
-      "M029",
-      "M030",
-      "M031",
-      "M032",
-      "M033",
-      "M034",
-      "M035",
-      "M036",
-      "K137",
-      "K138",
-      "K139",
-      "K140",
-      "K141",
-      "K142",
-      "K143",
-      "K144"
-    ],
-    "classicIds": [
-      "cm3",
-      "ck3"
-    ]
-  },
-  {
-    "id": "f3",
-    "title": "Deneme 3: Milli Gelir, Dışlama Etkisi & Dışsallık",
-    "desc": "H.12, H.15 + H.5–7 karma final provası",
-    "blanks": {
-      "bank": [
-        "GSYİH deflatörü",
-        "Ara mal",
-        "Say Yasası",
-        "Kaydi para",
-        "Bedavacılık",
-        "Yapısal işsizlik"
-      ],
-      "items": [
-        {
-          "pre": "Nominal GSYİH’nin Reel GSYİH’ye oranı × 100 formülü ",
-          "post": " değerini verir.",
-          "ans": "GSYİH deflatörü"
-        },
-        {
-          "pre": "Ekmek üretiminde kullanılan un çift sayımı önlemek için ",
-          "post": " olarak ayrılır.",
-          "ans": "Ara mal"
-        },
-        {
-          "pre": "\"Her arz kendi talebini yaratır\" ilkesi ",
-          "post": " olarak bilinir.",
-          "ans": "Say Yasası"
-        },
-        {
-          "pre": "Ticari bankaların kredi zinciriyle oluşturduğu paraya ",
-          "post": " denir.",
-          "ans": "Kaydi para"
-        },
-        {
-          "pre": "Kamusal mallarda ödeme yapmadan yararlanma ",
-          "post": " sorunudur.",
-          "ans": "Bedavacılık"
-        }
-      ]
-    },
-    "mcqIds": [
+      "G027",
+      "G034",
+      "G036",
+      "M128",
+      "M065",
+      "M068",
       "M049",
-      "M050",
-      "M051",
-      "M052",
-      "M053",
-      "M054",
-      "M055",
-      "M056",
-      "M057",
-      "M058",
-      "M059",
-      "M060",
-      "K153",
-      "K154",
-      "K155",
-      "K156",
-      "K157",
-      "K158",
-      "K159",
-      "K160"
-    ],
-    "classicIds": [
-      "cm5",
-      "ck5"
-    ]
-  },
-  {
-    "id": "f4",
-    "title": "Deneme 4: AD–AS Dengesi, Stagflasyon & Esneklik",
-    "desc": "H.14–15 + H.5–6 + B.6/10 karma final provası",
-    "blanks": {
-      "bank": [
-        "Potansiyel GSYİH",
-        "Birincil açık",
-        "Reel balans etkisi",
-        "Deflasyonist açık",
-        "Doyum noktası",
-        "Zorunlu karşılık"
-      ],
-      "items": [
-        {
-          "pre": "Üretim faktörlerinin tam kullanımındaki uzun dönem düzeyi ",
-          "post": " olarak adlandırılır.",
-          "ans": "Potansiyel GSYİH"
-        },
-        {
-          "pre": "Bütçe açığından faiz ödemeleri düşülünce ",
-          "post": " elde edilir.",
-          "ans": "Birincil açık"
-        },
-        {
-          "pre": "Fiyat düşüşünün finansal varlık alım gücünü artırması ",
-          "post": " olarak bilinir.",
-          "ans": "Reel balans etkisi"
-        },
-        {
-          "pre": "Denge geliri YF’nin altındayken oluşan harcama eksiğine ",
-          "post": " denir.",
-          "ans": "Deflasyonist açık"
-        },
-        {
-          "pre": "Marjinal faydanın sıfır olduğu tepe noktası ",
-          "post": " olarak adlandırılır.",
-          "ans": "Doyum noktası"
-        }
-      ]
-    },
-    "mcqIds": [
-      "M073",
-      "M074",
-      "M075",
-      "M076",
-      "M077",
-      "M078",
-      "M079",
-      "M080",
-      "M081",
-      "M082",
-      "M083",
-      "M084",
-      "K169",
-      "K170",
-      "K171",
-      "K172",
-      "K173",
-      "K174",
-      "K175",
-      "K176"
-    ],
-    "classicIds": [
-      "cm7",
-      "ck7"
-    ]
-  },
-  {
-    "id": "f5",
-    "title": "Deneme 5: Tüm Dönem Kapsamlı Final Provası",
-    "desc": "H.1–15 tüm haftalardan dengeli final provası",
-    "blanks": {
-      "bank": [
-        "Otomatik stabilizatör",
-        "Devalüasyon",
-        "Revalüasyon",
-        "Doğal işsizlik",
-        "Negatif dışsallık",
-        "Monopol"
-      ],
-      "items": [
-        {
-          "pre": "İşsizlik sigortası ve artan oranlı vergiler ekonomide ",
-          "post": " görevi görür.",
-          "ans": "Otomatik stabilizatör"
-        },
-        {
-          "pre": "Sabit kurda resmi kararla paranın değerini düşürmek ",
-          "post": " işlemidir.",
-          "ans": "Devalüasyon"
-        },
-        {
-          "pre": "Devresel işsizliğin sıfır olduğu oran ",
-          "post": " oranıdır.",
-          "ans": "Doğal işsizlik"
-        },
-        {
-          "pre": "SMC > PMC eşitsizliği piyasada ",
-          "post": " olduğunu gösterir.",
-          "ans": "Negatif dışsallık"
-        },
-        {
-          "pre": "Tek satıcılı ve yüksek giriş engelli piyasa yapısı ",
-          "post": " olarak adlandırılır.",
-          "ans": "Monopol"
-        }
-      ]
-    },
-    "mcqIds": [
-      "M097",
-      "M098",
-      "M099",
-      "M100",
-      "M101",
-      "M102",
-      "M103",
-      "M104",
+      "M140",
+      "M025",
+      "G013",
+      "K200",
       "M105",
-      "M106",
+      "M085",
+      "M103",
+      "K137",
+      "K135",
+      "K122",
+      "G006",
+      "M043",
+      "M067",
+      "M120",
+      "M075",
+      "G019",
+      "M004",
+      "M079",
+      "M121",
+      "M083",
+      "G010",
+      "K170",
+      "G004",
+      "M092",
+      "K145",
+      "M072",
+      "M126",
+      "M104",
+      "M028",
+      "G017",
+      "M086",
+      "M090",
+      "G022"
+    ]
+  },
+  {
+    "id": "final_p2",
+    "title": "2. Final Provası (40 Soru • 100p)",
+    "desc": "Para piyasası, AD–AS kaymaları ve dışlama etkisi odaklı karma 40 soruluk prova.",
+    "format": "40_test",
+    "durationMin": 60,
+    "graphCount": 10,
+    "mcqIds": [
+      "M066",
+      "M026",
+      "M015",
+      "G020",
+      "M088",
       "M107",
       "M108",
-      "K185",
-      "K186",
-      "K187",
-      "K188",
+      "K144",
+      "M095",
+      "M024",
+      "K181",
+      "M098",
+      "G001",
+      "G014",
+      "G016",
+      "M130",
+      "M052",
+      "G031",
+      "M106",
+      "M087",
+      "K152",
+      "G003",
+      "K174",
+      "G040",
+      "M078",
+      "M060",
+      "M119",
+      "M112",
+      "M073",
+      "K157",
+      "M051",
+      "M070",
+      "K133",
+      "M076",
+      "G025",
+      "G009",
+      "M122",
+      "M110",
+      "M084",
+      "G024"
+    ]
+  },
+  {
+    "id": "final_p3",
+    "title": "3. Final Provası (40 Soru • 100p)",
+    "desc": "Stagflasyon, tahvil–faiz hesabı, Klasik/Keynesyen grafik ve mikro tekrar provası.",
+    "format": "40_test",
+    "durationMin": 60,
+    "graphCount": 10,
+    "mcqIds": [
+      "G005",
+      "K160",
+      "G023",
+      "M109",
+      "G007",
+      "M102",
+      "G037",
+      "M036",
+      "M080",
+      "G018",
+      "M099",
+      "M136",
+      "M082",
+      "M132",
+      "M021",
+      "M027",
+      "M074",
+      "M054",
+      "M038",
+      "M135",
+      "M127",
+      "G021",
+      "M091",
+      "K126",
+      "K173",
       "K189",
-      "K190",
-      "K191",
-      "K192"
-    ],
-    "classicIds": [
-      "cm9",
-      "ck9"
+      "M013",
+      "G012",
+      "M115",
+      "M056",
+      "M071",
+      "K154",
+      "M137",
+      "K139",
+      "G035",
+      "G029",
+      "M089",
+      "M058",
+      "M129",
+      "G008"
+    ]
+  },
+  {
+    "id": "final_p4",
+    "title": "4. Final Provası (40 Soru • 100p)",
+    "desc": "Son 3 hafta ağırlıklı (H.15:7, H.14:6, H.13:6) + tüm mikro dönem karması.",
+    "format": "40_test",
+    "durationMin": 60,
+    "graphCount": 10,
+    "mcqIds": [
+      "M029",
+      "M123",
+      "G004",
+      "M101",
+      "G022",
+      "K169",
+      "G002",
+      "G011",
+      "G006",
+      "M094",
+      "G038",
+      "M012",
+      "G028",
+      "M131",
+      "M069",
+      "M097",
+      "K192",
+      "M047",
+      "M062",
+      "M055",
+      "M064",
+      "M139",
+      "K151",
+      "M113",
+      "M111",
+      "K182",
+      "M022",
+      "M134",
+      "M034",
+      "K134",
+      "M096",
+      "M117",
+      "M081",
+      "M077",
+      "G019",
+      "M059",
+      "G032",
+      "G015",
+      "M138",
+      "K172"
+    ]
+  },
+  {
+    "id": "final_p5",
+    "title": "5. Final Provası (40 Soru • 100p)",
+    "desc": "Genel tekrar: 10 grafikli test + 30 kavram/yorum/sayısal sorudan oluşan tam prova.",
+    "format": "40_test",
+    "durationMin": 60,
+    "graphCount": 10,
+    "mcqIds": [
+      "M053",
+      "G039",
+      "M063",
+      "G001",
+      "M093",
+      "M019",
+      "M124",
+      "G013",
+      "G033",
+      "M017",
+      "G017",
+      "K140",
+      "G026",
+      "G024",
+      "M133",
+      "G010",
+      "M016",
+      "K183",
+      "M037",
+      "K161",
+      "M100",
+      "M067",
+      "M041",
+      "M079",
+      "M083",
+      "K131",
+      "G003",
+      "M104",
+      "M061",
+      "M090",
+      "M057",
+      "M140",
+      "M118",
+      "G020",
+      "K185",
+      "M125",
+      "M103",
+      "K127",
+      "M092",
+      "M114"
     ]
   }
 ];
