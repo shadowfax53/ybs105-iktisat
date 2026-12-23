@@ -341,7 +341,7 @@
   <section id="panel-prova" class="panel active">
     <div id="prova-menu" class="card gold-top">
       <h2 style="color:var(--brand-navy); margin-bottom:0.35rem;">100 Puanlık Ağırlıklı Final Provaları (%100 Test)</h2>
-      <p style="font-size:0.9rem; color:var(--text-secondary);">Her 40 soruluk prova <strong>40 × 2,5 = 100 Puan (60 dk)</strong> düzenindedir: <strong>8 Mikro/Vize (%20)</strong> + <strong>32 Makro/Final (%80)</strong>; her provada <strong>10 SVG grafikli test sorusu</strong> bulunur.</p>
+      <p style="font-size:0.9rem; color:var(--text-secondary);">Her 40 soruluk prova <strong>40 × 2,5 = 100 Puan (60 dk)</strong> düzenindedir: <strong>8 Mikro/Vize (%20)</strong> + <strong>32 Makro/Final (%80)</strong>; her 40 soruluk provada <strong>5 (20’lide 2) SVG grafikli test sorusu</strong> bulunur.</p>
       <div class="weight-strip">
         <span class="w-badge hot">H.15: 7 soru</span>
         <span class="w-badge hot">H.14: 6 soru</span>
@@ -382,7 +382,7 @@
   <section id="panel-sonhafta" class="panel">
     <div class="card gold-top">
       <h2 style="color:var(--brand-navy); margin-bottom:0.35rem;">Son 3 Hafta Hız Kampı (H.13 Para + H.14 AD–AS + H.15 Politikalar)</h2>
-      <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:0.75rem;">Sınava yakın konulara daha fazla ağırlık verildiği için <strong>H.15 (10), H.14 (8) ve H.13 (7)</strong> olmak üzere toplam 25 soruluk yoğun sınav ve anlık çalışma modu (en az 8 grafikli soru).</p>
+      <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:0.75rem;">Sınava yakın konulara daha fazla ağırlık verildiği için <strong>H.15 (10), H.14 (8) ve H.13 (7)</strong> olmak üzere toplam 25 soruluk yoğun sınav ve anlık çalışma modu (5 grafikli soru).</p>
       <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
         <button type="button" class="btn gold" onclick="startSonHaftaTest()">25 Soruluk Son Hafta Sınavını Başlat (100p • 40 dk)</button>
         <button type="button" class="btn secondary" onclick="renderSonHaftaInstant()">Anlık Çözüm Listesini Aç</button>
@@ -889,7 +889,7 @@ let activeRunnerId = 'prova-runner';
 function renderProvaMenu() {
   document.getElementById('prova-grid').innerHTML = window.FINAL_PROVALARI.map((e, i) => `
     <div class="prova-tile">
-      <span class="prova-meta">Prova ${i + 1} • 40 Soru • 100 Puan • ${e.graphCount || 10} Grafikli</span>
+      <span class="prova-meta">Prova ${i + 1} • 40 Soru • 100 Puan • ${e.graphCount || 5} Grafikli</span>
       <h3>${e.title}</h3>
       <p>${e.desc}</p>
       <button type="button" class="btn" onclick="startFixedProva('${e.id}')">Bu Provayı Başlat &rarr;</button>
@@ -897,13 +897,12 @@ function renderProvaMenu() {
   `).join('');
 }
 
-function pickFromWeek(week, count, needGraph = 0, used = new Set()) {
+function pickFromWeek(week, count, exactGraph = 0, used = new Set()) {
   const gPool = shuffle(window.FINAL_QUESTIONS.filter(q => q.week === week && q.svgType && !used.has(q.id)));
   const tPool = shuffle(window.FINAL_QUESTIONS.filter(q => q.week === week && !q.svgType && !used.has(q.id)));
   const out = [];
-  for (const q of gPool) { if (out.length < needGraph) { out.push(q); used.add(q.id); } }
-  const rem = shuffle(gPool.concat(tPool).filter(q => !used.has(q.id)));
-  for (const q of rem) { if (out.length < count) { out.push(q); used.add(q.id); } }
+  for (const q of gPool) { if (out.length < exactGraph) { out.push(q); used.add(q.id); } }
+  for (const q of tPool) { if (out.length < count) { out.push(q); used.add(q.id); } }
   return out;
 }
 
@@ -911,32 +910,30 @@ function buildRandomExamQuestions(size) {
   const used = new Set();
   const out = [];
   if (size === 40) {
-    // 32 Makro (%80, late-weighted) + 8 Mikro (%20), >= 10 graph
-    out.push(...pickFromWeek('H.15', 7, 3, used));
-    out.push(...pickFromWeek('H.14', 6, 2, used));
-    out.push(...pickFromWeek('H.13', 6, 2, used));
+    // 32 Makro (%80, late-weighted) + 8 Mikro (%20), EXACTLY 5 graph (4 Makro + 1 Mikro)
+    out.push(...pickFromWeek('H.15', 7, 2, used));
+    out.push(...pickFromWeek('H.14', 6, 1, used));
+    out.push(...pickFromWeek('H.13', 6, 1, used));
     out.push(...pickFromWeek('H.12', 5, 0, used));
-    out.push(...pickFromWeek('B.10', 3, 1, used));
+    out.push(...pickFromWeek('B.10', 3, 0, used));
     out.push(...pickFromWeek('H.11', 2, 0, used));
     out.push(...pickFromWeek('H.10', 2, 0, used));
     out.push(...pickFromWeek('H.9', 1, 0, used));
-    const mg = shuffle(window.FINAL_QUESTIONS.filter(q => q.period === 'mikro' && q.svgType)).slice(0, 2);
+    const mg = shuffle(window.FINAL_QUESTIONS.filter(q => q.period === 'mikro' && q.svgType)).slice(0, 1);
     mg.forEach(q => { out.push(q); used.add(q.id); });
-    const mt = shuffle(window.FINAL_QUESTIONS.filter(q => q.period === 'mikro' && !q.svgType && !used.has(q.id))).slice(0, 6);
+    const mt = shuffle(window.FINAL_QUESTIONS.filter(q => q.period === 'mikro' && !q.svgType && !used.has(q.id))).slice(0, 7);
     mt.forEach(q => { out.push(q); used.add(q.id); });
   } else {
-    // 20 Q: 16 Makro (%80, late-weighted) + 4 Mikro (%20), >= 5 graph
-    out.push(...pickFromWeek('H.15', 4, 2, used));
+    // 20 Q: 16 Makro (%80, late-weighted) + 4 Mikro (%20), EXACTLY 2 graph (2 Makro)
+    out.push(...pickFromWeek('H.15', 4, 1, used));
     out.push(...pickFromWeek('H.14', 3, 1, used));
-    out.push(...pickFromWeek('H.13', 3, 1, used));
+    out.push(...pickFromWeek('H.13', 3, 0, used));
     out.push(...pickFromWeek('H.12', 2, 0, used));
     out.push(...pickFromWeek('B.10', 1, 0, used));
     out.push(...pickFromWeek('H.11', 1, 0, used));
     out.push(...pickFromWeek('H.10', 1, 0, used));
     out.push(...pickFromWeek('H.9', 1, 0, used));
-    const mg = shuffle(window.FINAL_QUESTIONS.filter(q => q.period === 'mikro' && q.svgType)).slice(0, 1);
-    mg.forEach(q => { out.push(q); used.add(q.id); });
-    const mt = shuffle(window.FINAL_QUESTIONS.filter(q => q.period === 'mikro' && !q.svgType && !used.has(q.id))).slice(0, 3);
+    const mt = shuffle(window.FINAL_QUESTIONS.filter(q => q.period === 'mikro' && !q.svgType && !used.has(q.id))).slice(0, 4);
     mt.forEach(q => { out.push(q); used.add(q.id); });
   }
   return shuffle(out);
@@ -945,9 +942,9 @@ function buildRandomExamQuestions(size) {
 function buildSonHaftaQuestions() {
   const used = new Set();
   return shuffle([
-    ...pickFromWeek('H.15', 10, 4, used),
-    ...pickFromWeek('H.14', 8, 3, used),
-    ...pickFromWeek('H.13', 7, 2, used),
+    ...pickFromWeek('H.15', 10, 2, used),
+    ...pickFromWeek('H.14', 8, 2, used),
+    ...pickFromWeek('H.13', 7, 1, used),
   ]);
 }
 
