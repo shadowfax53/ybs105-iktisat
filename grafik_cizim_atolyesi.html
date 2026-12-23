@@ -234,18 +234,7 @@
       align-items: center;
       gap: 6px;
     }
-
-    .banko-tag {
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #fcd34d;
-      padding: 1px 5px;
-      border-radius: 3px;
-      font-size: 0.67rem;
-      font-weight: 700;
-    }
-
-    .g-item-title {
+.g-item-title {
       font-size: 0.84rem;
       font-weight: 600;
       color: var(--text-primary);
@@ -768,7 +757,6 @@
         <button type="button" class="fpill active" onclick="filterGraphs('all', this)">Tümü (32)</button>
         <button type="button" class="fpill" onclick="filterGraphs('makro', this)">Makro / Final (12)</button>
         <button type="button" class="fpill" onclick="filterGraphs('mikro', this)">Mikro / Vize (20)</button>
-        <button type="button" class="fpill" onclick="filterGraphs('banko', this)">Banko Adayları</button>
         <button type="button" class="fpill" onclick="filterGraphs('todo', this)">Çizilmemişler</button>
       </div>
     </div>
@@ -790,7 +778,6 @@
             <div class="ws-badge-row">
               <span class="ws-week-badge" id="ws-week">Hafta 1</span>
               <span class="ws-book-ref" id="ws-book">Kitap s. 16–19</span>
-              <span class="banko-tag" id="ws-banko" style="display:none;">🌟 BANKO KLASİK ADAYI</span>
             </div>
             <h2 class="ws-title" id="ws-title">Grafik Başlığı</h2>
           </div>
@@ -892,7 +879,6 @@
         num: 1,
         week: 'Hafta 1 • Bölüm 1',
         bookRef: 'Grafik 1.1 – 1.5 (Kitap s. 16–19)',
-        banko: false,
         title: 'İki Değişkenli Grafikler ve Doğru Eğimleri (Pozitif, Negatif, Sıfır, Sonsuz)',
         classicPrompt: 'İki değişken arasındaki doğrusal ilişkileri gösteren (a) Negatif Eğimli, (b) Pozitif Eğimli, (c) Sıfır Eğimli ve (d) Sonsuz Eğimli doğruları ayrı eksenlerde çiziniz ve eğim formülünü (ΔY / ΔX) yazınız.',
         variants: [
@@ -932,7 +918,6 @@
         num: 2,
         week: 'Hafta 2 • Bölüm 2',
         bookRef: 'Grafik 2.1 (Kitap s. 26 / PDF s. 48)',
-        banko: true,
         title: 'Üretim İmkânları Sınırı (PPF): Etkin, Etkinsiz (İşsizlik) ve İmkânsız Noktalar',
         classicPrompt: 'Bir ekonomide Tereyağı ve Bilgisayar üretildiğini varsayarak Üretim İmkânları Sınırı (PPF) eğrisini çiziniz. Eğri üzerinde Etkin noktaları (A, B, C, D), eğri içinde Etkinsiz/İşsizlik noktasını (G) ve eğri dışında İmkânsız noktayı (H) gösterip neden orijine göre içbükey olduğunu açıklayınız.',
         variants: [
@@ -970,7 +955,6 @@
         num: 3,
         week: 'Hafta 2 • Bölüm 2',
         bookRef: 'Bölüm 2 (Kitap s. 27–28 / PDF s. 49–50)',
-        banko: false,
         title: 'PPF Eğrisinin 3 Şekli: Artan (İçbükey), Sabit (Doğrusal) ve Azalan (Dışbükey) Fırsat Maliyeti',
         classicPrompt: 'Artan fırsat maliyeti, sabit fırsat maliyeti ve azalan fırsat maliyeti durumlarında Üretim İmkânları Eğrisinin (PPF) alacağı şekilleri yan yana üç grafik halinde çizerek karşılaştırınız.',
         variants: [
@@ -1004,7 +988,6 @@
         num: 4,
         week: 'Hafta 2 • Bölüm 2',
         bookRef: 'Grafik 2.2, 2.3 & 2.4 (Kitap s. 29–30)',
-        banko: true,
         title: 'PPF\'de Kaymalar: Ekonomik Büyüme, Asimetrik İnovasyon ve Yatırım vs Tüketim Tercihi',
         classicPrompt: '(a) Sadece bilgisayar sektöründe teknolojik gelişme yaşanması durumunda ve (b) ekonominin tüm kaynaklarında artış (ekonomik büyüme) yaşanması durumunda PPF eğrisinin nasıl kayacağını iki ayrı grafik üzerinde oklarla gösteriniz.',
         variants: [
@@ -1040,7 +1023,6 @@
         num: 5,
         week: 'Hafta 2 • Bölüm 2',
         bookRef: 'Grafik 2.5 & 2.6 (Kitap s. 36–37 / PDF s. 57–59)',
-        banko: true,
         title: 'Toplam Fayda (TU), Marjinal Fayda (MU) ve Bireyin Talep Eğrisinin Türetilmesi',
         classicPrompt: 'Azalan Marjinal Fayda Kanunu çerçevesinde Toplam Fayda (TU) ve Marjinal Fayda (MU) eğrilerini alt alta iki grafik halinde çiziniz. Toplam faydanın maksimum olduğu doyum noktasında marjinal faydanın değerini kesikli çizgiyle eşleştirerek gösteriniz.',
         variants: [
@@ -1077,7 +1059,6 @@
         num: 6,
         week: 'Hafta 3 • Bölüm 3',
         bookRef: 'Grafik 3.1 & 3.2 (Kitap s. 42–43 / PDF s. 64–65)',
-        banko: false,
         title: 'Bireysel Talep Eğrisinden Piyasa Talep Eğrisine Geçiş (Yatay Toplam)',
         classicPrompt: 'Piyasada A ve B gibi iki tüketici bulunduğunu varsayarak, bireysel talep eğrilerinden (DA ve DB) Piyasa Talep Eğrisinin (DM) "yatay toplam" yoluyla nasıl elde edildiğini yan yana üç grafik çizerek gösteriniz.',
         variants: [
@@ -1111,7 +1092,6 @@
         num: 7,
         week: 'Hafta 3 • Bölüm 3',
         bookRef: 'Grafik 3.3 & 3.4 (Kitap s. 43–44 / PDF s. 65–66)',
-        banko: true,
         title: 'Talep Eğrisi Boyunca Hareketlenme vs. Talep Eğrisinde Kaymalar',
         classicPrompt: '"Talep edilen miktardaki değişme (Talep eğrisi boyunca hareketlenme)" ile "Talepteki değişme (Talep eğrisinin kayması)" arasındaki farkı iki ayrı grafik çizerek ve nedenlerini belirterek açıklayınız.',
         variants: [
@@ -1131,7 +1111,7 @@
           'Malın <strong>kendi fiyatı</strong> değiştiğinde "talep edilen miktar" değişir ve talep eğrisi boyunca hareketlenme olur.',
           'Gelir, ilişkili malların fiyatları (ikame/tamamlayıcı), zevk ve tercihler, beklentiler veya alıcı sayısı değiştiğinde ise "talep" değişir ve talep eğrisi bütünüyle sağa veya sola kayar.'
         ],
-        trap: '⚠️ <strong>Hocanın Klasik ve Test Favorisi:</strong> Soru kökünde "X malının fiyatı arttı" diyorsa X malının talep eğrisi <strong>ASLA KAYMAZ</strong> (eğri boyunca hareket olur). Ama "Y malının (ikame/tamamlayıcı) fiyatı arttı" diyorsa X malının talep eğrisi <strong>KAYAR</strong>!',
+        trap: '⚠️ <strong>Önemli Ayrım:</strong> Soru kökünde "X malının fiyatı arttı" diyorsa X malının talep eğrisi <strong>ASLA KAYMAZ</strong> (eğri boyunca hareket olur). Ama "Y malının (ikame/tamamlayıcı) fiyatı arttı" diyorsa X malının talep eğrisi <strong>KAYAR</strong>!',
         symbols: [
           { sym: 'D', badgeType: 'demand', name: 'Talep Eğrisi', origin: 'Demand Curve', desc: 'Fiyat ile talep edilen miktar arasındaki ters yönlü ilişkiyi gösteren negatif eğimli doğru.' },
           { sym: 'D₀', badgeType: 'demand', name: 'Başlangıç Talep Eğrisi', origin: 'Initial Demand Curve', desc: 'Fiyat dışı etkenler sabitken geçerli olan baz talep eğrisi.' },
@@ -1146,7 +1126,6 @@
         num: 8,
         week: 'Hafta 4 • Bölüm 3',
         bookRef: 'Grafik 3.5 – 3.8 (Kitap s. 48–51 / PDF s. 70–73)',
-        banko: false,
         title: 'Arz Eğrisi Boyunca Hareketlenme ve Arz Eğrisinde Kaymalar',
         classicPrompt: 'Arz eğrisi boyunca hareketlenme ile arz eğrisinin sağa ve sola kaymasını grafik üzerinde gösteriniz; arzı sağa ve sola kaydıran faktörlerden üçer örnek yazınız.',
         variants: [
@@ -1181,7 +1160,6 @@
         num: 9,
         week: 'Hafta 4 • Bölüm 3',
         bookRef: 'Grafik 3.9 & Tablo 3.5 (Kitap s. 53 / PDF s. 75)',
-        banko: true,
         title: 'Serbest Piyasa Dengesi: Piyasa Temizlenmesi, Artık (Arz Fazlası) ve Kıtlık (Talep Fazlası)',
         classicPrompt: 'Piyasa arz ve talep eğrilerini aynı grafik üzerinde çizerek piyasa denge noktasını (E), denge fiyatının üzerindeki bir fiyatta oluşan "Arz Fazlası (Artık)" bölgesini ve denge fiyatının altındaki bir fiyatta oluşan "Talep Fazlası (Kıtlık)" bölgesini sayısal değerlerle gösteriniz.',
         variants: [
@@ -1218,7 +1196,6 @@
         num: 10,
         week: 'Hafta 4 • Bölüm 3',
         bookRef: 'Grafik 3.10 – 3.14 (Kitap s. 55–57 / PDF s. 77–79)',
-        banko: true,
         title: 'Piyasa Dengesinde Değişimler: Tekli Kaymalar ve Eşanlı Arz–Talep Kaymaları',
         classicPrompt: 'Bir malın hem talebinin hem de arzının eşanlı olarak arttığı (sağa kaydığı) durumda denge miktarı ve denge fiyatının nasıl değişeceğini; (a) artışların eşit olması, (b) talep artışının büyük olması ve (c) arz artışının büyük olması durumlarına göre grafik çizerek açıklayınız.',
         variants: [
@@ -1258,7 +1235,6 @@
         num: 11,
         week: 'Hafta 5 & 6 • Bölüm 3 & 4',
         bookRef: 'İzlence Hf 5 & Grafik 4.2 (Kitap s. 82 / PDF s. 104)',
-        banko: true,
         title: 'Tüketici Artığı (Rantı), Üretici Artığı ve Toplam Refah Üçgenleri',
         classicPrompt: 'Piyasa arz ve talep grafiği üzerinde denge fiyat ve miktarını göstererek "Tüketici Artığı (Rantı)" ve "Üretici Artığı (Rantı)" alanlarını tarayınız ve tanımlayınız.',
         variants: [
@@ -1292,7 +1268,6 @@
         num: 12,
         week: 'Hafta 5 • Bölüm 3',
         bookRef: 'Grafik 3.15 – 3.18 (Kitap s. 59–64 / PDF s. 81–86)',
-        banko: true,
         title: 'Talebin Fiyat Esnekliği Eğrileri ve Doğrusal Talep Eğrisi Boyunca Esneklik Noktaları',
         classicPrompt: 'Her iki ekseni de kesen doğrusal bir talep eğrisi çiziniz. Bu doğru üzerinde esnekliğin sonsuz (Ed=∞), esnek (Ed>1), birim esnek (Ed=1), inelastik (Ed<1) ve sıfır (Ed=0) olduğu noktaları/bölgeleri eksiksiz gösteriniz.',
         variants: [
@@ -1328,7 +1303,6 @@
         num: 13,
         week: 'Hafta 5 • Bölüm 3',
         bookRef: 'Grafik 3.19, 3.20 & s. 72–73 (PDF s. 87–95)',
-        banko: false,
         title: 'Esneklik – Toplam Hasılat (TR) Dikdörtgenleri ve Arz Esnekliği Eğrileri',
         classicPrompt: 'Fiyat düşüşünün (100 TL → 90 TL) Toplam Hasılatı (TR = P × Q) esnek talep (Ed > 1) durumunda nasıl artırdığını, inelastik talep (Ed < 1) durumunda ise nasıl azalttığını iki grafik çizerek gösteriniz.',
         variants: [
@@ -1363,7 +1337,6 @@
         num: 14,
         week: 'Hafta 6 • Bölüm 4',
         bookRef: 'Grafik 4.1 & 4.2 (Kitap s. 78 & 82 / PDF s. 100 & 104)',
-        banko: true,
         title: 'Tam Rekabette Piyasa–Firma Talep Eğrileri (Grafik 4.1) ve Monopol Karşılaştırması (Grafik 4.2)',
         classicPrompt: '(a) Tam rekabet piyasasında endüstri (piyasa) talep eğrisi ile tek bir firmanın talep eğrisini yan yana iki grafik çizerek gösteriniz. (b) Tam rekabet ile monopol piyasasını fiyat, üretim miktarı ve tüketici artığı açısından karşılaştıran Grafik 4.2\'yi çiziniz.',
         variants: [
@@ -1402,7 +1375,6 @@
         num: 15,
         week: 'Hafta 7 • Bölüm 5',
         bookRef: 'Grafik 5.1 & 5.2 (Kitap s. 92–93 / PDF s. 114–115)',
-        banko: true,
         title: 'Negatif Dışsallık (SMC > PMC) ve Pozitif Dışsallık (SMB > PMB) Grafikleri',
         classicPrompt: 'Negatif dışsallık (örneğin çevreyi kirleten bir fabrika) ve pozitif dışsallık (örneğin aşılanma/eğitim) durumlarında özel optimal üretim (QP) ile sosyal optimal üretim (QS) arasındaki farkı ve devletin uygulayacağı vergi/transfer müdahalesini grafik çizerek açıklayınız.',
         variants: [
@@ -1439,7 +1411,6 @@
         num: 16,
         week: 'Hafta 7 • Bölüm 5',
         bookRef: 'Grafik 5.3, 5.5 & 5.6 (Kitap s. 96, 98, 99 / PDF s. 118–121)',
-        banko: true,
         title: 'Devlet Müdahalesi 1: Taban Fiyat (Asgari Fiyat), Asgari Ücret (İşsizlik) ve Tarımsal Destekleme',
         classicPrompt: 'Devletin üreticileri veya emek arz edenleri korumak amacıyla uyguladığı "Taban Fiyat (Asgari Fiyat)" politikasını grafik üzerinde gösteriniz. Emek piyasasında asgari ücretin işsizliğe, çay piyasasında ise destekleme alımının arz fazlasına (artığa) nasıl yol açtığını açıklayınız.',
         variants: [
@@ -1462,7 +1433,7 @@
           'Emek piyasasında asgari ücret (22 bin TL) denge ücretin (18 bin TL) üzerinde belirlendiğinde <code>11 - 6 = 5 milyon</code> emek arz fazlası yani <strong>İşsizlik</strong> oluşur.',
           'Tarımsal desteklemede (Grafik 5.6 - Çay) 30 TL taban fiyatta oluşan <code>190 - 80 = 110 ton</code> artığı devlet satın aldığında talep eğrisi <code>DT\'den D\'T\'ye</code> sağa kayar.'
         ],
-        trap: '⚠️ <strong>%90 Klasik Sınav Sorusu Uyarısı:</strong> Hoca "Taban fiyat" dediğinde çizgiyi sakın denge noktasının altına çizmeyin! Taban fiyat = En düşük yasal fiyat = <strong>Dengenin ÜSTÜNDE</strong> = <strong>Arz Fazlası (Artık / İşsizlik)</strong>!',
+        trap: '⚠️ <strong>Çizim Uyarısı:</strong> Hoca "Taban fiyat" dediğinde çizgiyi sakın denge noktasının altına çizmeyin! Taban fiyat = En düşük yasal fiyat = <strong>Dengenin ÜSTÜNDE</strong> = <strong>Arz Fazlası (Artık / İşsizlik)</strong>!',
         symbols: [
           { sym: 'S_L', badgeType: 'supply', name: 'Emek Arzı (İş Arayanlar)', origin: 'Supply of Labor', desc: 'Emek piyasasında çalışmak ve iş gücünü sunmak isteyen işçiler/bireyler. Ücret (W) arttıkça çalışmak isteyen sayısı arttığı için POZİTİF eğimlidir.' },
           { sym: 'D_L', badgeType: 'demand', name: 'Emek Talebi (İşverenler)', origin: 'Demand for Labor', desc: 'Emek piyasasında işçi çalıştırmak ve istihdam sağlamak isteyen firmalar/patronlar. Ücret (W) arttıkça işgücü maliyeti yükseldiği için NEGATİF eğimlidir.' },
@@ -1482,7 +1453,6 @@
         num: 17,
         week: 'Hafta 7 • Bölüm 5',
         bookRef: 'Grafik 5.4 & 5.7 (Kitap s. 97 & 100 / PDF s. 119 & 122)',
-        banko: true,
         title: 'Devlet Müdahalesi 2: Tavan Fiyat (Azami Fiyat), Kira Kontrolleri, Kıtlık ve Karaborsa (PK)',
         classicPrompt: 'Devletin tüketicileri korumak amacıyla uyguladığı "Tavan Fiyat (Maksimum Fiyat / Kira Kontrolü)" politikasını grafik çizerek gösteriniz. Grafik üzerinde oluşan kıtlık (talep fazlası) miktarını ve karaborsa fiyatını (PK) işaretleyiniz.',
         variants: [
@@ -1519,7 +1489,6 @@
         num: 18,
         week: 'Hafta 7 • Bölüm 5',
         bookRef: 'Grafik 5.8 – 5.14 (Kitap s. 101–107 / PDF s. 123–129)',
-        banko: true,
         title: 'Devlet Müdahalesi 3: Miktar Kotaları (Grafik 5.8–5.9) ve Vergi Yansıması / Yükü Dağılımı (Grafik 5.10–5.14)',
         classicPrompt: 'Üreticiden alınan birim satış vergisinin piyasa dengesini nasıl değiştirdiğini ve vergi yükünün tüketici ile üretici arasında nasıl paylaşıldığını; (a) eşit esneklik, (b) talebin daha inelastik olması (Ed < Es) ve (c) tam inelastik/tam esnek talep durumları için grafik çizerek açıklayınız.',
         variants: [
@@ -1561,7 +1530,6 @@
         num: 19,
         week: 'Hafta 9 • Bölüm 7',
         bookRef: 'Grafik 7.1 & 7.2 (Kitap s. 149–150)',
-        banko: false,
         title: 'Ekonomik Dalgalanmaların Aşamaları ve Trend (Potansiyel) GSYİH',
         classicPrompt: 'Bir ekonomide uzun dönemli trend (potansiyel GSYİH) doğrusu etrafındaki ekonomik dalgalanmaları çizerek Zirve, Daralma (Resesyon), Dip ve Genişleme aşamalarını gösteriniz.',
         variants: [
@@ -1594,7 +1562,6 @@
         num: 20,
         week: 'Hafta 12 • Bölüm 9',
         bookRef: 'Şekil 9.2 – 9.4 (Kitap s. 182–188)',
-        banko: false,
         title: 'Dairesel Akım Modeli ve Harcama–Gelir Eşitliği (C + I + G + NX)',
         classicPrompt: 'Hanehalkı, firmalar, kamu ve dış âlem arasındaki dairesel akım şemasını çizerek mal piyasasındaki toplam harcama ile faktör piyasasındaki toplam gelir eşitliğini gösteriniz.',
         variants: [
@@ -1626,7 +1593,6 @@
         num: 21,
         week: 'Hafta 13 • Bölüm 11',
         bookRef: 'Grafik 11.1 & 11.2 (Kitap s. 245–246)',
-        banko: true,
         title: 'Para Talebi (Md), Para Arzı (Ms) ve Para Piyasasında Denge Faiz Oranı',
         classicPrompt: 'Keynesyen para piyasası grafiğini çizerek negatif eğimli para talebi (Md) ve düşey para arzı (Ms) doğrularıyla denge faiz oranının (r*) nasıl belirlendiğini ve faiz yüksekken oluşan para arz fazlasını gösteriniz.',
         variants: [
@@ -1659,7 +1625,6 @@
         num: 22,
         week: 'Hafta 13 • Bölüm 11',
         bookRef: 'Grafik 11.3 (Kitap s. 247)',
-        banko: true,
         title: 'Para Arzındaki Artışın (Genişletici Para Politikası) Denge Faizine Etkisi',
         classicPrompt: 'Merkez bankasının açık piyasa alımı yaparak para arzını Ms1’den Ms2’ye artırması durumunda para piyasasında denge faiz oranının nasıl değişeceğini grafik çizerek açıklayınız.',
         variants: [
@@ -1691,7 +1656,6 @@
         num: 23,
         week: 'Hafta 14 • Bölüm 12',
         bookRef: 'Grafik 12.1 & 12.2 (Kitap s. 254–261)',
-        banko: true,
         title: 'Toplam Talep (AD) Eğrisi ve Sağa / Sola Kaymaları',
         classicPrompt: 'Negatif eğimli Toplam Talep (AD) eğrisini çizerek sağa ve sola kaydıran temel faktörleri gösteriniz ve neden negatif eğimli olduğunu 3 etkiyle açıklayınız.',
         variants: [
@@ -1723,7 +1687,6 @@
         num: 24,
         week: 'Hafta 14 • Bölüm 12',
         bookRef: 'Grafik 12.3 & 12.4 (Kitap s. 262–265)',
-        banko: true,
         title: 'Kısa Dönem (SAS) ve Uzun Dönem (LAS) Toplam Arz Eğrileri & Kaymaları',
         classicPrompt: 'Kısa dönem toplam arz (SAS) ile uzun dönem toplam arz (LAS) eğrilerini aynı grafikte çiziniz. Enerji/girdi fiyat artışı ve teknolojik gelişmenin SAS üzerindeki etkilerini gösteriniz.',
         variants: [
@@ -1756,7 +1719,6 @@
         num: 25,
         week: 'Hafta 15 • Bölüm 12',
         bookRef: 'Grafik 12.5 – 12.7 (Kitap s. 266–270)',
-        banko: true,
         title: 'AD–AS Dengesi: Tam İstihdam, Eksik İstihdam ve Aşırı İstihdam Ayarlanması',
         classicPrompt: 'AD–AS modelinde (a) Tam istihdam dengesini, (b) Eksik istihdam (durgunluk) dengesini ve (c) Aşırı istihdam dengesini çizerek uzun dönem kendi kendine ayarlanma sürecini açıklayınız.',
         variants: [
@@ -1789,7 +1751,6 @@
         num: 26,
         week: 'Hafta 15 • Bölüm 12',
         bookRef: 'Bölüm 12 (Kitap s. 271–272)',
-        banko: true,
         title: 'Talep Enflasyonu vs. Maliyet Enflasyonu ve Stagflasyon',
         classicPrompt: 'AD–AS grafiği üzerinde (a) Stagflasyona (yüksek enflasyon + düşük üretim) yol açan olumsuz arz şokunu ve (b) Talep enflasyonuna yol açan aşırı AD artışını çizerek karşılaştırınız.',
         variants: [
@@ -1808,7 +1769,7 @@
         comments: [
           '1970’li yıllardaki petrol şokları stagflasyonun klasik örneğidir.'
         ],
-        trap: '⚠️ <strong>Banko Test Sorusu:</strong> Stagflasyonu AD’nin sağa kayması değil, <strong>SAS’ın sola kayması</strong> üretir!',
+        trap: '⚠️ <strong>Dikkat:</strong> Stagflasyonu AD’nin sağa kayması değil, <strong>SAS’ın sola kayması</strong> üretir!',
         symbols: [
           { sym: 'P_1 → P_2', badgeType: 'cost', name: 'Enflasyon Artışı', origin: 'Price Surge', desc: 'Her iki senaryoda da genel fiyat düzeyi yükselir.' },
           { sym: 'Y_1 → Y_2', badgeType: 'qty', name: 'Üretim Değişimi', origin: 'Output Effect', desc: 'Stagflasyonda üretim düşer; talep enflasyonunda kısa dönemde artar.' },
@@ -1820,7 +1781,6 @@
         num: 27,
         week: 'Hafta 15 • Bölüm 12',
         bookRef: 'Grafik 12.8 & 12.9 (Kitap s. 280–282)',
-        banko: true,
         title: 'Genişletici Maliye Politikası ve Dışlama Etkisi (Crowding-Out)',
         classicPrompt: 'Genişletici maliye politikasının (ΔG = +40) gelir artışı üzerinden para talebini (Md) nasıl kaydırdığını, faiz oranını yükselttiğini ve özel yatırımları (I) nasıl dışladığını yan yana iki grafikle gösteriniz.',
         variants: [
@@ -1850,7 +1810,6 @@
         num: 28,
         week: 'Hafta 15 • Bölüm 12',
         bookRef: 'Grafik 12.10 – 12.12 (Kitap s. 282–285)',
-        banko: false,
         title: 'Genişletici Para Politikası ve Arz Yönlü Politikaların Etkisi',
         classicPrompt: 'Arz yönlü ekonomi politikalarının (yatırım teşviki, bürokrasi azaltımı, vergi sadeleştirmesi) AD–AS modelinde AS eğrisini nasıl sağa kaydırdığını ve genişletici para politikası kanalını grafikle gösteriniz.',
         variants: [
@@ -1882,7 +1841,6 @@
         group: 'mikro',
         week: 'Bonus B.6 • Bölüm 6',
         bookRef: 'Grafik 6.1 & Tablo 6.1 (Kitap s. 114–116)',
-        banko: true,
         title: 'Kısa Dönem Ürün Eğrileri: TPPL, MPPL, APPL ve Azalan Verimler Yasası',
         classicPrompt: 'Kısa dönemde sermaye sabitken emek miktarı arttıkça Toplam Fiziksel Ürün (TPPL), Marjinal Fiziksel Ürün (MPPL) ve Ortalama Fiziksel Ürün (APPL) eğrilerini alt alta çizerek 3 üretim bölgesini ve kesişim noktalarını gösteriniz.',
         variants: [
@@ -1917,7 +1875,6 @@
         group: 'mikro',
         week: 'Bonus B.6 • Bölüm 6',
         bookRef: 'Grafik 6.3 – 6.6 (Kitap s. 125–133)',
-        banko: true,
         title: 'Kısa Dönem Maliyet Eğrileri (MC, ATC, AVC, AFC) ve Uzun Dönem LRAC Zarf Eğrisi',
         classicPrompt: 'Kısa dönem ortalama ve marjinal maliyet eğrilerini (ATC, AVC, AFC, MC) çizerek MC eğrisinin minimum kesim kuralını gösteriniz. Ayrıca uzun dönem LRAC zarf eğrisi üzerinde ölçek ekonomilerini açıklayınız.',
         variants: [
@@ -1953,7 +1910,6 @@
         group: 'makro',
         week: 'Bonus B.10 • Bölüm 10',
         bookRef: 'Grafik 10.5 – 10.7 (Kitap s. 207–211)',
-        banko: true,
         title: 'Klasik Model: Emek Piyasası, Ödünç Verilebilir Fonlar ve Dikey AS Eğrisi',
         classicPrompt: 'Klasik tam istihdam modelinde (a) emek piyasasında tam istihdam dengesinin (LF) nasıl kurulduğunu ve toplam arz eğrisinin (AS) neden dikey olduğunu; (b) ödünç verilebilir fon piyasasında faizin tasarrufu yatırıma nasıl eşitlediğini grafikle gösteriniz.',
         variants: [
@@ -1988,7 +1944,6 @@
         group: 'makro',
         week: 'Bonus B.10 • Bölüm 10',
         bookRef: 'Grafik 10.9 – 10.12 (Kitap s. 217–225)',
-        banko: true,
         title: 'Keynesyen 45° Harcama–Gelir Modeli, Çoğaltan, Deflasyonist ve Enflasyonist Açık',
         classicPrompt: 'Keynesyen 45° diyagramında (a) otonom harcama artışının çoğaltan etkisiyle geliri nasıl büyüttüğünü; (b) Y1 = 5.000, YF = 6.000 ve çoğaltan a = 2 iken deflasyonist açık (500) ve GSYİH açığını (1.000) grafik üzerinde gösteriniz.',
         variants: [
@@ -2063,7 +2018,6 @@
         const grp = g.group || (g.num >= 19 ? 'makro' : 'mikro');
         if (currentFilter === 'makro' && grp !== 'makro') return;
         if (currentFilter === 'mikro' && grp !== 'mikro') return;
-        if (currentFilter === 'banko' && !g.banko) return;
         if (currentFilter === 'todo' && isDone) return;
 
         const btn = document.createElement('button');
@@ -2074,7 +2028,7 @@
           <div class="g-item-left">
             <div class="g-item-meta">
               <span>GRAFİK ${g.num} • ${g.week.split('•')[0].trim()}</span>
-              ${g.banko ? '<span class="banko-tag">🌟 BANKO</span>' : ''}
+              
             </div>
             <div class="g-item-title">${g.title}</div>
           </div>
@@ -2186,7 +2140,6 @@
       const g = GRAPHS[currentGraphIdx];
       document.getElementById('ws-week').textContent = g.week;
       document.getElementById('ws-book').textContent = g.bookRef;
-      document.getElementById('ws-banko').style.display = g.banko ? 'inline-block' : 'none';
       document.getElementById('ws-title').textContent = `Grafik ${g.num}: ${g.title}`;
       document.getElementById('paper-q-prompt').textContent = `Soru: "${g.classicPrompt}"`;
 
